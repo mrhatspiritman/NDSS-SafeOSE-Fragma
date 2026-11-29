@@ -1,0 +1,32 @@
+# Whole system: docker compose up --build
+# Then: python scripts/smoke.py
+x-python-agent: &python-agent
+  build: {context: ., dockerfile: Dockerfile.python}
+  volumes: ["./traces:/traces"]
+
+services:
+  orchestrator:
+    <<: *python-agent
+    environment:
+      AGENT: orchestrator
+      PORT: "8100"
+      AGENT_URL_CREDIT_PRIMARY: http://credit:8101/nlip/
+      AGENT_URL_DRIVING_DMV: http://driving:8102/nlip/
+      AGENT_URL_IDENTITY_REGISTRY: http://identity:8103/nlip/
+    ports: ["8100:8100"]
+    depends_on: [credit, driving, identity]
+
+  credit:
+    <<: *python-agent
+    environment: {AGENT: credit, PORT: "8101", CHAOS_ERROR_RATE: "${CREDIT_CHAOS_ERROR_RATE:-0}"}
+    ports: ["8101:8101"]
+
+  identity:
+    <<: *python-agent
+    environment: {AGENT: identity, PORT: "8103"}
+    ports: ["8103:8103"]
+
+  driving:
+    build: {context: ., dockerfile: agents/driving_ts/Dockerfile}
+    volumes: ["./traces:/traces"]
+    ports: ["8102:8102"]

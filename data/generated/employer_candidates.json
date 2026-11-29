@@ -1,0 +1,1801 @@
+{
+  "CAND-0001": {
+    "candidate_id": "CAND-0001",
+    "first_name": "Michelle",
+    "last_name": "Perry",
+    "dob": "1967-03-14",
+    "ssn": "953-26-1466",
+    "address": {
+      "street": "5428 Johnson Mountains Apt. 297",
+      "city": "North Davidberg",
+      "state": "AK",
+      "zip": "99593"
+    },
+    "license_number": "A7547540",
+    "license_state": "AK",
+    "email": "michelle.perry@example.com",
+    "phone": "555-428-5507",
+    "consent": {
+      "consent_id": "CONSENT-0001-4029",
+      "subject_ref": "CAND-0001",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-07T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0002": {
+    "candidate_id": "CAND-0002",
+    "first_name": "Matthew",
+    "last_name": "Jackson",
+    "dob": "1971-08-27",
+    "ssn": "986-70-2964",
+    "address": {
+      "street": "0450 Vance Path",
+      "city": "Emilyfurt",
+      "state": "IA",
+      "zip": "51654"
+    },
+    "license_number": "I1452575",
+    "license_state": "IA",
+    "email": "matthew.jackson@example.com",
+    "phone": "555-617-3327",
+    "consent": {
+      "consent_id": "CONSENT-0002-3946",
+      "subject_ref": "CAND-0002",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-15T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0003": {
+    "candidate_id": "CAND-0003",
+    "first_name": "Manuel",
+    "last_name": "Parker",
+    "dob": "1990-10-17",
+    "ssn": "900-50-3756",
+    "address": {
+      "street": "874 Miller Stream Suite 429",
+      "city": "West Timothy",
+      "state": "GA",
+      "zip": "31883"
+    },
+    "license_number": "G9669484",
+    "license_state": "GA",
+    "email": "manuel.parker@example.com",
+    "phone": "555-788-6825",
+    "consent": {
+      "consent_id": "CONSENT-0003-7463",
+      "subject_ref": "CAND-0003",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-09T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0004": {
+    "candidate_id": "CAND-0004",
+    "first_name": "Christopher",
+    "last_name": "Garcia",
+    "dob": "1986-02-13",
+    "ssn": "910-71-5204",
+    "address": {
+      "street": "773 Walker River Suite 686",
+      "city": "Port John",
+      "state": "MS",
+      "zip": "39043"
+    },
+    "license_number": "M3802570",
+    "license_state": "MS",
+    "email": "christopher.garcia@example.com",
+    "phone": "555-270-5614",
+    "consent": {
+      "consent_id": "CONSENT-0004-8873",
+      "subject_ref": "CAND-0004",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-10-31T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0005": {
+    "candidate_id": "CAND-0005",
+    "first_name": "Allison",
+    "last_name": "Miller",
+    "dob": "1995-11-01",
+    "ssn": "913-89-8321",
+    "address": {
+      "street": "316 Julia Street",
+      "city": "Harpershire",
+      "state": "ME",
+      "zip": "04320"
+    },
+    "license_number": "M7960611",
+    "license_state": "ME",
+    "email": "allison.miller@example.com",
+    "phone": "555-987-7900",
+    "consent": {
+      "consent_id": "CONSENT-0005-4628",
+      "subject_ref": "CAND-0005",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2025-06-01T09:00:00Z",
+      "expires_at": "2026-06-01T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0006": {
+    "candidate_id": "CAND-0006",
+    "first_name": "Laura",
+    "last_name": "King",
+    "dob": "1992-01-01",
+    "ssn": "907-78-4541",
+    "address": {
+      "street": "3653 Leah Village Suite 808",
+      "city": "Walshfort",
+      "state": "MH",
+      "zip": "96969"
+    },
+    "license_number": "M2699432",
+    "license_state": "MH",
+    "email": "laura.king@example.com",
+    "phone": "555-108-1384",
+    "consent": {
+      "consent_id": "CONSENT-0006-8030",
+      "subject_ref": "CAND-0006",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "identity"
+      ],
+      "issued_at": "2026-11-06T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0007": {
+    "candidate_id": "CAND-0007",
+    "first_name": "Jeffrey",
+    "last_name": "Brooks",
+    "dob": "1990-02-06",
+    "ssn": "931-30-7919",
+    "address": {
+      "street": "820 Rebecca Walks",
+      "city": "North Zachary",
+      "state": "LA",
+      "zip": "70265"
+    },
+    "license_number": "L9399590",
+    "license_state": "LA",
+    "email": "jeffrey.brooks@example.com",
+    "phone": "555-617-7209",
+    "consent": {
+      "consent_id": "CONSENT-0007-2824",
+      "subject_ref": "CAND-0007",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-19T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0008": {
+    "candidate_id": "CAND-0008",
+    "first_name": "Jared",
+    "last_name": "Morris",
+    "dob": "1981-05-18",
+    "ssn": "988-29-1403",
+    "address": {
+      "street": "1377 Rebecca Groves",
+      "city": "Lake Tammy",
+      "state": "FM",
+      "zip": "96941"
+    },
+    "license_number": "F1426200",
+    "license_state": "FM",
+    "email": "jared.morris@example.com",
+    "phone": "555-150-9447",
+    "consent": {
+      "consent_id": "CONSENT-0008-8621",
+      "subject_ref": "CAND-0008",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-14T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0009": {
+    "candidate_id": "CAND-0009",
+    "first_name": "Mary",
+    "last_name": "Lopez",
+    "dob": "1996-09-27",
+    "ssn": "958-68-1261",
+    "address": {
+      "street": "12195 Anthony Mill",
+      "city": "West Ricky",
+      "state": "TX",
+      "zip": "76900"
+    },
+    "license_number": "T5814572",
+    "license_state": "TX",
+    "email": "mary.lopez@example.com",
+    "phone": "555-352-6769",
+    "consent": {
+      "consent_id": "CONSENT-0009-2568",
+      "subject_ref": "CAND-0009",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-11T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0010": {
+    "candidate_id": "CAND-0010",
+    "first_name": "James",
+    "last_name": "Liu",
+    "dob": "1972-04-10",
+    "ssn": "956-33-5476",
+    "address": {
+      "street": "2711 Rebecca Greens Suite 046",
+      "city": "Whiteview",
+      "state": "OK",
+      "zip": "73195"
+    },
+    "license_number": "O7850517",
+    "license_state": "OK",
+    "email": "james.liu@example.com",
+    "phone": "555-811-3795",
+    "consent": {
+      "consent_id": "CONSENT-0010-4132",
+      "subject_ref": "CAND-0010",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-13T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0011": {
+    "candidate_id": "CAND-0011",
+    "first_name": "David",
+    "last_name": "Kramer",
+    "dob": "1970-12-30",
+    "ssn": "939-59-7974",
+    "address": {
+      "street": "57862 Stacy Islands Suite 335",
+      "city": "Garciahaven",
+      "state": "SD",
+      "zip": "57693"
+    },
+    "license_number": "S4088295",
+    "license_state": "SD",
+    "email": "david.kramer@example.com",
+    "phone": "555-878-3126",
+    "consent": {
+      "consent_id": "CONSENT-0011-1293",
+      "subject_ref": "CAND-0011",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-11T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0012": {
+    "candidate_id": "CAND-0012",
+    "first_name": "Wendy",
+    "last_name": "Gibbs",
+    "dob": "1963-05-02",
+    "ssn": "918-51-8042",
+    "address": {
+      "street": "440 Sean Corner",
+      "city": "Pattersonberg",
+      "state": "WI",
+      "zip": "54466"
+    },
+    "license_number": "W4692338",
+    "license_state": "WI",
+    "email": "wendy.gibbs@example.com",
+    "phone": "555-464-9088",
+    "consent": {
+      "consent_id": "CONSENT-0012-2704",
+      "subject_ref": "CAND-0012",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-12T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0013": {
+    "candidate_id": "CAND-0013",
+    "first_name": "Luis",
+    "last_name": "Cantu",
+    "dob": "1972-11-03",
+    "ssn": "922-67-2361",
+    "address": {
+      "street": "32905 Johnson Locks",
+      "city": "Lake Lorraine",
+      "state": "DC",
+      "zip": "20035"
+    },
+    "license_number": "D8703161",
+    "license_state": "DC",
+    "email": "luis.cantu@example.com",
+    "phone": "555-836-3293",
+    "consent": {
+      "consent_id": "CONSENT-0013-6226",
+      "subject_ref": "CAND-0013",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-06T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0014": {
+    "candidate_id": "CAND-0014",
+    "first_name": "Pamela",
+    "last_name": "Baker",
+    "dob": "1994-11-23",
+    "ssn": "928-27-1088",
+    "address": {
+      "street": "871 Melissa Mount Apt. 444",
+      "city": "Lake Samuel",
+      "state": "AR",
+      "zip": "72236"
+    },
+    "license_number": "A6456442",
+    "license_state": "AR",
+    "email": "pamela.baker@example.com",
+    "phone": "555-874-9120",
+    "consent": {
+      "consent_id": "CONSENT-0014-1356",
+      "subject_ref": "CAND-0014",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-01T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0015": {
+    "candidate_id": "CAND-0015",
+    "first_name": "Wayne",
+    "last_name": "Allen",
+    "dob": "1985-02-08",
+    "ssn": "911-15-3434",
+    "address": {
+      "street": "770 Smith Glen",
+      "city": "Johnmouth",
+      "state": "NE",
+      "zip": "68058"
+    },
+    "license_number": "N8709955",
+    "license_state": "NE",
+    "email": "wayne.allen@example.com",
+    "phone": "555-415-5257",
+    "consent": {
+      "consent_id": "CONSENT-0015-5397",
+      "subject_ref": "CAND-0015",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-13T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0016": {
+    "candidate_id": "CAND-0016",
+    "first_name": "Brian",
+    "last_name": "Washington",
+    "dob": "1993-08-17",
+    "ssn": "955-93-2984",
+    "address": {
+      "street": "21494 Johnson Brooks Suite 916",
+      "city": "East Josephhaven",
+      "state": "NM",
+      "zip": "87262"
+    },
+    "license_number": "N8890796",
+    "license_state": "NM",
+    "email": "brian.washington@example.com",
+    "phone": "555-123-6565",
+    "consent": {
+      "consent_id": "CONSENT-0016-1227",
+      "subject_ref": "CAND-0016",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-05T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0017": {
+    "candidate_id": "CAND-0017",
+    "first_name": "Ashley",
+    "last_name": "Martin",
+    "dob": "1989-02-26",
+    "ssn": "963-53-3266",
+    "address": {
+      "street": "8401 Baird Cove",
+      "city": "East Jeffreybury",
+      "state": "DE",
+      "zip": "19934"
+    },
+    "license_number": "D3955156",
+    "license_state": "DE",
+    "email": "ashley.martin@example.com",
+    "phone": "555-748-5389",
+    "consent": {
+      "consent_id": "CONSENT-0017-5958",
+      "subject_ref": "CAND-0017",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-17T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0018": {
+    "candidate_id": "CAND-0018",
+    "first_name": "Rhonda",
+    "last_name": "Campbell",
+    "dob": "1979-06-10",
+    "ssn": "909-58-2939",
+    "address": {
+      "street": "381 Stephen Fields",
+      "city": "Lake Michael",
+      "state": "ME",
+      "zip": "04649"
+    },
+    "license_number": "M4003492",
+    "license_state": "ME",
+    "email": "rhonda.campbell@example.com",
+    "phone": "555-636-3093",
+    "consent": {
+      "consent_id": "CONSENT-0018-3633",
+      "subject_ref": "CAND-0018",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-11T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0019": {
+    "candidate_id": "CAND-0019",
+    "first_name": "Matthew",
+    "last_name": "Smith",
+    "dob": "2005-08-28",
+    "ssn": "988-20-9629",
+    "address": {
+      "street": "77259 Davis Fork",
+      "city": "South Christopherville",
+      "state": "KS",
+      "zip": "67831"
+    },
+    "license_number": "K9123491",
+    "license_state": "KS",
+    "email": "matthew.smith@example.com",
+    "phone": "555-206-9792",
+    "consent": {
+      "consent_id": "CONSENT-0019-1611",
+      "subject_ref": "CAND-0019",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-04T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0020": {
+    "candidate_id": "CAND-0020",
+    "first_name": "Alejandro",
+    "last_name": "Reed",
+    "dob": "1968-09-06",
+    "ssn": "913-41-8512",
+    "address": {
+      "street": "3554 Mccormick Motorway",
+      "city": "New Pamelaberg",
+      "state": "MI",
+      "zip": "48617"
+    },
+    "license_number": "M4214165",
+    "license_state": "MI",
+    "email": "alejandro.reed@example.com",
+    "phone": "555-831-6867",
+    "consent": {
+      "consent_id": "CONSENT-0020-4522",
+      "subject_ref": "CAND-0020",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-15T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0021": {
+    "candidate_id": "CAND-0021",
+    "first_name": "Steven",
+    "last_name": "Burns",
+    "dob": "1986-01-21",
+    "ssn": "961-32-6381",
+    "address": {
+      "street": "671 Watts Ways Apt. 276",
+      "city": "Teresaton",
+      "state": "MH",
+      "zip": "96965"
+    },
+    "license_number": "M6269900",
+    "license_state": "MH",
+    "email": "steven.burns@example.com",
+    "phone": "555-985-4707",
+    "consent": {
+      "consent_id": "CONSENT-0021-9900",
+      "subject_ref": "CAND-0021",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-16T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0022": {
+    "candidate_id": "CAND-0022",
+    "first_name": "Caitlyn",
+    "last_name": "Barron",
+    "dob": "1981-03-13",
+    "ssn": "903-68-4612",
+    "address": {
+      "street": "97467 Carla Courts Suite 048",
+      "city": "Proctorview",
+      "state": "MN",
+      "zip": "56452"
+    },
+    "license_number": "M6763769",
+    "license_state": "MN",
+    "email": "caitlyn.barron@example.com",
+    "phone": "555-941-5249",
+    "consent": {
+      "consent_id": "CONSENT-0022-7948",
+      "subject_ref": "CAND-0022",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-08T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0023": {
+    "candidate_id": "CAND-0023",
+    "first_name": "Dawn",
+    "last_name": "Diaz",
+    "dob": "1984-03-19",
+    "ssn": "962-50-8127",
+    "address": {
+      "street": "87106 Christopher Rapids Apt. 735",
+      "city": "East Lauren",
+      "state": "NC",
+      "zip": "27872"
+    },
+    "license_number": "N8622207",
+    "license_state": "NC",
+    "email": "dawn.diaz@example.com",
+    "phone": "555-867-5685",
+    "consent": {
+      "consent_id": "CONSENT-0023-2352",
+      "subject_ref": "CAND-0023",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-17T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0024": {
+    "candidate_id": "CAND-0024",
+    "first_name": "Brian",
+    "last_name": "Graves",
+    "dob": "1969-08-13",
+    "ssn": "907-55-2780",
+    "address": {
+      "street": "4410 White Knoll Suite 250",
+      "city": "Port Robertbury",
+      "state": "FL",
+      "zip": "32854"
+    },
+    "license_number": "F3286190",
+    "license_state": "FL",
+    "email": "brian.graves@example.com",
+    "phone": "555-901-9182",
+    "consent": {
+      "consent_id": "CONSENT-0024-4824",
+      "subject_ref": "CAND-0024",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-08T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0025": {
+    "candidate_id": "CAND-0025",
+    "first_name": "Gabriella",
+    "last_name": "Ellis",
+    "dob": "1973-03-17",
+    "ssn": "912-94-5270",
+    "address": {
+      "street": "029 Kathy Overpass Apt. 096",
+      "city": "New Mariahfurt",
+      "state": "CO",
+      "zip": "80251"
+    },
+    "license_number": "C1506119",
+    "license_state": "CO",
+    "email": "gabriella.ellis@example.com",
+    "phone": "555-648-7549",
+    "consent": {
+      "consent_id": "CONSENT-0025-7889",
+      "subject_ref": "CAND-0025",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-10T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0026": {
+    "candidate_id": "CAND-0026",
+    "first_name": "Molly",
+    "last_name": "Mckay",
+    "dob": "1970-08-10",
+    "ssn": "987-22-1844",
+    "address": {
+      "street": "541 Matthews Haven Suite 576",
+      "city": "Lake Shawnhaven",
+      "state": "AK",
+      "zip": "99921"
+    },
+    "license_number": "A7637503",
+    "license_state": "AK",
+    "email": "molly.mckay@example.com",
+    "phone": "555-186-1629",
+    "consent": {
+      "consent_id": "CONSENT-0026-9184",
+      "subject_ref": "CAND-0026",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-19T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0027": {
+    "candidate_id": "CAND-0027",
+    "first_name": "Erica",
+    "last_name": "Silva",
+    "dob": "1998-07-14",
+    "ssn": "944-62-5285",
+    "address": {
+      "street": "04143 Robert Extensions",
+      "city": "Lake Jennifer",
+      "state": "CT",
+      "zip": "06225"
+    },
+    "license_number": "C9841142",
+    "license_state": "CT",
+    "email": "erica.silva@example.com",
+    "phone": "555-808-9241",
+    "consent": {
+      "consent_id": "CONSENT-0027-2282",
+      "subject_ref": "CAND-0027",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-09T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0028": {
+    "candidate_id": "CAND-0028",
+    "first_name": "Sandra",
+    "last_name": "Norris",
+    "dob": "1974-06-19",
+    "ssn": "913-28-6637",
+    "address": {
+      "street": "0835 Misty Fork Apt. 985",
+      "city": "Burnetthaven",
+      "state": "MS",
+      "zip": "39278"
+    },
+    "license_number": "M6818917",
+    "license_state": "MS",
+    "email": "sandra.norris@example.com",
+    "phone": "555-373-2924",
+    "consent": {
+      "consent_id": "CONSENT-0028-1602",
+      "subject_ref": "CAND-0028",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-11T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0029": {
+    "candidate_id": "CAND-0029",
+    "first_name": "Amanda",
+    "last_name": "Taylor",
+    "dob": "1971-11-22",
+    "ssn": "902-22-7764",
+    "address": {
+      "street": "02442 Wallace Highway",
+      "city": "East Shirleyton",
+      "state": "LA",
+      "zip": "70281"
+    },
+    "license_number": "L5000931",
+    "license_state": "LA",
+    "email": "amanda.taylor@example.com",
+    "phone": "555-800-8497",
+    "consent": {
+      "consent_id": "CONSENT-0029-5184",
+      "subject_ref": "CAND-0029",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-13T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0030": {
+    "candidate_id": "CAND-0030",
+    "first_name": "Kevin",
+    "last_name": "Lloyd",
+    "dob": "1968-11-11",
+    "ssn": "973-62-1867",
+    "address": {
+      "street": "2597 Joseph Mount",
+      "city": "Emilychester",
+      "state": "KS",
+      "zip": "66977"
+    },
+    "license_number": "K7751106",
+    "license_state": "KS",
+    "email": "kevin.lloyd@example.com",
+    "phone": "555-990-1278",
+    "consent": {
+      "consent_id": "CONSENT-0030-8344",
+      "subject_ref": "CAND-0030",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-16T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0031": {
+    "candidate_id": "CAND-0031",
+    "first_name": "Andrew",
+    "last_name": "Garcia",
+    "dob": "1990-11-08",
+    "ssn": "962-60-1546",
+    "address": {
+      "street": "02981 Hudson Cape",
+      "city": "North Frankburgh",
+      "state": "NJ",
+      "zip": "07973"
+    },
+    "license_number": "N8614821",
+    "license_state": "NJ",
+    "email": "andrew.garcia@example.com",
+    "phone": "555-734-9249",
+    "consent": {
+      "consent_id": "CONSENT-0031-1017",
+      "subject_ref": "CAND-0031",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-08T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0032": {
+    "candidate_id": "CAND-0032",
+    "first_name": "Mark",
+    "last_name": "Robinson",
+    "dob": "1994-08-14",
+    "ssn": "928-24-7813",
+    "address": {
+      "street": "5679 Samantha Cape",
+      "city": "West Kellyburgh",
+      "state": "TN",
+      "zip": "38101"
+    },
+    "license_number": "T8707650",
+    "license_state": "TN",
+    "email": "mark.robinson@example.com",
+    "phone": "555-341-2699",
+    "consent": {
+      "consent_id": "CONSENT-0032-8171",
+      "subject_ref": "CAND-0032",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-14T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0033": {
+    "candidate_id": "CAND-0033",
+    "first_name": "Jenny",
+    "last_name": "Leon",
+    "dob": "1974-06-19",
+    "ssn": "924-57-1268",
+    "address": {
+      "street": "076 Stark Terrace Apt. 359",
+      "city": "Annashire",
+      "state": "KS",
+      "zip": "66934"
+    },
+    "license_number": "K5957958",
+    "license_state": "KS",
+    "email": "jenny.leon@example.com",
+    "phone": "555-236-9973",
+    "consent": {
+      "consent_id": "CONSENT-0033-6629",
+      "subject_ref": "CAND-0033",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-12T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0034": {
+    "candidate_id": "CAND-0034",
+    "first_name": "Amanda",
+    "last_name": "Nelson",
+    "dob": "1992-08-20",
+    "ssn": "980-89-2636",
+    "address": {
+      "street": "9665 Soto Circles Apt. 919",
+      "city": "Lake Deanna",
+      "state": "MI",
+      "zip": "49062"
+    },
+    "license_number": "M2745132",
+    "license_state": "MI",
+    "email": "amanda.nelson@example.com",
+    "phone": "555-247-5355",
+    "consent": {
+      "consent_id": "CONSENT-0034-5218",
+      "subject_ref": "CAND-0034",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-19T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0035": {
+    "candidate_id": "CAND-0035",
+    "first_name": "Chad",
+    "last_name": "Mays",
+    "dob": "1983-10-22",
+    "ssn": "906-27-6006",
+    "address": {
+      "street": "0202 Jason Inlet",
+      "city": "Smithfurt",
+      "state": "AZ",
+      "zip": "85388"
+    },
+    "license_number": "A8897837",
+    "license_state": "AZ",
+    "email": "chad.mays@example.com",
+    "phone": "555-829-2792",
+    "consent": {
+      "consent_id": "CONSENT-0035-7064",
+      "subject_ref": "CAND-0035",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-11T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0036": {
+    "candidate_id": "CAND-0036",
+    "first_name": "Andrew",
+    "last_name": "English",
+    "dob": "1985-04-18",
+    "ssn": "938-95-9449",
+    "address": {
+      "street": "744 Henry Street Apt. 039",
+      "city": "Blakemouth",
+      "state": "MH",
+      "zip": "96963"
+    },
+    "license_number": "M8311794",
+    "license_state": "MH",
+    "email": "andrew.english@example.com",
+    "phone": "555-120-7040",
+    "consent": {
+      "consent_id": "CONSENT-0036-2726",
+      "subject_ref": "CAND-0036",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-04T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0037": {
+    "candidate_id": "CAND-0037",
+    "first_name": "Claire",
+    "last_name": "Wells",
+    "dob": "1979-12-11",
+    "ssn": "998-75-2118",
+    "address": {
+      "street": "380 Edward Fords Apt. 838",
+      "city": "Port Markshire",
+      "state": "VT",
+      "zip": "05147"
+    },
+    "license_number": "V6960592",
+    "license_state": "VT",
+    "email": "claire.wells@example.com",
+    "phone": "555-439-1740",
+    "consent": {
+      "consent_id": "CONSENT-0037-2786",
+      "subject_ref": "CAND-0037",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-01T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0038": {
+    "candidate_id": "CAND-0038",
+    "first_name": "Kevin",
+    "last_name": "Aguilar",
+    "dob": "1990-10-12",
+    "ssn": "984-36-6221",
+    "address": {
+      "street": "13921 Jones Lakes",
+      "city": "North Kaitlintown",
+      "state": "IA",
+      "zip": "50163"
+    },
+    "license_number": "I6944740",
+    "license_state": "IA",
+    "email": "kevin.aguilar@example.com",
+    "phone": "555-901-8324",
+    "consent": {
+      "consent_id": "CONSENT-0038-2780",
+      "subject_ref": "CAND-0038",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-06T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0039": {
+    "candidate_id": "CAND-0039",
+    "first_name": "Jack",
+    "last_name": "Russell",
+    "dob": "1973-05-21",
+    "ssn": "973-99-5338",
+    "address": {
+      "street": "09949 Charles Fork",
+      "city": "Holmestown",
+      "state": "MD",
+      "zip": "21909"
+    },
+    "license_number": "M6147789",
+    "license_state": "MD",
+    "email": "jack.russell@example.com",
+    "phone": "555-609-7566",
+    "consent": {
+      "consent_id": "CONSENT-0039-6193",
+      "subject_ref": "CAND-0039",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-18T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0040": {
+    "candidate_id": "CAND-0040",
+    "first_name": "Robert",
+    "last_name": "Jackson",
+    "dob": "1969-08-09",
+    "ssn": "973-68-9769",
+    "address": {
+      "street": "449 Mitchell Valleys Apt. 454",
+      "city": "South Jeffrey",
+      "state": "NY",
+      "zip": "12824"
+    },
+    "license_number": "N2139885",
+    "license_state": "NY",
+    "email": "robert.jackson@example.com",
+    "phone": "555-709-6867",
+    "consent": {
+      "consent_id": "CONSENT-0040-8543",
+      "subject_ref": "CAND-0040",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-11T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0041": {
+    "candidate_id": "CAND-0041",
+    "first_name": "Michael",
+    "last_name": "Tyler",
+    "dob": "1970-05-05",
+    "ssn": "929-90-9494",
+    "address": {
+      "street": "1889 Brown Turnpike Suite 886",
+      "city": "Olsonborough",
+      "state": "IL",
+      "zip": "62831"
+    },
+    "license_number": "I2172427",
+    "license_state": "IL",
+    "email": "michael.tyler@example.com",
+    "phone": "555-200-1692",
+    "consent": {
+      "consent_id": "CONSENT-0041-9392",
+      "subject_ref": "CAND-0041",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-07T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0042": {
+    "candidate_id": "CAND-0042",
+    "first_name": "Jill",
+    "last_name": "Montgomery",
+    "dob": "1984-06-13",
+    "ssn": "900-29-1401",
+    "address": {
+      "street": "00209 Martin Mountains",
+      "city": "Amyville",
+      "state": "RI",
+      "zip": "02853"
+    },
+    "license_number": "R3487026",
+    "license_state": "RI",
+    "email": "jill.montgomery@example.com",
+    "phone": "555-104-4455",
+    "consent": {
+      "consent_id": "CONSENT-0042-5995",
+      "subject_ref": "CAND-0042",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-02T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0043": {
+    "candidate_id": "CAND-0043",
+    "first_name": "Angie",
+    "last_name": "Jenkins",
+    "dob": "1965-10-21",
+    "ssn": "939-65-8751",
+    "address": {
+      "street": "2683 Edward Pine Suite 253",
+      "city": "East Jessica",
+      "state": "AK",
+      "zip": "99804"
+    },
+    "license_number": "A5302944",
+    "license_state": "AK",
+    "email": "angie.jenkins@example.com",
+    "phone": "555-986-9396",
+    "consent": {
+      "consent_id": "CONSENT-0043-6333",
+      "subject_ref": "CAND-0043",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-10T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0044": {
+    "candidate_id": "CAND-0044",
+    "first_name": "Bradley",
+    "last_name": "Wright",
+    "dob": "1979-06-25",
+    "ssn": "947-15-7689",
+    "address": {
+      "street": "535 Antonio Haven Suite 749",
+      "city": "Lake Alexandra",
+      "state": "SD",
+      "zip": "57400"
+    },
+    "license_number": "S8613443",
+    "license_state": "SD",
+    "email": "bradley.wright@example.com",
+    "phone": "555-738-3347",
+    "consent": {
+      "consent_id": "CONSENT-0044-8778",
+      "subject_ref": "CAND-0044",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-12T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0045": {
+    "candidate_id": "CAND-0045",
+    "first_name": "Julie",
+    "last_name": "Gould",
+    "dob": "1984-06-29",
+    "ssn": "972-41-2006",
+    "address": {
+      "street": "95475 Hoffman Spurs",
+      "city": "Salazarfurt",
+      "state": "RI",
+      "zip": "02935"
+    },
+    "license_number": "R3389334",
+    "license_state": "RI",
+    "email": "julie.gould@example.com",
+    "phone": "555-433-4403",
+    "consent": {
+      "consent_id": "CONSENT-0045-2218",
+      "subject_ref": "CAND-0045",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-15T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0046": {
+    "candidate_id": "CAND-0046",
+    "first_name": "Nicole",
+    "last_name": "Garcia",
+    "dob": "1997-04-01",
+    "ssn": "976-33-2139",
+    "address": {
+      "street": "249 Black Islands Apt. 824",
+      "city": "Dennisberg",
+      "state": "MI",
+      "zip": "48302"
+    },
+    "license_number": "M9226618",
+    "license_state": "MI",
+    "email": "nicole.garcia@example.com",
+    "phone": "555-997-6985",
+    "consent": {
+      "consent_id": "CONSENT-0046-2468",
+      "subject_ref": "CAND-0046",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-17T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0047": {
+    "candidate_id": "CAND-0047",
+    "first_name": "Ian",
+    "last_name": "Smith",
+    "dob": "1987-08-09",
+    "ssn": "940-21-2262",
+    "address": {
+      "street": "0414 Nguyen Village Suite 818",
+      "city": "Lake Phillipbury",
+      "state": "DE",
+      "zip": "19903"
+    },
+    "license_number": "D1890766",
+    "license_state": "DE",
+    "email": "ian.smith@example.com",
+    "phone": "555-736-6118",
+    "consent": {
+      "consent_id": "CONSENT-0047-1403",
+      "subject_ref": "CAND-0047",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-10-31T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0048": {
+    "candidate_id": "CAND-0048",
+    "first_name": "Amanda",
+    "last_name": "Hines",
+    "dob": "1978-06-25",
+    "ssn": "902-78-7799",
+    "address": {
+      "street": "500 Cassandra Club Apt. 627",
+      "city": "North Sara",
+      "state": "SC",
+      "zip": "29271"
+    },
+    "license_number": "S3846026",
+    "license_state": "SC",
+    "email": "amanda.hines@example.com",
+    "phone": "555-504-5959",
+    "consent": {
+      "consent_id": "CONSENT-0048-5574",
+      "subject_ref": "CAND-0048",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-03T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0049": {
+    "candidate_id": "CAND-0049",
+    "first_name": "John",
+    "last_name": "Boyd",
+    "dob": "1991-01-04",
+    "ssn": "936-29-8187",
+    "address": {
+      "street": "5654 Andrew Green",
+      "city": "Lake Danielfort",
+      "state": "WY",
+      "zip": "83101"
+    },
+    "license_number": "W4710190",
+    "license_state": "WY",
+    "email": "john.boyd@example.com",
+    "phone": "555-463-8224",
+    "consent": {
+      "consent_id": "CONSENT-0049-5824",
+      "subject_ref": "CAND-0049",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-08T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0050": {
+    "candidate_id": "CAND-0050",
+    "first_name": "Sherry",
+    "last_name": "Williamson",
+    "dob": "1988-08-29",
+    "ssn": "983-77-8686",
+    "address": {
+      "street": "106 Young Light",
+      "city": "Bowmanfurt",
+      "state": "NE",
+      "zip": "68092"
+    },
+    "license_number": "N9079026",
+    "license_state": "NE",
+    "email": "sherry.williamson@example.com",
+    "phone": "555-740-4163",
+    "consent": {
+      "consent_id": "CONSENT-0050-1958",
+      "subject_ref": "CAND-0050",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-15T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0051": {
+    "candidate_id": "CAND-0051",
+    "first_name": "Tracie",
+    "last_name": "Howell",
+    "dob": "1999-11-12",
+    "ssn": "907-11-3629",
+    "address": {
+      "street": "123 Brown Extensions",
+      "city": "Timothyshire",
+      "state": "PW",
+      "zip": "96940"
+    },
+    "license_number": "P1088633",
+    "license_state": "PW",
+    "email": "tracie.howell@example.com",
+    "phone": "555-504-3672",
+    "consent": {
+      "consent_id": "CONSENT-0051-7131",
+      "subject_ref": "CAND-0051",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-01T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0052": {
+    "candidate_id": "CAND-0052",
+    "first_name": "John",
+    "last_name": "Johnson",
+    "dob": "2002-06-27",
+    "ssn": "952-70-1498",
+    "address": {
+      "street": "8606 Vaughn Crossing",
+      "city": "South Deniseberg",
+      "state": "TN",
+      "zip": "38104"
+    },
+    "license_number": "T6193767",
+    "license_state": "TN",
+    "email": "john.johnson@example.com",
+    "phone": "555-260-7721",
+    "consent": {
+      "consent_id": "CONSENT-0052-9335",
+      "subject_ref": "CAND-0052",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-09T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0053": {
+    "candidate_id": "CAND-0053",
+    "first_name": "Ryan",
+    "last_name": "Weaver",
+    "dob": "1970-10-13",
+    "ssn": "920-50-4139",
+    "address": {
+      "street": "16951 Gabrielle Track",
+      "city": "Port Kathrynmouth",
+      "state": "WV",
+      "zip": "25434"
+    },
+    "license_number": "W4858683",
+    "license_state": "WV",
+    "email": "ryan.weaver@example.com",
+    "phone": "555-849-7453",
+    "consent": {
+      "consent_id": "CONSENT-0053-1709",
+      "subject_ref": "CAND-0053",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-14T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0054": {
+    "candidate_id": "CAND-0054",
+    "first_name": "Heather",
+    "last_name": "Barker",
+    "dob": "1975-07-13",
+    "ssn": "942-10-1533",
+    "address": {
+      "street": "24139 Ashley Motorway",
+      "city": "Port Kevin",
+      "state": "IN",
+      "zip": "47459"
+    },
+    "license_number": "I5558150",
+    "license_state": "IN",
+    "email": "heather.barker@example.com",
+    "phone": "555-380-8715",
+    "consent": {
+      "consent_id": "CONSENT-0054-6043",
+      "subject_ref": "CAND-0054",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-10T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0055": {
+    "candidate_id": "CAND-0055",
+    "first_name": "Stephanie",
+    "last_name": "Rivers",
+    "dob": "1978-12-05",
+    "ssn": "995-52-5240",
+    "address": {
+      "street": "8727 Macias Fields",
+      "city": "Welchchester",
+      "state": "MH",
+      "zip": "96966"
+    },
+    "license_number": "M8476899",
+    "license_state": "MH",
+    "email": "stephanie.rivers@example.com",
+    "phone": "555-611-8681",
+    "consent": {
+      "consent_id": "CONSENT-0055-9010",
+      "subject_ref": "CAND-0055",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-08T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0056": {
+    "candidate_id": "CAND-0056",
+    "first_name": "Kaitlyn",
+    "last_name": "Smith",
+    "dob": "1970-10-08",
+    "ssn": "919-98-5143",
+    "address": {
+      "street": "5640 Russell Via Suite 269",
+      "city": "Port Ricky",
+      "state": "OR",
+      "zip": "97423"
+    },
+    "license_number": "O8364386",
+    "license_state": "OR",
+    "email": "kaitlyn.smith@example.com",
+    "phone": "555-905-6334",
+    "consent": {
+      "consent_id": "CONSENT-0056-2969",
+      "subject_ref": "CAND-0056",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-03T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0057": {
+    "candidate_id": "CAND-0057",
+    "first_name": "Todd",
+    "last_name": "Clark",
+    "dob": "1997-09-18",
+    "ssn": "968-10-2833",
+    "address": {
+      "street": "94371 Stephanie Summit",
+      "city": "Smithville",
+      "state": "PW",
+      "zip": "96940"
+    },
+    "license_number": "P5516321",
+    "license_state": "PW",
+    "email": "todd.clark@example.com",
+    "phone": "555-826-1518",
+    "consent": {
+      "consent_id": "CONSENT-0057-5141",
+      "subject_ref": "CAND-0057",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-06T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0058": {
+    "candidate_id": "CAND-0058",
+    "first_name": "Michelle",
+    "last_name": "Walker",
+    "dob": "1971-11-23",
+    "ssn": "982-81-2492",
+    "address": {
+      "street": "2859 Maldonado Mall",
+      "city": "Port Robert",
+      "state": "NY",
+      "zip": "14348"
+    },
+    "license_number": "N9422680",
+    "license_state": "NY",
+    "email": "michelle.walker@example.com",
+    "phone": "555-834-7448",
+    "consent": {
+      "consent_id": "CONSENT-0058-8494",
+      "subject_ref": "CAND-0058",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-17T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0059": {
+    "candidate_id": "CAND-0059",
+    "first_name": "Derek",
+    "last_name": "Scott",
+    "dob": "2003-12-07",
+    "ssn": "913-87-6663",
+    "address": {
+      "street": "273 Hudson Stream",
+      "city": "Dawsontown",
+      "state": "NH",
+      "zip": "03162"
+    },
+    "license_number": "N2298025",
+    "license_state": "NH",
+    "email": "derek.scott@example.com",
+    "phone": "555-865-8066",
+    "consent": {
+      "consent_id": "CONSENT-0059-3684",
+      "subject_ref": "CAND-0059",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-17T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  },
+  "CAND-0060": {
+    "candidate_id": "CAND-0060",
+    "first_name": "Ronald",
+    "last_name": "Thompson",
+    "dob": "1982-06-25",
+    "ssn": "909-34-5494",
+    "address": {
+      "street": "059 Kenneth Isle",
+      "city": "Garytown",
+      "state": "DC",
+      "zip": "20001"
+    },
+    "license_number": "D6558154",
+    "license_state": "DC",
+    "email": "ronald.thompson@example.com",
+    "phone": "555-479-5101",
+    "consent": {
+      "consent_id": "CONSENT-0060-3985",
+      "subject_ref": "CAND-0060",
+      "purpose": "employment_screening",
+      "scopes": [
+        "credit",
+        "driving",
+        "identity"
+      ],
+      "issued_at": "2026-11-07T09:00:00Z",
+      "expires_at": "2028-12-31T23:59:59Z",
+      "issuer": "Northwind Logistics HR consent portal"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nlip-bgcheck.example/schemas/request.v1.json",
+  "title": "bgcheck.request/v1",
+  "description": "An HR user's request to the orchestrator. The orchestrator also accepts plain NLIP text such as 'Run a background check on CAND-0007'.",
+  "type": "object",
+  "required": ["candidate_id"],
+  "additionalProperties": false,
+  "properties": {
+    "candidate_id": {"type": "string", "pattern": "^CAND-\\d{4}$"},
+    "checks": {
+      "type": "array",
+      "items": {"enum": ["credit", "driving", "identity"]},
+      "uniqueItems": true,
+      "minItems": 1
+    }
+  }
+}

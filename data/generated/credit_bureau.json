@@ -1,0 +1,597 @@
+{
+  "953-26-1466": {
+    "ssn": "953-26-1466",
+    "full_name": "Michelle Perry",
+    "dob": "1967-03-14",
+    "open_accounts": 9,
+    "delinquencies_90d": 0,
+    "collections": 1,
+    "bankruptcies": [],
+    "score": 600
+  },
+  "986-70-2964": {
+    "ssn": "986-70-2964",
+    "full_name": "Matthew Jackson",
+    "dob": "1971-08-27",
+    "open_accounts": 6,
+    "delinquencies_90d": 0,
+    "collections": 1,
+    "bankruptcies": [],
+    "score": 811
+  },
+  "900-50-3756": {
+    "ssn": "900-50-3756",
+    "full_name": "Manuel Parker",
+    "dob": "1990-10-17",
+    "open_accounts": 7,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 605
+  },
+  "910-71-5204": {
+    "ssn": "910-71-5204",
+    "full_name": "Christopher Garcia",
+    "dob": "1986-02-13",
+    "open_accounts": 5,
+    "delinquencies_90d": 4,
+    "collections": 2,
+    "bankruptcies": [],
+    "score": 713
+  },
+  "913-89-8321": {
+    "ssn": "913-89-8321",
+    "full_name": "Allison Miller",
+    "dob": "1995-11-01",
+    "open_accounts": 4,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 715
+  },
+  "907-78-4541": {
+    "ssn": "907-78-4541",
+    "full_name": "Laura King",
+    "dob": "1992-01-01",
+    "open_accounts": 10,
+    "delinquencies_90d": 1,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 649
+  },
+  "931-30-7919": {
+    "ssn": "931-30-7919",
+    "full_name": "Jeffrey Brooks",
+    "dob": "1990-02-06",
+    "open_accounts": 10,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 671
+  },
+  "988-29-1403": {
+    "ssn": "988-29-1403",
+    "full_name": "Jared Morris",
+    "dob": "1981-05-18",
+    "open_accounts": 3,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 592
+  },
+  "958-68-1261": {
+    "ssn": "958-68-1261",
+    "full_name": "Mary Lopez",
+    "dob": "1996-09-27",
+    "open_accounts": 3,
+    "delinquencies_90d": 2,
+    "collections": 0,
+    "bankruptcies": [
+      {
+        "year": 2024,
+        "chapter": 7
+      }
+    ],
+    "score": 813
+  },
+  "956-33-5476": {
+    "ssn": "956-33-5476",
+    "full_name": "James Liu",
+    "dob": "1972-04-10",
+    "open_accounts": 9,
+    "delinquencies_90d": 1,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 589
+  },
+  "939-59-7974": {
+    "ssn": "939-59-7974",
+    "full_name": "David Kramer",
+    "dob": "1970-12-30",
+    "open_accounts": 11,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 757
+  },
+  "918-51-8042": {
+    "ssn": "918-51-8042",
+    "full_name": "Wendy Gibbs",
+    "dob": "1963-05-02",
+    "open_accounts": 5,
+    "delinquencies_90d": 1,
+    "collections": 2,
+    "bankruptcies": [],
+    "score": 642
+  },
+  "922-67-2361": {
+    "ssn": "922-67-2361",
+    "full_name": "Luis Cantu",
+    "dob": "1972-11-03",
+    "open_accounts": 2,
+    "delinquencies_90d": 4,
+    "collections": 2,
+    "bankruptcies": [],
+    "score": 575
+  },
+  "928-27-1088": {
+    "ssn": "928-27-1088",
+    "full_name": "Pamela Baker",
+    "dob": "1994-11-23",
+    "open_accounts": 7,
+    "delinquencies_90d": 0,
+    "collections": 1,
+    "bankruptcies": [],
+    "score": 793
+  },
+  "911-15-3434": {
+    "ssn": "911-15-3434",
+    "full_name": "Wayne Allen",
+    "dob": "1985-02-08",
+    "open_accounts": 4,
+    "delinquencies_90d": 2,
+    "collections": 0,
+    "bankruptcies": [
+      {
+        "year": 2015,
+        "chapter": 7
+      }
+    ],
+    "score": 777
+  },
+  "955-93-2984": {
+    "ssn": "955-93-2984",
+    "full_name": "Brian Washington",
+    "dob": "1993-08-17",
+    "open_accounts": 11,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 744
+  },
+  "909-58-2939": {
+    "ssn": "909-58-2939",
+    "full_name": "Rhonda Campbell",
+    "dob": "1979-06-10",
+    "open_accounts": 2,
+    "delinquencies_90d": 4,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 791
+  },
+  "988-20-9629": {
+    "ssn": "988-20-9629",
+    "full_name": "Matthew Smith",
+    "dob": "2005-08-28",
+    "open_accounts": 4,
+    "delinquencies_90d": 0,
+    "collections": 2,
+    "bankruptcies": [],
+    "score": 753
+  },
+  "913-41-8512": {
+    "ssn": "913-41-8512",
+    "full_name": "Alejandro Reed",
+    "dob": "1968-09-06",
+    "open_accounts": 6,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 653
+  },
+  "961-32-6381": {
+    "ssn": "961-32-6381",
+    "full_name": "Steven Burns",
+    "dob": "1986-01-21",
+    "open_accounts": 1,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 525
+  },
+  "903-68-4612": {
+    "ssn": "903-68-4612",
+    "full_name": "Caitlyn Barron",
+    "dob": "1981-03-13",
+    "open_accounts": 4,
+    "delinquencies_90d": 0,
+    "collections": 2,
+    "bankruptcies": [],
+    "score": 585
+  },
+  "962-50-8127": {
+    "ssn": "962-50-8127",
+    "full_name": "Dawn Diaz",
+    "dob": "1984-03-19",
+    "open_accounts": 11,
+    "delinquencies_90d": 4,
+    "collections": 2,
+    "bankruptcies": [],
+    "score": 768
+  },
+  "907-55-2780": {
+    "ssn": "907-55-2780",
+    "full_name": "Brian Graves",
+    "dob": "1969-08-13",
+    "open_accounts": 10,
+    "delinquencies_90d": 0,
+    "collections": 2,
+    "bankruptcies": [],
+    "score": 773
+  },
+  "912-94-5270": {
+    "ssn": "912-94-5270",
+    "full_name": "Gabriella Ellis",
+    "dob": "1973-03-17",
+    "open_accounts": 5,
+    "delinquencies_90d": 2,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 785
+  },
+  "987-22-1844": {
+    "ssn": "987-22-1844",
+    "full_name": "Molly Mckay",
+    "dob": "1970-08-10",
+    "open_accounts": 12,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 607
+  },
+  "944-62-5285": {
+    "ssn": "944-62-5285",
+    "full_name": "Erica Silva",
+    "dob": "1998-07-14",
+    "open_accounts": 5,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 549
+  },
+  "913-28-6637": {
+    "ssn": "913-28-6637",
+    "full_name": "Sandra Norris",
+    "dob": "1974-06-19",
+    "open_accounts": 6,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 731
+  },
+  "902-22-7764": {
+    "ssn": "902-22-7764",
+    "full_name": "Amanda Taylor",
+    "dob": "1971-11-22",
+    "open_accounts": 2,
+    "delinquencies_90d": 0,
+    "collections": 1,
+    "bankruptcies": [],
+    "score": 599
+  },
+  "973-62-1867": {
+    "ssn": "973-62-1867",
+    "full_name": "Kevin Lloyd",
+    "dob": "1968-11-11",
+    "open_accounts": 9,
+    "delinquencies_90d": 2,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 648
+  },
+  "962-60-1546": {
+    "ssn": "962-60-1546",
+    "full_name": "Andrew Garcia",
+    "dob": "1990-11-08",
+    "open_accounts": 10,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 543
+  },
+  "928-24-7813": {
+    "ssn": "928-24-7813",
+    "full_name": "Mark Robinson",
+    "dob": "1994-08-14",
+    "open_accounts": 12,
+    "delinquencies_90d": 2,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 736
+  },
+  "924-57-1268": {
+    "ssn": "924-57-1268",
+    "full_name": "Jenny Leon",
+    "dob": "1974-06-19",
+    "open_accounts": 11,
+    "delinquencies_90d": 0,
+    "collections": 2,
+    "bankruptcies": [],
+    "score": 689
+  },
+  "980-89-2636": {
+    "ssn": "980-89-2636",
+    "full_name": "Amanda Nelson",
+    "dob": "1992-08-20",
+    "open_accounts": 3,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 546
+  },
+  "906-27-6006": {
+    "ssn": "906-27-6006",
+    "full_name": "Chad Mays",
+    "dob": "1983-10-22",
+    "open_accounts": 11,
+    "delinquencies_90d": 1,
+    "collections": 0,
+    "bankruptcies": [
+      {
+        "year": 2024,
+        "chapter": 13
+      }
+    ],
+    "score": 529
+  },
+  "938-95-9449": {
+    "ssn": "938-95-9449",
+    "full_name": "Andrew English",
+    "dob": "1985-04-18",
+    "open_accounts": 8,
+    "delinquencies_90d": 2,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 530
+  },
+  "998-75-2118": {
+    "ssn": "998-75-2118",
+    "full_name": "Claire Wells",
+    "dob": "1979-12-11",
+    "open_accounts": 1,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 687
+  },
+  "984-36-6221": {
+    "ssn": "984-36-6221",
+    "full_name": "Kevin Aguilar",
+    "dob": "1990-10-12",
+    "open_accounts": 5,
+    "delinquencies_90d": 0,
+    "collections": 2,
+    "bankruptcies": [],
+    "score": 670
+  },
+  "973-99-5338": {
+    "ssn": "973-99-5338",
+    "full_name": "Jack Russell",
+    "dob": "1973-05-21",
+    "open_accounts": 12,
+    "delinquencies_90d": 2,
+    "collections": 1,
+    "bankruptcies": [],
+    "score": 694
+  },
+  "973-68-9769": {
+    "ssn": "973-68-9769",
+    "full_name": "Robert Jackson",
+    "dob": "1969-08-09",
+    "open_accounts": 7,
+    "delinquencies_90d": 4,
+    "collections": 1,
+    "bankruptcies": [],
+    "score": 720
+  },
+  "929-90-9494": {
+    "ssn": "929-90-9494",
+    "full_name": "Michael Tyler",
+    "dob": "1970-05-05",
+    "open_accounts": 12,
+    "delinquencies_90d": 1,
+    "collections": 1,
+    "bankruptcies": [],
+    "score": 526
+  },
+  "900-29-1401": {
+    "ssn": "900-29-1401",
+    "full_name": "Jill Montgomery",
+    "dob": "1984-06-13",
+    "open_accounts": 5,
+    "delinquencies_90d": 0,
+    "collections": 2,
+    "bankruptcies": [],
+    "score": 616
+  },
+  "939-65-8751": {
+    "ssn": "939-65-8751",
+    "full_name": "Angie Jenkins",
+    "dob": "1965-10-21",
+    "open_accounts": 8,
+    "delinquencies_90d": 1,
+    "collections": 2,
+    "bankruptcies": [],
+    "score": 645
+  },
+  "972-41-2006": {
+    "ssn": "972-41-2006",
+    "full_name": "Julie Gould",
+    "dob": "1984-06-29",
+    "open_accounts": 9,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 565
+  },
+  "976-33-2139": {
+    "ssn": "976-33-2139",
+    "full_name": "Nicole Garcia",
+    "dob": "1997-04-01",
+    "open_accounts": 2,
+    "delinquencies_90d": 2,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 540
+  },
+  "940-21-2262": {
+    "ssn": "940-21-2262",
+    "full_name": "Ian Smith",
+    "dob": "1987-08-09",
+    "open_accounts": 2,
+    "delinquencies_90d": 4,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 784
+  },
+  "902-78-7799": {
+    "ssn": "902-78-7799",
+    "full_name": "Amanda Hines",
+    "dob": "1978-06-25",
+    "open_accounts": 10,
+    "delinquencies_90d": 2,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 606
+  },
+  "936-29-8187": {
+    "ssn": "936-29-8187",
+    "full_name": "John Boyd",
+    "dob": "1991-01-04",
+    "open_accounts": 4,
+    "delinquencies_90d": 1,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 714
+  },
+  "983-77-8686": {
+    "ssn": "983-77-8686",
+    "full_name": "Sherry Williamson",
+    "dob": "1988-08-29",
+    "open_accounts": 10,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 778
+  },
+  "907-11-3629": {
+    "ssn": "907-11-3629",
+    "full_name": "Tracie Howell",
+    "dob": "1999-11-12",
+    "open_accounts": 8,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 580
+  },
+  "952-70-1498": {
+    "ssn": "952-70-1498",
+    "full_name": "John Johnson",
+    "dob": "2002-06-27",
+    "open_accounts": 4,
+    "delinquencies_90d": 2,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 788
+  },
+  "920-50-4139": {
+    "ssn": "920-50-4139",
+    "full_name": "Ryan Weaver",
+    "dob": "1970-10-13",
+    "open_accounts": 10,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 708
+  },
+  "942-10-1533": {
+    "ssn": "942-10-1533",
+    "full_name": "Heather Barker",
+    "dob": "1975-07-13",
+    "open_accounts": 10,
+    "delinquencies_90d": 2,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 787
+  },
+  "995-52-5240": {
+    "ssn": "995-52-5240",
+    "full_name": "Stephanie Rivers",
+    "dob": "1978-12-05",
+    "open_accounts": 10,
+    "delinquencies_90d": 0,
+    "collections": 2,
+    "bankruptcies": [],
+    "score": 788
+  },
+  "919-98-5143": {
+    "ssn": "919-98-5143",
+    "full_name": "Kaitlyn Smith",
+    "dob": "1970-10-08",
+    "open_accounts": 9,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 826
+  },
+  "968-10-2833": {
+    "ssn": "968-10-2833",
+    "full_name": "Todd Clark",
+    "dob": "1997-09-18",
+    "open_accounts": 2,
+    "delinquencies_90d": 2,
+    "collections": 1,
+    "bankruptcies": [],
+    "score": 650
+  },
+  "982-81-2492": {
+    "ssn": "982-81-2492",
+    "full_name": "Michelle Walker",
+    "dob": "1971-11-23",
+    "open_accounts": 4,
+    "delinquencies_90d": 0,
+    "collections": 1,
+    "bankruptcies": [],
+    "score": 691
+  },
+  "913-87-6663": {
+    "ssn": "913-87-6663",
+    "full_name": "Derek Scott",
+    "dob": "2003-12-07",
+    "open_accounts": 12,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 655
+  },
+  "909-34-5494": {
+    "ssn": "909-34-5494",
+    "full_name": "Ronald Thompson",
+    "dob": "1982-06-25",
+    "open_accounts": 1,
+    "delinquencies_90d": 0,
+    "collections": 0,
+    "bankruptcies": [],
+    "score": 578
+  }
+}

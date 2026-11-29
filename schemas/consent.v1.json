@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nlip-bgcheck.example/schemas/consent.v1.json",
+  "title": "bgcheck.consent/v1",
+  "description": "The candidate's consent, carried as an NLIP token/authorization submessage. Day 1 tokens are unsigned (v1.<base64url json>.unsigned); signing comes later.",
+  "type": "object",
+  "required": ["consent_id", "subject_ref", "purpose", "scopes", "issued_at", "expires_at", "issuer"],
+  "additionalProperties": false,
+  "properties": {
+    "consent_id": {"type": "string"},
+    "subject_ref": {"type": "string"},
+    "purpose": {"enum": ["employment_screening"]},
+    "scopes": {"type": "array", "items": {"enum": ["credit", "driving", "identity"]}, "uniqueItems": true},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "issuer": {"type": "string"}
+  }
+}

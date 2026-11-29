@@ -1,0 +1,10 @@
+{
+  "_comment": "Data-minimisation policy: the only candidate fields the employer may send to each kind of check. Everything else (email, phone, full SSN where not needed) must stay inside the employer.",
+  "purpose": "employment_screening",
+  "employer": {"org": "Northwind Logistics (employer)", "agent": "orchestrator"},
+  "checks": {
+    "credit":   {"fields": ["full_name", "dob", "ssn", "address"]},
+    "driving":  {"fields": ["full_name", "dob", "license_number", "license_state"]},
+    "identity": {"fields": ["full_name", "dob", "ssn_last4", "address"]}
+  }
+}

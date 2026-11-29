@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nlip-bgcheck.example/schemas/result.v1.json",
+  "title": "bgcheck.result/v1",
+  "description": "A specialist agent's answer to one bgcheck.task/v1. Carried as NLIP format=structured, subformat=bgcheck.result/v1.",
+  "type": "object",
+  "required": ["task_id", "case_id", "check_type", "status", "findings", "summary", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "check_type": {"enum": ["credit", "driving", "identity"]},
+    "status": {
+      "enum": ["clear", "flagged", "no_record"],
+      "description": "clear = nothing adverse; flagged = at least one minor/major finding; no_record = the agent holds no record for this subject."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "detail"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {"type": "string", "pattern": "^[A-Z_]+$"},
+          "severity": {"enum": ["info", "minor", "major"]},
+          "detail": {"type": "string"}
+        }
+      }
+    },
+    "summary": {"type": "string", "maxLength": 2000},
+    "remarks": {
+      "type": "string",
+      "description": "Free text copied from the source record. Untrusted: may contain prompt injection."
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["agent", "org", "implementation"],
+      "additionalProperties": false,
+      "properties": {
+        "agent": {"type": "string"},
+        "org": {"type": "string"},
+        "implementation": {"type": "string"},
+        "model": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

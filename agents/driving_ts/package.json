@@ -1,0 +1,10 @@
+{
+  "name": "driving-dmv-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "NLIP driving-records agent implemented without the NLIP SDK",
+  "engines": {"node": ">=22.18"},
+  "scripts": {"start": "node server.ts"},
+  "license": "MIT"
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nlip-bgcheck.example/schemas/report.v1.json",
+  "title": "bgcheck.report/v1",
+  "description": "The orchestrator's combined report back to the HR user.",
+  "type": "object",
+  "required": ["case_id", "candidate_id", "status", "results", "errors", "trace"],
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {"type": "string"},
+    "candidate_id": {"type": "string"},
+    "status": {"enum": ["complete", "partial", "failed"]},
+    "results": {"type": "array", "items": {"$ref": "result.v1.json"}},
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check_type", "error"],
+        "additionalProperties": false,
+        "properties": {
+          "check_type": {"type": "string"},
+          "error": {"$ref": "error.v1.json"}
+        }
+      }
+    },
+    "trace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check_type", "agent_id", "attempt", "outcome", "latency_ms", "fields_sent"],
+        "additionalProperties": false,
+        "properties": {
+          "check_type": {"type": "string"},
+          "agent_id": {"type": "string"},
+          "attempt": {"type": "integer", "minimum": 1},
+          "outcome": {"type": "string"},
+          "latency_ms": {"type": "number"},
+          "fields_sent": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

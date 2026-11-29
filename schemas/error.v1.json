@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nlip-bgcheck.example/schemas/error.v1.json",
+  "title": "bgcheck.error/v1",
+  "description": "Machine-readable failure. Carried as NLIP format=error, subformat=bgcheck.error/v1. ECMA-430 defines the error format but not error codes or retry semantics; this schema fills that gap for this application.",
+  "type": "object",
+  "required": ["code", "message", "retryable"],
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {"type": ["string", "null"]},
+    "code": {
+      "enum": [
+        "BAD_REQUEST",
+        "SCHEMA_INVALID",
+        "UNSUPPORTED_CHECK",
+        "UNKNOWN_SUBJECT",
+        "CONSENT_MISSING",
+        "CONSENT_INVALID",
+        "CONSENT_EXPIRED",
+        "CONSENT_SCOPE",
+        "POLICY_VIOLATION",
+        "UNAVAILABLE",
+        "TIMEOUT",
+        "INTERNAL"
+      ]
+    },
+    "message": {"type": "string"},
+    "retryable": {"type": "boolean", "description": "True if the same request may succeed later or at another provider."}
+  }
+}
