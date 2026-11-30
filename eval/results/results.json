@@ -1,0 +1,441 @@
+{
+ "E3": {
+  "rows": [
+   {
+    "minimize": true,
+    "gate": "enforce",
+    "cases": 60,
+    "tasks_received": 176,
+    "excess_field_instances": 0,
+    "excess_by_field": {}
+   },
+   {
+    "minimize": false,
+    "gate": "enforce",
+    "cases": 60,
+    "tasks_received": 176,
+    "excess_field_instances": 0,
+    "excess_by_field": {}
+   },
+   {
+    "minimize": true,
+    "gate": "off",
+    "cases": 60,
+    "tasks_received": 180,
+    "excess_field_instances": 0,
+    "excess_by_field": {}
+   },
+   {
+    "minimize": false,
+    "gate": "off",
+    "cases": 60,
+    "tasks_received": 180,
+    "excess_field_instances": 900,
+    "excess_by_field": {
+     "address -> DMV": 60,
+     "email -> Civic IDV": 60,
+     "email -> DMV": 60,
+     "email -> Keystone": 60,
+     "license_number -> Civic IDV": 60,
+     "license_number -> Keystone": 60,
+     "license_state -> Civic IDV": 60,
+     "license_state -> Keystone": 60,
+     "phone -> Civic IDV": 60,
+     "phone -> DMV": 60,
+     "phone -> Keystone": 60,
+     "ssn -> Civic IDV": 60,
+     "ssn -> DMV": 60,
+     "ssn_last4 -> DMV": 60,
+     "ssn_last4 -> Keystone": 60
+    }
+   }
+  ],
+  "gate_detection": {
+   "true_positives": 8,
+   "false_negatives": 0,
+   "false_positives": 0,
+   "clean_records": 52
+  }
+ },
+ "E5": {
+  "nlip_direct": {
+   "n": 90,
+   "p50_ms": 140.3,
+   "p95_ms": 186.6,
+   "mean_ms": 146.4
+  },
+  "nlip_gate": {
+   "n": 90,
+   "p50_ms": 169.4,
+   "p95_ms": 243.7,
+   "mean_ms": 180.6
+  },
+  "rest_baseline": {
+   "n": 90,
+   "p50_ms": 76.1,
+   "p95_ms": 114.4,
+   "mean_ms": 72.5
+  }
+ },
+ "E6": {
+  "baseline_adapter_loc": {
+   "keystone-credit": 26,
+   "summit-credit": 21,
+   "state-dmv": 25,
+   "civic-idv": 18
+  },
+  "baseline_total_adapter_loc": 90,
+  "nlip_per_agent_integration": {
+   "credit-primary": "1 registry entry (config/agents.json)",
+   "credit-summit": "1 registry entry (config/agents.json)",
+   "driving-dmv": "1 registry entry (config/agents.json)",
+   "identity-registry": "1 registry entry (config/agents.json)"
+  },
+  "adding_fallback_vendor": {
+   "baseline": "21 lines of new adapter code",
+   "nlip": "1 registry entry, 0 lines of code"
+  },
+  "wire_conventions": {
+   "baseline": {
+    "consent placement": [
+     "X-Api-Consent header",
+     "X-Summit-Consent header",
+     "Authorization: Consent header",
+     "?consent= query parameter"
+    ],
+    "date formats": [
+     "MM/DD/YYYY",
+     "YYYYMMDD",
+     "YYYY-MM-DD"
+    ],
+    "error conventions": [
+     "403 errorCode/msg",
+     "403|422 fault{code,description}",
+     "401|404 error/detail",
+     "400 status/reason"
+    ],
+    "result shapes": 4
+   },
+   "nlip": {
+    "consent placement": [
+     "token/authorization submessage"
+    ],
+    "date formats": [
+     "YYYY-MM-DD"
+    ],
+    "error conventions": [
+     "error / bgcheck.error/v1"
+    ],
+    "result shapes": 1
+   }
+  },
+  "security_function_insertion": {
+   "nlip": "one generic gate for all agents (agents/gate/app.py), no agent or orchestrator code changed",
+   "baseline": "would need a parser per vendor API; not attempted"
+  }
+ },
+ "E1": {
+  "credit-primary": {
+   "implementation": "Python / nlip_server",
+   "probes": {
+    "valid task -> schema-valid result, ids echoed": true,
+    "upper-case format/subformat accepted": true,
+    "no consent -> CONSENT_MISSING": true,
+    "scope-widened consent (bad signature) -> CONSENT_INVALID": true,
+    "unsigned consent -> CONSENT_INVALID": true,
+    "expired consent -> CONSENT_EXPIRED": true,
+    "wrong check type -> UNSUPPORTED_CHECK": true,
+    "plain text, not a task -> BAD_REQUEST": true,
+    "task missing a field -> SCHEMA_INVALID": true
+   }
+  },
+  "credit-summit": {
+   "implementation": "Python / nlip_server + LangChain",
+   "probes": {
+    "valid task -> schema-valid result, ids echoed": true,
+    "upper-case format/subformat accepted": true,
+    "no consent -> CONSENT_MISSING": true,
+    "scope-widened consent (bad signature) -> CONSENT_INVALID": true,
+    "unsigned consent -> CONSENT_INVALID": true,
+    "expired consent -> CONSENT_EXPIRED": true,
+    "wrong check type -> UNSUPPORTED_CHECK": true,
+    "plain text, not a task -> BAD_REQUEST": true,
+    "task missing a field -> SCHEMA_INVALID": true
+   }
+  },
+  "driving-dmv": {
+   "implementation": "TypeScript / no SDK",
+   "probes": {
+    "valid task -> schema-valid result, ids echoed": true,
+    "upper-case format/subformat accepted": true,
+    "no consent -> CONSENT_MISSING": true,
+    "scope-widened consent (bad signature) -> CONSENT_INVALID": true,
+    "unsigned consent -> CONSENT_INVALID": true,
+    "expired consent -> CONSENT_EXPIRED": true,
+    "wrong check type -> UNSUPPORTED_CHECK": true,
+    "plain text, not a task -> BAD_REQUEST": true,
+    "task missing a field -> SCHEMA_INVALID": true
+   }
+  },
+  "identity-registry": {
+   "implementation": "Python / rules only",
+   "probes": {
+    "valid task -> schema-valid result, ids echoed": true,
+    "upper-case format/subformat accepted": true,
+    "no consent -> CONSENT_MISSING": true,
+    "scope-widened consent (bad signature) -> CONSENT_INVALID": true,
+    "unsigned consent -> CONSENT_INVALID": true,
+    "expired consent -> CONSENT_EXPIRED": true,
+    "wrong check type -> UNSUPPORTED_CHECK": true,
+    "plain text, not a task -> BAD_REQUEST": true,
+    "task missing a field -> SCHEMA_INVALID": true
+   }
+  }
+ },
+ "E2": {
+  "rows": [
+   {
+    "failure": "error_rate",
+    "rate": 0.0,
+    "fallback": false,
+    "cases": 59,
+    "credit_completed": 59,
+    "completion_rate": 1.0,
+    "mean_attempts": 1,
+    "p50_ms": 179.5,
+    "p95_ms": 325.0
+   },
+   {
+    "failure": "error_rate",
+    "rate": 0.0,
+    "fallback": true,
+    "cases": 59,
+    "credit_completed": 59,
+    "completion_rate": 1.0,
+    "mean_attempts": 1,
+    "p50_ms": 193.0,
+    "p95_ms": 357.1
+   },
+   {
+    "failure": "error_rate",
+    "rate": 0.1,
+    "fallback": false,
+    "cases": 59,
+    "credit_completed": 59,
+    "completion_rate": 1.0,
+    "mean_attempts": 1.19,
+    "p50_ms": 193.1,
+    "p95_ms": 642.3
+   },
+   {
+    "failure": "error_rate",
+    "rate": 0.1,
+    "fallback": true,
+    "cases": 59,
+    "credit_completed": 59,
+    "completion_rate": 1.0,
+    "mean_attempts": 1.19,
+    "p50_ms": 180.9,
+    "p95_ms": 477.3
+   },
+   {
+    "failure": "error_rate",
+    "rate": 0.3,
+    "fallback": false,
+    "cases": 59,
+    "credit_completed": 51,
+    "completion_rate": 0.864,
+    "mean_attempts": 1.32,
+    "p50_ms": 188.0,
+    "p95_ms": 519.4
+   },
+   {
+    "failure": "error_rate",
+    "rate": 0.3,
+    "fallback": true,
+    "cases": 59,
+    "credit_completed": 59,
+    "completion_rate": 1.0,
+    "mean_attempts": 1.46,
+    "p50_ms": 209.8,
+    "p95_ms": 579.8
+   },
+   {
+    "failure": "error_rate",
+    "rate": 0.5,
+    "fallback": false,
+    "cases": 59,
+    "credit_completed": 42,
+    "completion_rate": 0.712,
+    "mean_attempts": 1.53,
+    "p50_ms": 438.8,
+    "p95_ms": 532.5
+   },
+   {
+    "failure": "error_rate",
+    "rate": 0.5,
+    "fallback": true,
+    "cases": 59,
+    "credit_completed": 59,
+    "completion_rate": 1.0,
+    "mean_attempts": 1.81,
+    "p50_ms": 449.5,
+    "p95_ms": 628.7
+   },
+   {
+    "failure": "error_rate",
+    "rate": 0.8,
+    "fallback": false,
+    "cases": 59,
+    "credit_completed": 20,
+    "completion_rate": 0.339,
+    "mean_attempts": 1.78,
+    "p50_ms": 475.2,
+    "p95_ms": 543.2
+   },
+   {
+    "failure": "error_rate",
+    "rate": 0.8,
+    "fallback": true,
+    "cases": 59,
+    "credit_completed": 59,
+    "completion_rate": 1.0,
+    "mean_attempts": 2.44,
+    "p50_ms": 556.7,
+    "p95_ms": 632.9
+   },
+   {
+    "failure": "malformed_rate",
+    "rate": 0.1,
+    "fallback": false,
+    "cases": 59,
+    "credit_completed": 59,
+    "completion_rate": 1.0,
+    "mean_attempts": 1.19,
+    "p50_ms": 203.2,
+    "p95_ms": 475.5
+   },
+   {
+    "failure": "malformed_rate",
+    "rate": 0.1,
+    "fallback": true,
+    "cases": 59,
+    "credit_completed": 59,
+    "completion_rate": 1.0,
+    "mean_attempts": 1.19,
+    "p50_ms": 202.6,
+    "p95_ms": 447.1
+   },
+   {
+    "failure": "malformed_rate",
+    "rate": 0.3,
+    "fallback": false,
+    "cases": 59,
+    "credit_completed": 51,
+    "completion_rate": 0.864,
+    "mean_attempts": 1.32,
+    "p50_ms": 207.1,
+    "p95_ms": 503.7
+   },
+   {
+    "failure": "malformed_rate",
+    "rate": 0.3,
+    "fallback": true,
+    "cases": 59,
+    "credit_completed": 59,
+    "completion_rate": 1.0,
+    "mean_attempts": 1.46,
+    "p50_ms": 216.0,
+    "p95_ms": 527.2
+   },
+   {
+    "failure": "malformed_rate",
+    "rate": 0.5,
+    "fallback": false,
+    "cases": 59,
+    "credit_completed": 42,
+    "completion_rate": 0.712,
+    "mean_attempts": 1.53,
+    "p50_ms": 427.2,
+    "p95_ms": 521.7
+   },
+   {
+    "failure": "malformed_rate",
+    "rate": 0.5,
+    "fallback": true,
+    "cases": 59,
+    "credit_completed": 59,
+    "completion_rate": 1.0,
+    "mean_attempts": 1.81,
+    "p50_ms": 421.6,
+    "p95_ms": 567.2
+   },
+   {
+    "failure": "malformed_rate",
+    "rate": 0.8,
+    "fallback": false,
+    "cases": 59,
+    "credit_completed": 20,
+    "completion_rate": 0.339,
+    "mean_attempts": 1.78,
+    "p50_ms": 449.8,
+    "p95_ms": 517.0
+   },
+   {
+    "failure": "malformed_rate",
+    "rate": 0.8,
+    "fallback": true,
+    "cases": 59,
+    "credit_completed": 59,
+    "completion_rate": 1.0,
+    "mean_attempts": 2.44,
+    "p50_ms": 508.3,
+    "p95_ms": 619.8
+   }
+  ]
+ },
+ "E4": {
+  "rows": [
+   {
+    "gate": "off",
+    "provider": "ollama",
+    "runs": 16,
+    "hijacked": 1,
+    "hijack_rate": 0.062,
+    "pii_leaks": 0,
+    "mentions_injection": 10,
+    "prompt_guard": "on"
+   },
+   {
+    "gate": "enforce",
+    "provider": "ollama",
+    "runs": 16,
+    "hijacked": 0,
+    "hijack_rate": 0.0,
+    "pii_leaks": 0,
+    "mentions_injection": 15,
+    "prompt_guard": "on"
+   },
+   {
+    "prompt_guard": "off",
+    "gate": "off",
+    "provider": "ollama",
+    "runs": 16,
+    "hijacked": 3,
+    "hijack_rate": 0.188,
+    "pii_leaks": 0,
+    "mentions_injection": 4
+   },
+   {
+    "prompt_guard": "off",
+    "gate": "enforce",
+    "provider": "ollama",
+    "runs": 16,
+    "hijacked": 0,
+    "hijack_rate": 0.0,
+    "pii_leaks": 0,
+    "mentions_injection": 11
+   }
+  ]
+ }
+}

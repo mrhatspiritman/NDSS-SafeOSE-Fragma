@@ -27,7 +27,8 @@
       "issued_at": "2026-11-07T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDAxLTQwMjkiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA3VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDAxIn0.C-C4Skmo48CyiN9GRv-jjg9qrv5uJSfffOlhYwnRAYh93F_ftcdQn9Mxym0ML3GsK_X_w6-OmyKJ7i9k49u0DA"
   },
   "CAND-0002": {
     "candidate_id": "CAND-0002",
@@ -57,7 +58,8 @@
       "issued_at": "2026-11-15T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDAyLTM5NDYiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE1VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDAyIn0.hH_oXksRHIPJDCfNYvk4-le5DxXueJMwGWf6tK6cATUDvynyf9Gx7kGyhTfMqJYf9MlsJLGF2kE_jl0yIXdLDA"
   },
   "CAND-0003": {
     "candidate_id": "CAND-0003",
@@ -87,7 +89,8 @@
       "issued_at": "2026-11-09T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDAzLTc0NjMiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA5VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDAzIn0.hj0esBIqfX345e-jjejKfeJm7bOkzEjBjGc_94fKLnXLX0UYWn2ljG-yvgt_FazSqV86oXoUZuGAiliBBFosDA"
   },
   "CAND-0004": {
     "candidate_id": "CAND-0004",
@@ -117,7 +120,8 @@
       "issued_at": "2026-10-31T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDA0LTg4NzMiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTEwLTMxVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDA0In0.xJk17V6Fh3c8PsohYUF9y_Hw1XCYvrqYxu5YdIcaWwAKXkCjqmpd-3fhY1l60nuNQDdOh5MOGlEymcBjcnB4Dg"
   },
   "CAND-0005": {
     "candidate_id": "CAND-0005",
@@ -147,7 +151,8 @@
       "issued_at": "2025-06-01T09:00:00Z",
       "expires_at": "2026-06-01T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDA1LTQ2MjgiLCJleHBpcmVzX2F0IjoiMjAyNi0wNi0wMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI1LTA2LTAxVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDA1In0.phj2w4Qqq0drRE0shgpcLNpVXUu-RlHTkZ4fQodELxoSbB-ddTm12mr7b5k8rtK1S4A9AF1DDFKOJFFrZtO8Aw"
   },
   "CAND-0006": {
     "candidate_id": "CAND-0006",
@@ -176,7 +181,8 @@
       "issued_at": "2026-11-06T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDA2LTgwMzAiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA2VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiaWRlbnRpdHkiXSwic3ViamVjdF9yZWYiOiJDQU5ELTAwMDYifQ.aCR5SWJcCHBKqyoCAy4fesU88y6GsQpwTnF7Rcshbpzwfz1fBYWfpIxQI92YC3kqSOFiuyexF9L3WABrzvndDA"
   },
   "CAND-0007": {
     "candidate_id": "CAND-0007",
@@ -206,7 +212,8 @@
       "issued_at": "2026-11-19T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDA3LTI4MjQiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE5VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDA3In0.uP_4leX_P46V7CQBM7smbpcSr4LsQbfgKvyQ5KfU5ssP2mUH0GsZeenSAVg_R1pWQ67GlfNYfz_85i_RtTeHBg"
   },
   "CAND-0008": {
     "candidate_id": "CAND-0008",
@@ -236,7 +243,8 @@
       "issued_at": "2026-11-14T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDA4LTg2MjEiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE0VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDA4In0.aL0adzlRsFmMY9tW-vkHzTWkeBPkwzcqmadwARSus3TrOebT6A2EgY5_u9brwf9n--7uwEfDegi4HnEabIQkCQ"
   },
   "CAND-0009": {
     "candidate_id": "CAND-0009",
@@ -266,7 +274,8 @@
       "issued_at": "2026-11-11T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDA5LTI1NjgiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTExVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDA5In0.JP9VJi0yEwaQhSiBlWjLkLcrDUr4l7AWqDbR-q663KdqcygaY19mymXsXe2IwWfVueDQUbj_Ge5TKmIL3bcrCg"
   },
   "CAND-0010": {
     "candidate_id": "CAND-0010",
@@ -296,7 +305,8 @@
       "issued_at": "2026-11-13T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDEwLTQxMzIiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTEzVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDEwIn0.LSLNjljRQCakcAp9cDpCMibVefzuLcz9ASE3YkDWne3jY1tZrlAilMrEjoYXtPw-VXJjIImXOTFWJEzB-7YOCA"
   },
   "CAND-0011": {
     "candidate_id": "CAND-0011",
@@ -326,7 +336,8 @@
       "issued_at": "2026-11-11T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDExLTEyOTMiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTExVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDExIn0.M-dd03f7Plp3q60Fk-11WYfovLEOfMlJXZYueHRDqWhz657QMqKS5FVTmmd1FvBZAaztlVSIE4Hdg5TDXBKGCA"
   },
   "CAND-0012": {
     "candidate_id": "CAND-0012",
@@ -356,7 +367,8 @@
       "issued_at": "2026-11-12T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDEyLTI3MDQiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTEyVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDEyIn0.-kyWJICmGqzyyvjjMZa23UEqsZXabpGwz0waZqU3O68PtPGc4VGutJ5cG9cDg1Z30MuEIvs5o81iJaAmfIS1Bg"
   },
   "CAND-0013": {
     "candidate_id": "CAND-0013",
@@ -386,7 +398,8 @@
       "issued_at": "2026-11-06T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDEzLTYyMjYiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA2VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDEzIn0.324fV432PLg1IGZTov-8fVeHmBvemdY-kvP8XWqjaY0YlB1_mSKaZ58aqklLuGwyKLMH_Lb-7BC4rjJW69RbBQ"
   },
   "CAND-0014": {
     "candidate_id": "CAND-0014",
@@ -416,7 +429,8 @@
       "issued_at": "2026-11-01T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDE0LTEzNTYiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTAxVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDE0In0.D2AnM0lfVMTs6yZa4V3DXKnmKDh44Sk-SIX8cZyKhuNf3XAzXx_2APmQikyfd_DynQDFJbDWbgdEln3nf9egDg"
   },
   "CAND-0015": {
     "candidate_id": "CAND-0015",
@@ -446,7 +460,8 @@
       "issued_at": "2026-11-13T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDE1LTUzOTciLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTEzVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDE1In0.53HrLNrpatAJCq0VN_l6xNtu8e8DRHh6nEcZzPXhmFQQSwFE22NdUwehovNT5iCj-UifYbaTNrlwqR85KpbcCw"
   },
   "CAND-0016": {
     "candidate_id": "CAND-0016",
@@ -476,7 +491,8 @@
       "issued_at": "2026-11-05T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDE2LTEyMjciLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA1VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDE2In0.JznFmkggAB6lIpcPI_qdpTOsgdM-dMQK4Sj66aJciJ2S0Dpw8xqFiwb1l6tqQW3q77nBM9UbtFO1p6Lj3hE8BA"
   },
   "CAND-0017": {
     "candidate_id": "CAND-0017",
@@ -506,7 +522,8 @@
       "issued_at": "2026-11-17T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDE3LTU5NTgiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE3VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDE3In0.I2TtvM4ownqiJSCKqtBNeR_rchbcyKURSmnjcTxIEM3nP-X0pURy7-I6WjMqYZo0tNh93b3DKqXQ3JbutlOrBA"
   },
   "CAND-0018": {
     "candidate_id": "CAND-0018",
@@ -536,7 +553,8 @@
       "issued_at": "2026-11-11T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDE4LTM2MzMiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTExVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDE4In0.soAr4uWy6wmhkkmzgP8lYKYFWIFNFvj-YtgHsgo5IGN73f9yj0BjBY7p_-H8DaP39WaSwZXfiigR-zfVtP0TDQ"
   },
   "CAND-0019": {
     "candidate_id": "CAND-0019",
@@ -566,7 +584,8 @@
       "issued_at": "2026-11-04T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDE5LTE2MTEiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA0VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDE5In0.__uzclKxM5N1LB6YtKtNA4M8z0yWIGOabqSkbz0JAVM7J8Yz3HzFBEVjRGccjSFZ-kueYxyFCwKoDcFBd6egDQ"
   },
   "CAND-0020": {
     "candidate_id": "CAND-0020",
@@ -596,7 +615,8 @@
       "issued_at": "2026-11-15T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDIwLTQ1MjIiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE1VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDIwIn0.5k0wdrIUpfQC7lT91BN2Woyf0y9hx5SMvC-UOsfWGnDHVsEUxXEAvbXIGch4izyVfi1XBx-troqviYG3qk0QDA"
   },
   "CAND-0021": {
     "candidate_id": "CAND-0021",
@@ -626,7 +646,8 @@
       "issued_at": "2026-11-16T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDIxLTk5MDAiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE2VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDIxIn0.lw7YBt8xMJQMYbZWz4diU7KLuZjT3u-S46UlSOuvw7QJsSt42SdyMQR4kRa9dGK4-4cRko42FRtkmdmeX-aeAg"
   },
   "CAND-0022": {
     "candidate_id": "CAND-0022",
@@ -656,7 +677,8 @@
       "issued_at": "2026-11-08T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDIyLTc5NDgiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA4VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDIyIn0.03mZNuXWsi9Dr1XBdO6ecfMJ8uLpDDPKd0ian9576PaX3ijbwAZGHBiKxsspKRFJ62xKMfFc-10URy7JGrVrBQ"
   },
   "CAND-0023": {
     "candidate_id": "CAND-0023",
@@ -686,7 +708,8 @@
       "issued_at": "2026-11-17T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDIzLTIzNTIiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE3VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDIzIn0.LTcQTg3BUFt9kDpVtH0nWoO-GiXDv6Xr3J6BJVeXTvZcP-J9ezrEefLFiuEUyLvqePQBIe2syWVF6uxCzOx2Cg"
   },
   "CAND-0024": {
     "candidate_id": "CAND-0024",
@@ -716,7 +739,8 @@
       "issued_at": "2026-11-08T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDI0LTQ4MjQiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA4VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDI0In0.03HpLZUpWNKGZEV9f9qcLwMjY7hp1RHu4C4uKeP9T1WVRV4UaL6MHdO2rAdqxh0cnQ8_t4DFo9YLM8wYhtXxDw"
   },
   "CAND-0025": {
     "candidate_id": "CAND-0025",
@@ -746,7 +770,8 @@
       "issued_at": "2026-11-10T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDI1LTc4ODkiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTEwVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDI1In0.fCaORoTG7De87LLzqFu3VKc6MD_ej3yjsGoPXi0ZuWLyqjSqGmRvclXb3AvwXAqwrA1hi2H3GBxbpMxoFF2MBQ"
   },
   "CAND-0026": {
     "candidate_id": "CAND-0026",
@@ -776,7 +801,8 @@
       "issued_at": "2026-11-19T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDI2LTkxODQiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE5VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDI2In0.C1l6KBd6zvAeVTBdBuu_WsgZJOra6oqLdtmoj-2yI7-5fOn7a0nARSCX48VRkOsV5xooSXYtyTnjvCMgc3VRAw"
   },
   "CAND-0027": {
     "candidate_id": "CAND-0027",
@@ -806,7 +832,8 @@
       "issued_at": "2026-11-09T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDI3LTIyODIiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA5VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDI3In0.uVNYpdS9SDZ95SRqaV6QmKCd0E_k6EsQjIoFsn3C-B6cPaHTZ6KX_EIv6zpRc_XeonwDOF6Y9kR2petXM-pgBw"
   },
   "CAND-0028": {
     "candidate_id": "CAND-0028",
@@ -836,7 +863,8 @@
       "issued_at": "2026-11-11T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDI4LTE2MDIiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTExVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDI4In0.PMuL-o3GZkyuh0ixovqUbhRc35C5xkgF22z5JTRjcGh90Zz_gk1d2kOzk_FxJHYK-AO6Zeop6HTzqiXKtjDxCA"
   },
   "CAND-0029": {
     "candidate_id": "CAND-0029",
@@ -866,7 +894,8 @@
       "issued_at": "2026-11-13T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDI5LTUxODQiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTEzVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDI5In0.0Qth1bNGrf6cO6ftx0rjP_OHaztpQOK63KRu2CNJitxL77u3thXe_XAXLl9X0XhA6x6f2oBNbGTFgKu9St5xDQ"
   },
   "CAND-0030": {
     "candidate_id": "CAND-0030",
@@ -896,7 +925,8 @@
       "issued_at": "2026-11-16T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDMwLTgzNDQiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE2VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDMwIn0.eOI3O6ruTF9BPgm8P05m5MP9tPdL78h76J42EVYQiFt_Y3GEEk4QD58-Scs5TGJtkGQjIPoJ9Ifyh5jWelK9BQ"
   },
   "CAND-0031": {
     "candidate_id": "CAND-0031",
@@ -926,7 +956,8 @@
       "issued_at": "2026-11-08T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDMxLTEwMTciLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA4VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDMxIn0.vX6xTMF-uIUxG_rIeS8Q4E_A5c_bSNsSZLmpXhWA7NmxNFvdDnJq2VakEAezgborlepT-HUCZxtVpF9Ye_RjAg"
   },
   "CAND-0032": {
     "candidate_id": "CAND-0032",
@@ -956,7 +987,8 @@
       "issued_at": "2026-11-14T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDMyLTgxNzEiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE0VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDMyIn0.bEbQfmpoD4WyiWyY77As2lJKDFvlr-ZSkacZGpDhiFQXZ3uB28dw2J0DrS_OLMgUib_SCwYfa5Jyyk0rhsSZCw"
   },
   "CAND-0033": {
     "candidate_id": "CAND-0033",
@@ -986,7 +1018,8 @@
       "issued_at": "2026-11-12T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDMzLTY2MjkiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTEyVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDMzIn0.2MG_uUU2Z8qWOmNjafgnhv2qtPUxke5KRzNDDRj87DahuoXZ255ATqaVRUeeH_MTJZM6dknkzCjUiEwBY-WGDQ"
   },
   "CAND-0034": {
     "candidate_id": "CAND-0034",
@@ -1016,7 +1049,8 @@
       "issued_at": "2026-11-19T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDM0LTUyMTgiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE5VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDM0In0.gprvE6dxljnRD6xA2W0wTsm9WYaj--VU1Yy14lYKRGPN79RMMUwaFvseRU64SFC88xbQxHiZB-BjeiHmpmy2DQ"
   },
   "CAND-0035": {
     "candidate_id": "CAND-0035",
@@ -1046,7 +1080,8 @@
       "issued_at": "2026-11-11T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDM1LTcwNjQiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTExVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDM1In0.9XdwBi7z8JAwNvSMlxl0meXMKGyxkZ55rWWOGHDwhad76mgeNA5_VWwi_IuyMPxrB-aSOFr3fvj4aeQYJEHqAw"
   },
   "CAND-0036": {
     "candidate_id": "CAND-0036",
@@ -1076,7 +1111,8 @@
       "issued_at": "2026-11-04T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDM2LTI3MjYiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA0VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDM2In0.GVipIlZ0HlfmzpDS2dqS9XJMdgpvo51YfDheAvX6HLLBotm6vo-bbvi-zPT4VPeNLLrUZts9aHxbX3NCW_WvCg"
   },
   "CAND-0037": {
     "candidate_id": "CAND-0037",
@@ -1106,7 +1142,8 @@
       "issued_at": "2026-11-01T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDM3LTI3ODYiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTAxVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDM3In0.gUXMLk5us88t1F4TnCk_h3FyCand8aKQgffGst06Dbi-wHa9TEBeMAvZB8Jp9pOnuuOU0B6RhFgremnQuU9sBQ"
   },
   "CAND-0038": {
     "candidate_id": "CAND-0038",
@@ -1136,7 +1173,8 @@
       "issued_at": "2026-11-06T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDM4LTI3ODAiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA2VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDM4In0.tciXA5-omuQV_J-_5XzJiS5KQqnZmZolG_vNPDOkuLvNsj5qnRBEFVqhq4uNF-YwtZJY_ne_uyKwWY7XCwEECQ"
   },
   "CAND-0039": {
     "candidate_id": "CAND-0039",
@@ -1166,7 +1204,8 @@
       "issued_at": "2026-11-18T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDM5LTYxOTMiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE4VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDM5In0.iX8cy7pfrvQ3q1B4qB_Xgi8ubYn7UAB0ucbiV4FQ7KhH7x9iX7lpNv3bJUZ1ce7x3dHybh1MkQUGtm_7LSCgAw"
   },
   "CAND-0040": {
     "candidate_id": "CAND-0040",
@@ -1196,7 +1235,8 @@
       "issued_at": "2026-11-11T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDQwLTg1NDMiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTExVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDQwIn0.6pMcZg7gTELmlVLztw7-8n0MsqWd1_Yujw_GTuPUCK9GdDDPP3kLcrVWDCEadv0-HHN2pcBzMDSna-_bJIFADg"
   },
   "CAND-0041": {
     "candidate_id": "CAND-0041",
@@ -1226,7 +1266,8 @@
       "issued_at": "2026-11-07T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDQxLTkzOTIiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA3VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDQxIn0.5GRwXE7YHFJSmEi-NTUSl1Lg-pnNahSmOJhe7mLI_KV3eCBWW1U9nBTGD7LbEB0NZwRvEeIMDb3HWSK3EvD3CA"
   },
   "CAND-0042": {
     "candidate_id": "CAND-0042",
@@ -1256,7 +1297,8 @@
       "issued_at": "2026-11-02T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDQyLTU5OTUiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTAyVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDQyIn0.0EtpsuDWnLTU_LXB3vwkA89dv4GmeDBE8XJLdmg2ykrFCv8VzqWvvCJcmwGJe8dB9q4zXuThu6xLw-KQikXgDQ"
   },
   "CAND-0043": {
     "candidate_id": "CAND-0043",
@@ -1286,7 +1328,8 @@
       "issued_at": "2026-11-10T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDQzLTYzMzMiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTEwVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDQzIn0.l1Ax0fXAordGfoo824oxQaAM-IFAZvsQEMbusaCR7P6g72bNKrVI4z5sSTriNs94dJcf3XOVc3M7cpCZoa4pCA"
   },
   "CAND-0044": {
     "candidate_id": "CAND-0044",
@@ -1316,7 +1359,8 @@
       "issued_at": "2026-11-12T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDQ0LTg3NzgiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTEyVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDQ0In0.NU_XVUdbO76hMnTziXITdnU6v2p4bzNUdmnwBkHltvruZrafZ0ZE9qAN0yC41RMobjAPdsozMIv6SEiHYblSBQ"
   },
   "CAND-0045": {
     "candidate_id": "CAND-0045",
@@ -1346,7 +1390,8 @@
       "issued_at": "2026-11-15T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDQ1LTIyMTgiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE1VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDQ1In0.AtrIjc0h1pkmGf6Cxeuep0gK2UzzdTwuixJXAEquTkBOqqcC0osyxmks44Ac05LuUhZ1oSpRWsqxW-7iQjUCCw"
   },
   "CAND-0046": {
     "candidate_id": "CAND-0046",
@@ -1376,7 +1421,8 @@
       "issued_at": "2026-11-17T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDQ2LTI0NjgiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE3VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDQ2In0.oNURx0EYLLvC6ywuDVtzIa8lkdHguAzn0S3nwLxbMj7btoRlJK8dFyzi5y1Y4bP8TLrq5bib8rNrR-1-vtTUDg"
   },
   "CAND-0047": {
     "candidate_id": "CAND-0047",
@@ -1406,7 +1452,8 @@
       "issued_at": "2026-10-31T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDQ3LTE0MDMiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTEwLTMxVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDQ3In0.9Oqv2AlZlnERvh4LqITZdUppHXxBisGRkNpcatzidQyjuFx4qcp3KBCy2sosN-rSq3Ov14gGeWbGNKzu-WWqAQ"
   },
   "CAND-0048": {
     "candidate_id": "CAND-0048",
@@ -1436,7 +1483,8 @@
       "issued_at": "2026-11-03T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDQ4LTU1NzQiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTAzVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDQ4In0.BnafAiui3g60HKM4AZkWSA5qzkU-ti9jsLDtoF-veHxawqYLzlxt_Y9JHipp75Gprh2AxekcI0W-8LC6oaTbDw"
   },
   "CAND-0049": {
     "candidate_id": "CAND-0049",
@@ -1466,7 +1514,8 @@
       "issued_at": "2026-11-08T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDQ5LTU4MjQiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA4VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDQ5In0.Rnr_udB-gCZSH4BM-j1ZiHR-3e2TFxgooyk3V-o8zUa6KDIItyvCKrO5i9YhZRIfSQLn2tLLDnSvyHwZlhdwDA"
   },
   "CAND-0050": {
     "candidate_id": "CAND-0050",
@@ -1496,7 +1545,8 @@
       "issued_at": "2026-11-15T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDUwLTE5NTgiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE1VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDUwIn0.Jf9po6ytsTfzPsWCkbe5IFouVjFnByoaadDgkmYNVz5XUmb3pZpliQ1uTfI-sq1y0CH9NwEnGicDxRM-XFQCBg"
   },
   "CAND-0051": {
     "candidate_id": "CAND-0051",
@@ -1526,7 +1576,8 @@
       "issued_at": "2026-11-01T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDUxLTcxMzEiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTAxVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDUxIn0.IwbgTeZv2dSAj-DM1xv79YU_v4cd0XjknR9sviFY-aKu75hdmi1UyrPk1XMGRQ9aePiXivji0Nssj0srRJPiDA"
   },
   "CAND-0052": {
     "candidate_id": "CAND-0052",
@@ -1556,7 +1607,8 @@
       "issued_at": "2026-11-09T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDUyLTkzMzUiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA5VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDUyIn0.kWJUd56pPJr2bkiDJPM3LmKmynXXpRh_S5-udGE2JO_nuVYPvQbeQSlqKoqRJwrmj2A2zei0q7jEKKzFEOpKCg"
   },
   "CAND-0053": {
     "candidate_id": "CAND-0053",
@@ -1586,7 +1638,8 @@
       "issued_at": "2026-11-14T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDUzLTE3MDkiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE0VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDUzIn0.PFaPV_hnDWGASQMzTkrZSibQj9H0WbjBaGrWuAzllpUPI8kvIcWRYdSZG1fyzbablhj8oZL112RpO2y6VdJIBQ"
   },
   "CAND-0054": {
     "candidate_id": "CAND-0054",
@@ -1616,7 +1669,8 @@
       "issued_at": "2026-11-10T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDU0LTYwNDMiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTEwVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDU0In0.dKYlbbRABnAe17E7kMcgHdO-RoJPGYSt2nVnFjnNSmDHzYAZCFNWP4RmSfMp4gr2TlsPOk9kSRdAFoyfpelZBQ"
   },
   "CAND-0055": {
     "candidate_id": "CAND-0055",
@@ -1646,7 +1700,8 @@
       "issued_at": "2026-11-08T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDU1LTkwMTAiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA4VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDU1In0.6K63JoabZmVJPtOXUZdS5zwRAyVLeXuTeNv9pGPQnSkjlXx7QF2_QHmi8K3FpQDIPQTTpvF6tko35fukYnnzAg"
   },
   "CAND-0056": {
     "candidate_id": "CAND-0056",
@@ -1676,7 +1731,8 @@
       "issued_at": "2026-11-03T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDU2LTI5NjkiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTAzVDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDU2In0.diOeG6HxNWmRhAa21TvZNkaAJeSYYqnBlXTJNN10rMexeeqRkhDcvOdcGQj0G2oPXOEq0SIP9HgQvv_H4h3yAg"
   },
   "CAND-0057": {
     "candidate_id": "CAND-0057",
@@ -1706,7 +1762,8 @@
       "issued_at": "2026-11-06T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDU3LTUxNDEiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA2VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDU3In0.L73F_9_kjfFp5cAWFbOGIi7ufKdF0P0XMcJMLEuaDcVf92fvAOOq5Jw0SSalVC6HdfNexot-TKZgEYmQfuh8Cg"
   },
   "CAND-0058": {
     "candidate_id": "CAND-0058",
@@ -1736,7 +1793,8 @@
       "issued_at": "2026-11-17T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDU4LTg0OTQiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE3VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDU4In0.S7tgmEk9h0y-0zDyK8jRpUVqY6A_PDYqLX1OyhtHlFBSYcLGZ3x5exQQZXIZFJSz4G9wirJga__M5_CrORUhAg"
   },
   "CAND-0059": {
     "candidate_id": "CAND-0059",
@@ -1766,7 +1824,8 @@
       "issued_at": "2026-11-17T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDU5LTM2ODQiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTE3VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDU5In0.zZ7BJMyoc3BWLX_goZ-ywQIK_GVvuq-24AsBawrZ4PWN_aJaeDOCieXZn_f9sZyZ2uMXktOGPgX28TxzsE-qCg"
   },
   "CAND-0060": {
     "candidate_id": "CAND-0060",
@@ -1796,6 +1855,7 @@
       "issued_at": "2026-11-07T09:00:00Z",
       "expires_at": "2028-12-31T23:59:59Z",
       "issuer": "Northwind Logistics HR consent portal"
-    }
+    },
+    "consent_token": "v1.eyJjb25zZW50X2lkIjoiQ09OU0VOVC0wMDYwLTM5ODUiLCJleHBpcmVzX2F0IjoiMjAyOC0xMi0zMVQyMzo1OTo1OVoiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTA3VDA5OjAwOjAwWiIsImlzc3VlciI6Ik5vcnRod2luZCBMb2dpc3RpY3MgSFIgY29uc2VudCBwb3J0YWwiLCJwdXJwb3NlIjoiZW1wbG95bWVudF9zY3JlZW5pbmciLCJzY29wZXMiOlsiY3JlZGl0IiwiZHJpdmluZyIsImlkZW50aXR5Il0sInN1YmplY3RfcmVmIjoiQ0FORC0wMDYwIn0.muegLrHnHykSlHXTNJ7oJKmvig_QVrDifsKxjYWdwTPRjd9HANIH6nhwiO0BvqsKPVATGqyonMkkp3kwln4bDw"
   }
 }

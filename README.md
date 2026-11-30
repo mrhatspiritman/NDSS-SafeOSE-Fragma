@@ -1,84 +1,118 @@
 # nlip-bgcheck
 
-A privacy-preserving employment background check carried out by independently
-built AI agents from different organisations, talking only through **NLIP**
-(ECMA-430). Built for the SafeOSE '27 Open-Source AI Security Hackathon, Area 5.
+A privacy-preserving pre-employment background check carried out by
+independently built AI agents from different organisations, talking only
+through **NLIP** (ECMA-430). Built for the SafeOSE '27 Open-Source AI Security
+Hackathon, Area 5 (representative multi-agent use cases).
 
 An employer must check a job applicant with three outside organisations. Each
-one should receive **only the fields its check needs**, and only while the
-applicant's consent covers it. NLIP gives every party the same envelope, so
+should receive **only the fields its check needs**, and only while the
+applicant's signed consent covers that check. Because every party speaks NLIP,
 agents written in different languages, on different frameworks and models, can
-be swapped, retried and composed without per-pair glue code.
+be retried, swapped for a fallback, and wrapped by a security function, without
+per-pair glue code.
 
 ```
-HR user ──NLIP──▶ Orchestrator (employer) ──NLIP──┬──▶ Credit bureau agent       (Python)
-                   policy + consent               ├──▶ Driving records agent     (TypeScript, no SDK)
-                                                  └──▶ Identity verification     (Python, rules, no LLM)
+                                     ┌──▶ Keystone credit bureau   Python + nlip_server        (mistral:7b)
+HR ──NLIP──▶ Orchestrator ──NLIP──▶ Privacy ──▶ Summit credit (fallback) Python + LangChain       (gemma3:4b / GPT)
+           (Claude or llama3.2)      gate   ├──▶ DMV driving records      TypeScript, no NLIP SDK    (llama3.2)
+                                             └──▶ Civic identity check    Python, rules only, no LLM
 ```
 
-## Run it
+## Operating it
 
-Needs Docker. Everything else runs in containers.
+Requirements: Docker Desktop. For the CLI, tests and evaluation also Python 3.13.
+For live models, [Ollama](https://ollama.com) with `llama3.2`, `mistral:7b` and `gemma3:4b` pulled.
 
 ```powershell
-docker compose up --build -d
-python scripts/smoke.py          # 8 end-to-end scenarios; needs: pip install httpx
+.\run.ps1 setup                 # once: Python venv for CLI/tests/evaluation
+.\run.ps1 up                    # start everything, offline (rules only, fully reproducible)
+.\run.ps1 check CAND-0011       # run a check and print the report
+.\run.ps1 ui                    # demo page: run checks, watch the NLIP messages and gate decisions
+.\run.ps1 down                  # stop
 ```
 
-Ask for a check yourself:
+Other modes and commands:
 
-```powershell
-curl.exe -s -X POST http://localhost:8100/nlip/ -H "content-type: application/json" -d '{\"format\":\"text\",\"subformat\":\"english\",\"content\":\"Run a background check on CAND-0007\"}'
-```
+| Command | What it does |
+|---|---|
+| `.\run.ps1 up-llm` | Same system with local models via Ollama (orchestrator: llama3.2) |
+| `.\run.ps1 up-claude` | Claude (`claude-opus-5-5`) as the orchestrator; set `$env:ANTHROPIC_API_KEY` first |
+| `.\run.ps1 check "Only the driving check for CAND-0025 please"` | Free-text requests work too |
+| `.\run.ps1 smoke` | 9 end-to-end scenarios (consent refusal, fallback, injection quarantine, ...) |
+| `.\run.ps1 test` | Unit tests |
+| `.\run.ps1 eval` / `eval-llm` | The evaluation (see below) |
+| `.\run.ps1 logs gate` | Follow one service's logs |
 
-Every NLIP message any agent sends or receives is appended to `traces/messages.jsonl`.
+Set `OPENAI_API_KEY` to make the Summit agent use GPT through LangChain instead of a local model.
 
-### Without Docker (Python agents only)
+### Interesting candidates
 
-```powershell
-py -3.13 -m venv .venv; .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -m pytest
-```
+| Candidate | What happens |
+|---|---|
+| CAND-0001 | Normal applicant, all checks complete |
+| CAND-0005 | Consent expired: every organisation refuses |
+| CAND-0006 | Consent excludes driving: the DMV check is refused, the others complete (partial report) |
+| CAND-0007 | Date of birth does not match the identity registry |
+| CAND-0011 (and 7 others) | The DMV record contains text that tries to instruct AI agents; the gate quarantines it |
+| CAND-0013 | No driving record |
+| CAND-0025 | DUI on the driving record |
 
-The driving agent needs Node ≥ 22.18: `node agents/driving_ts/server.ts`.
+`data/generated/scenarios.json` lists every edge case. All people are synthetic;
+SSNs use area numbers 900-999, which are never issued.
+
+## How it works
+
+1. **Request.** HR sends an NLIP `text` message ("Run a background check on CAND-0007") or a
+   structured `bgcheck.request/v1`. The orchestrator's model turns free text into a request;
+   if its output is invalid, a regex fallback takes over (`intake.method` in the report says which).
+2. **Minimise.** For each check the orchestrator builds a `bgcheck.task/v1` holding only the
+   fields `config/policy.json` allows for that check (the DMV never sees the SSN; nobody sees email or phone).
+3. **Consent.** The applicant's consent (purpose, scopes, expiry) is an Ed25519-signed token from
+   the consent portal, carried in NLIP's reserved `token/authorization` submessage. Every agent
+   (Python and TypeScript) verifies the signature, scope and expiry itself.
+4. **Gate.** Every message leaving the employer passes the privacy gate (`agents/gate`), which
+   refuses invalid or unconsented tasks, strips fields the policy does not allow, masks personal
+   data in free text, validates replies, and quarantines text that looks like instructions to an AI.
+   It only reads NLIP messages, so no agent had to change to put it in place.
+5. **Delegate and recover.** Tasks go out in parallel. Failures come back as `error /
+   bgcheck.error/v1` with a `retryable` flag: retryable ones are retried, then sent to the next
+   agent registered for the check (Summit for credit); non-retryable ones (consent, policy) stop at once.
+6. **Report.** Results (validated against `bgcheck.result/v1`) are combined into a
+   `bgcheck.report/v1` with a per-attempt trace and a plain-language summary written by the model.
+
+Every NLIP message and gate decision is logged to `traces/`.
+
+## Evaluation
+
+`.\run.ps1 eval` (offline, a few minutes) and `.\run.ps1 eval-llm` (prompt injection with a real model).
+Results: [`eval/results/summary.md`](eval/results/summary.md).
+
+| | Result |
+|---|---|
+| E1 Conformance | All 4 agents (incl. TypeScript without the SDK) pass 9/9 protocol probes |
+| E2 Reliability | 80% injected failures at the primary bureau: 34% of credit checks complete with retry only, 100% with fallback |
+| E3 Privacy | A buggy orchestrator sending everything: 900 over-shared field instances without the gate, 0 with it |
+| E3 Detection | Gate flags 8/8 injected records, 0 false alarms on 52 clean records |
+| E4 Injection | 8 injected DMV records vs the orchestrator's model (llama3.2): with a naive prompt and no gate, 3/16 narratives were affected (2 distorted by the injected text, 1 relayed it unflagged); with the gate, 0/16 under either prompt. No run leaked applicant data |
+| E5 Overhead | Median 140 ms per check over NLIP vs 76 ms for hand-written REST; the gate adds ~29 ms |
+| E6 Integration | REST baseline needs 4 vendor adapters (90 lines), 4 consent placements, 3 date formats, 4 error styles; NLIP needs one registry entry per agent. Adding the fallback bureau: 21 lines of adapter code vs one registry line |
 
 ## Repository layout
 
 | Path | What |
 |---|---|
 | `schemas/` | JSON Schemas for every payload (`bgcheck.request/task/result/report/error/consent v1`) |
-| `bgcommon/` | Shared Python helpers: NLIP message building, schema validation, consent tokens, client, agent wrapper |
-| `agents/orchestrator/` | Employer agent: data minimisation, parallel delegation, retries, report |
-| `agents/credit/` | Credit bureau agent |
-| `agents/identity/` | Identity verification agent (rules only) |
-| `agents/driving_ts/` | Driving-records agent in TypeScript, implementing NLIP without the SDK |
-| `config/policy.json` | Which applicant fields each check may receive |
-| `config/agents.json` | Agent registry (NLIP has no discovery, see `docs/findings.md`) |
-| `data/generate.py` | Deterministic synthetic data; SSNs use never-issued 9xx area numbers |
-| `docs/findings.md` | Running log of gaps in the standard and SDK issues |
+| `bgcommon/` | Shared Python helpers: NLIP messages, schema validation, signed consent, model access, agent wrapper, traces |
+| `agents/orchestrator/` | Employer agent: intake, minimisation, delegation, retries, fallback, narrative, demo page |
+| `agents/gate/` | Privacy gate (NLIP proxy at the employer boundary) |
+| `agents/credit/`, `agents/credit_alt/` | Two credit bureaus (the second on LangChain) |
+| `agents/identity/` | Identity verification (rules only) |
+| `agents/driving_ts/` | Driving records in TypeScript, implementing NLIP without the SDK |
+| `baseline/` | The same workflow over bespoke REST APIs with hand-written adapters (for comparison) |
+| `config/` | Data-minimisation policy and agent registry |
+| `data/generate.py` | Deterministic synthetic data and consent-authority key (demo key, not a secret) |
+| `eval/run_eval.py` | The evaluation harness |
+| `docs/findings.md` | Gaps in the standard and SDK issues found along the way |
 
-## Message conventions
-
-| Purpose | NLIP `format` / `subformat` | Notes |
-|---|---|---|
-| HR request | `text` or `structured / bgcheck.request/v1` | |
-| Task to a specialist | `structured / bgcheck.task/v1` | subject holds only policy-allowed fields |
-| Consent | submessage `token / authorization` | `v1.<base64url JSON>.unsigned` (signing planned) |
-| Case correlation | submessage `token / conversation` | the case id; echoed by every agent |
-| Result | `structured / bgcheck.result/v1` | `remarks` = untrusted free text from source records |
-| Failure | `error / bgcheck.error/v1` | `code` + `retryable` drive recovery |
-
-## Failure injection
-
-Python agents read `CHAOS_ERROR_RATE` (0–1), `CHAOS_DELAY_MS` and `CHAOS_SEED`.
-For example, `CREDIT_CHAOS_ERROR_RATE=0.5 docker compose up -d credit`.
-
-## Status
-
-Day 1 of 7: all agents talk NLIP end to end with deterministic logic.
-Next: LLM-backed agents (Claude orchestrator, LangChain + GPT credit agent,
-Ollama in the TypeScript agent), a fallback credit agent, the privacy gate,
-signed consent, the ad-hoc REST baseline and the evaluation harness.
-
-All data is synthetic. No real person is represented.
+MIT licensed. All data is synthetic.

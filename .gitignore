@@ -6,3 +6,4 @@ node_modules/
 traces/
 .env
 *.log
+eval/results/*.log

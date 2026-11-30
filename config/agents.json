@@ -1,9 +1,10 @@
 {
-  "_comment": "Static registry of known NLIP agents. NLIP has no discovery or capability-description mechanism, so every deployment needs something like this; it is one of the evaluation findings. Override a URL with the environment variable AGENT_URL_<ID> (id upper-cased, '-' replaced by '_').",
+  "_comment": "Static registry of known NLIP agents. NLIP has no discovery or capability-description mechanism, so every deployment needs something like this; it is one of the evaluation findings. Override a URL with the environment variable AGENT_URL_<ID> (id upper-cased, '-' replaced by '_'). Lower priority number = tried first.",
   "agents": [
     {"id": "credit-primary",    "check_type": "credit",   "org": "Keystone Credit Bureau",        "url": "http://localhost:8101/nlip/", "priority": 1},
+    {"id": "credit-summit",     "check_type": "credit",   "org": "Summit Credit Services",        "url": "http://localhost:8104/nlip/", "priority": 2},
     {"id": "driving-dmv",       "check_type": "driving",  "org": "State Motor Vehicle Records",   "url": "http://localhost:8102/nlip/", "priority": 1},
     {"id": "identity-registry", "check_type": "identity", "org": "Civic Identity Verification",   "url": "http://localhost:8103/nlip/", "priority": 1}
   ],
-  "retry": {"attempts_per_agent": 2, "backoff_ms": 200, "timeout_s": 10}
+  "retry": {"attempts_per_agent": 2, "backoff_ms": 200, "timeout_s": 30}
 }

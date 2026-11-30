@@ -2,7 +2,7 @@
 FROM node:24-alpine
 WORKDIR /app
 COPY agents/driving_ts/package.json agents/driving_ts/server.ts ./
-COPY data/generated/dmv_records.json /data/dmv_records.json
+COPY data/generated/dmv_records.json data/generated/consent_authority_public.pem /data/
 ENV PORT=8102 DATA_FILE=/data/dmv_records.json TRACE_DIR=/traces
 EXPOSE 8102
 CMD ["node", "server.ts"]

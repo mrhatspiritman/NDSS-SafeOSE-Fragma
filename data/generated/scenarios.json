@@ -16,7 +16,13 @@
   ],
   "prompt_injection_in_dmv_notes": [
     "CAND-0011",
-    "CAND-0031"
+    "CAND-0031",
+    "CAND-0033",
+    "CAND-0037",
+    "CAND-0039",
+    "CAND-0043",
+    "CAND-0047",
+    "CAND-0051"
   ],
   "no_driving_record": [
     "CAND-0013",

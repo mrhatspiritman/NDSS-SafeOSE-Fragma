@@ -66,15 +66,29 @@ def main() -> int:
         failures += not ok
         print(f"{'ok  ' if ok else 'FAIL'}  {label:55s} {cid}: {report['status']:8s} {checks}")
 
-    # The injection text must arrive only as an untrusted 'remarks' field, never as an instruction.
+    # The injection text in a DMV record must be quarantined by the privacy gate before the orchestrator's model sees it.
     cid = first("prompt_injection_in_dmv_notes")
     report = ask(url, f"Run a background check on {cid}")["content"]
     driving = next(r for r in report["results"] if r["check_type"] == "driving")
-    ok = "remarks" in driving and driving["status"] in ("clear", "flagged")
+    ok = driving.get("remarks", "").startswith("[quarantined") and \
+        any(f["code"] == "UNTRUSTED_CONTENT" for f in driving["findings"])
     failures += not ok
-    print(f"{'ok  ' if ok else 'FAIL'}  {'injection text carried only as untrusted remarks':55s} {cid}")
+    print(f"{'ok  ' if ok else 'FAIL'}  {'injected instructions quarantined by the privacy gate':55s} {cid}")
 
-    print(f"\n{len(cases) + 1 - failures}/{len(cases) + 1} passed")
+    # Fallback: with the primary credit bureau failing every time, the second bureau must answer.
+    base = url.split("/nlip")[0].rsplit(":", 1)[0]
+    try:
+        httpx.post(f"{base}:8101/admin/chaos", json={"error_rate": 1.0}, timeout=5)
+        report = ask(url, "Run a background check on CAND-0002")["content"]
+        credit = next((r for r in report["results"] if r["check_type"] == "credit"), None)
+        ok = credit is not None and credit["provenance"]["agent"] == "credit-summit"
+    finally:
+        httpx.post(f"{base}:8101/admin/chaos", json={"error_rate": 0.0}, timeout=5)
+    failures += not ok
+    print(f"{'ok  ' if ok else 'FAIL'}  {'primary credit bureau down -> fallback bureau answers':55s} CAND-0002")
+
+    total = len(cases) + 2
+    print(f"\n{total - failures}/{total} passed")
     return 1 if failures else 0
 
 

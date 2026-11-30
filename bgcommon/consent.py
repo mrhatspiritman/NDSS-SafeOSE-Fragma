@@ -1,17 +1,32 @@
 """Candidate consent carried as an NLIP token/authorization submessage.
 
-Token format (day 1): ``v1.<base64url(JSON consent)>.unsigned``.
-The third segment is reserved for a signature (Ed25519) added later, so the
-format will not change shape when signing is introduced.
+Token format: ``v1.<base64url(JSON consent)>.<base64url(Ed25519 signature)>``
+The signature covers the ASCII bytes ``"v1." + <body segment>`` and is made by
+the consent authority (the employer's consent portal) whose public key every
+organisation holds. Any change to the consent (scopes, expiry, subject) after
+signing makes the token invalid at every agent.
+
+Set CONSENT_REQUIRE_SIGNATURE=0 to accept unsigned ``v1.<body>.unsigned``
+tokens (only used to demonstrate what signing prevents).
 """
 
 from __future__ import annotations
 
 import base64
 import json
+import os
+import pathlib
 from datetime import datetime, timezone
+from functools import lru_cache
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
 from .messages import CONSENT, ProtocolError, validate
+
+_DATA = pathlib.Path(os.environ.get("DATA_DIR", pathlib.Path(__file__).resolve().parent.parent / "data" / "generated"))
+PUBLIC_KEY_FILE = pathlib.Path(os.environ.get("CONSENT_PUBLIC_KEY", _DATA / "consent_authority_public.pem"))
 
 
 def _b64e(raw: bytes) -> str:
@@ -22,22 +37,47 @@ def _b64d(text: str) -> bytes:
     return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
 
 
-def encode(consent: dict) -> str:
+def _require_signature() -> bool:
+    return os.environ.get("CONSENT_REQUIRE_SIGNATURE", "1") != "0"
+
+
+@lru_cache(maxsize=1)
+def _public_key() -> Ed25519PublicKey:
+    return serialization.load_pem_public_key(PUBLIC_KEY_FILE.read_bytes())
+
+
+def sign(consent: dict, private_key: Ed25519PrivateKey) -> str:
     problems = validate(CONSENT, consent)
     if problems:
         raise ValueError("invalid consent: " + "; ".join(problems))
-    body = json.dumps(consent, separators=(",", ":"), sort_keys=True).encode("utf-8")
-    return f"v1.{_b64e(body)}.unsigned"
+    body = _b64e(json.dumps(consent, separators=(",", ":"), sort_keys=True).encode("utf-8"))
+    signature = private_key.sign(f"v1.{body}".encode("ascii"))
+    return f"v1.{body}.{_b64e(signature)}"
+
+
+def encode_unsigned(consent: dict) -> str:
+    body = _b64e(json.dumps(consent, separators=(",", ":"), sort_keys=True).encode("utf-8"))
+    return f"v1.{body}.unsigned"
 
 
 def decode(token: str) -> dict:
     try:
-        version, body, _sig = token.split(".")
+        version, body, sig = token.split(".")
         if version != "v1":
             raise ValueError(f"unknown token version {version}")
         consent = json.loads(_b64d(body))
     except Exception as exc:  # malformed token of any kind
         raise ProtocolError("CONSENT_INVALID", f"cannot decode consent token: {exc}") from exc
+
+    if sig == "unsigned":
+        if _require_signature():
+            raise ProtocolError("CONSENT_INVALID", "consent token is not signed")
+    else:
+        try:
+            _public_key().verify(_b64d(sig), f"v1.{body}".encode("ascii"))
+        except (InvalidSignature, ValueError) as exc:
+            raise ProtocolError("CONSENT_INVALID", "consent signature does not verify") from exc
+
     problems = validate(CONSENT, consent)
     if problems:
         raise ProtocolError("CONSENT_INVALID", "consent token content: " + "; ".join(problems[:3]))

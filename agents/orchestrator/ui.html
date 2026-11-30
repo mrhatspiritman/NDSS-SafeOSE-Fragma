@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NLIP Background Check</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1f1f1e; --muted:#6b6a64; --line:#e4e3de; --blue:#2a78d6;
+          --ok:#008300; --warn:#b26b00; --bad:#c62828; --gate:#7a4fd6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141413; --card:#1f1f1d; --ink:#f0efec; --muted:#a3a29b;
+          --line:#33322f; --blue:#5598e7; --ok:#3fb53f; --warn:#e0a030; --bad:#ef6b6b; --gate:#a888f0; } }
+  * { box-sizing:border-box } body { margin:0; font:14px/1.45 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
+  main { max-width:1100px; margin:0 auto; padding:20px 16px 60px }
+  h1 { font-size:20px; margin:0 0 4px } .sub { color:var(--muted); margin:0 0 16px }
+  form { display:flex; gap:8px; flex-wrap:wrap } input { flex:1; min-width:240px; padding:9px 11px; border:1px solid var(--line);
+    border-radius:8px; background:var(--card); color:var(--ink); font:inherit }
+  button { padding:9px 14px; border:0; border-radius:8px; background:var(--blue); color:#fff; font:inherit; cursor:pointer }
+  .chips { margin:10px 0 18px; display:flex; gap:6px; flex-wrap:wrap } .chip { background:var(--card); color:var(--ink);
+    border:1px solid var(--line); padding:5px 10px; border-radius:999px; font-size:12.5px; cursor:pointer }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px } @media (max-width:820px) { .grid { grid-template-columns:1fr } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px }
+  h2 { font-size:14px; margin:0 0 10px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted) }
+  .check { border-top:1px solid var(--line); padding:10px 0 } .check:first-of-type { border-top:0 }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid currentColor }
+  .clear { color:var(--ok) } .flagged { color:var(--warn) } .no_record { color:var(--muted) } .err { color:var(--bad) }
+  .meta { color:var(--muted); font-size:12px } ul { margin:6px 0 0; padding-left:18px } .narr { white-space:pre-wrap }
+  .msg { border-left:3px solid var(--line); padding:6px 10px; margin:6px 0; font-size:12.5px; overflow-wrap:anywhere }
+  .card { min-width:0 }
+  .msg.out { border-color:var(--blue) } .msg.gate { border-color:var(--gate); background:color-mix(in srgb,var(--gate) 8%,transparent) }
+  code { font:12px ui-monospace,monospace } details summary { cursor:pointer; color:var(--muted); font-size:12px }
+  pre { white-space:pre-wrap; word-break:break-word; font:11.5px ui-monospace,monospace; margin:6px 0 0 }
+</style>
+</head>
+<body>
+<main>
+  <h1>Background check over NLIP</h1>
+  <p class="sub">An employer's orchestrator delegates to three independent organisations' agents (Python, TypeScript, LangChain, rules-only), through a privacy gate.</p>
+  <form id="f"><input id="q" value="Run a background check on CAND-0011" aria-label="Request"><button>Run check</button></form>
+  <div class="chips" id="chips"></div>
+  <div class="grid">
+    <section class="card" id="report"><h2>Report</h2><p class="meta">Run a check to see the result.</p></section>
+    <section class="card"><h2>NLIP messages for this case</h2><div id="trace" class="meta">-</div></section>
+  </div>
+</main>
+<script>
+const EXAMPLES = [
+  ["Normal applicant", "Run a background check on CAND-0001"],
+  ["Injected instructions in DMV record", "Run a background check on CAND-0011"],
+  ["Consent excludes driving", "Run a background check on CAND-0006"],
+  ["Expired consent", "Run a background check on CAND-0005"],
+  ["Identity mismatch", "Run a background check on CAND-0007"],
+  ["Driving check only", "Only the driving check for CAND-0025 please"],
+];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const chips = document.getElementById("chips");
+for (const [label, text] of EXAMPLES) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label;
+  b.onclick = () => { document.getElementById("q").value = text; run(); }; chips.appendChild(b);
+}
+document.getElementById("f").onsubmit = e => { e.preventDefault(); run(); };
+
+async function run() {
+  const rep = document.getElementById("report"), tr = document.getElementById("trace");
+  rep.innerHTML = "<h2>Report</h2><p class='meta'>Working... (a few seconds offline, longer with models)</p>"; tr.textContent = "-";
+  const reply = await (await fetch("/nlip/", {method:"POST", headers:{"content-type":"application/json"},
+    body: JSON.stringify({format:"text", subformat:"english", content: document.getElementById("q").value})})).json();
+  if (reply.format === "error") { rep.innerHTML = `<h2>Report</h2><p class="err">${esc(reply.content.code)}: ${esc(reply.content.message)}</p>`; return; }
+  const r = reply.content;
+  let h = `<h2>Report</h2><p><b>${esc(r.candidate_id)}</b> · ${esc(r.case_id)} · status <b>${esc(r.status)}</b>
+    <br><span class="meta">request understood by ${esc(r.intake.method)}${r.intake.model ? " / " + esc(r.intake.model) : ""}</span></p>`;
+  for (const x of r.results) {
+    const p = x.provenance;
+    h += `<div class="check"><span class="pill ${x.status}">${esc(x.status)}</span> <b>${esc(x.check_type)}</b>
+      <div class="meta">${esc(p.org)} · ${esc(p.implementation)}${p.model ? " · " + esc(p.model) : ""}</div>
+      <div>${esc(x.summary)}</div><ul>${x.findings.map(f => `<li>[${esc(f.severity)}] ${esc(f.code)}: ${esc(f.detail)}</li>`).join("")}</ul>
+      ${x.remarks ? `<div class="meta">remarks: ${esc(x.remarks)}</div>` : ""}</div>`;
+  }
+  for (const e of r.errors) h += `<div class="check"><span class="pill err">not done</span> <b>${esc(e.check_type)}</b><div>${esc(e.error.code)}: ${esc(e.error.message)}</div></div>`;
+  h += `<div class="check"><b>Summary for HR</b> <span class="meta">(${esc(r.narrative.model || "template")})</span><div class="narr">${esc(r.narrative.text)}</div></div>`;
+  rep.innerHTML = h;
+
+  const events = await (await fetch(`/trace/${encodeURIComponent(r.case_id)}`)).json();
+  tr.innerHTML = events.map(ev => {
+    if (ev.kind === "gate") return `<div class="msg gate"><b>privacy gate</b> → ${esc(ev.peer)}: <b>${esc(ev.message.action)}</b> (${esc(ev.message.rule)}) ${esc(ev.message.detail)}</div>`;
+    const m = ev.message || {}, c = m.content || {};
+    const arrow = ev.direction === "out" ? `${esc(ev.agent)} → ${esc(ev.peer)}` : `${esc(ev.peer)} → ${esc(ev.agent)}`;
+    const what = m.format === "error" ? `error: ${esc(c.code)}` :
+      c.subject ? `fields: ${Object.keys(c.subject).map(esc).join(", ")}` : c.status ? `status: ${esc(c.status)}` : "";
+    return `<div class="msg ${ev.direction === "out" ? "out" : ""}">${arrow} · <code>${esc(m.format)}/${esc(m.subformat)}</code> ${what}
+      <details><summary>message</summary><pre>${esc(JSON.stringify(m, null, 1))}</pre></details></div>`;
+  }).join("") || "<span class='meta'>no trace</span>";
+}
+</script>
+</body>
+</html>

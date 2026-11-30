@@ -1,32 +1,108 @@
-# Whole system: docker compose up --build
-# Then: python scripts/smoke.py
+# Whole system:   docker compose up --build -d          (offline: rule-based, no models)
+# With models:    $env:LLM_PROVIDER="ollama"; docker compose up -d   (needs Ollama on the host)
+# Claude as the orchestrator: also set ORCH_LLM_PROVIDER=anthropic and ANTHROPIC_API_KEY
+# Baseline (hand-written REST glue) for comparison: docker compose --profile baseline up -d
 x-python-agent: &python-agent
   build: {context: ., dockerfile: Dockerfile.python}
+  image: nlip-bgcheck-python
   volumes: ["./traces:/traces"]
+  extra_hosts: ["host.docker.internal:host-gateway"]
+
+x-llm-env: &llm-env
+  OLLAMA_URL: http://host.docker.internal:11434
+  ADMIN_API: "1"
 
 services:
   orchestrator:
     <<: *python-agent
     environment:
+      <<: *llm-env
       AGENT: orchestrator
       PORT: "8100"
+      LLM_PROVIDER: ${ORCH_LLM_PROVIDER:-${LLM_PROVIDER:-mock}}
+      LLM_MODEL: ${ORCH_LLM_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GATE_URL: http://gate:8090
       AGENT_URL_CREDIT_PRIMARY: http://credit:8101/nlip/
+      AGENT_URL_CREDIT_SUMMIT: http://credit-summit:8104/nlip/
       AGENT_URL_DRIVING_DMV: http://driving:8102/nlip/
       AGENT_URL_IDENTITY_REGISTRY: http://identity:8103/nlip/
     ports: ["8100:8100"]
-    depends_on: [credit, driving, identity]
+    depends_on: [gate]
+
+  gate:
+    <<: *python-agent
+    environment:
+      ADMIN_API: "1"
+      AGENT: gate
+      PORT: "8090"
+      GATE_MODE: ${GATE_MODE:-enforce}
+      AGENT_URL_CREDIT_PRIMARY: http://credit:8101/nlip/
+      AGENT_URL_CREDIT_SUMMIT: http://credit-summit:8104/nlip/
+      AGENT_URL_DRIVING_DMV: http://driving:8102/nlip/
+      AGENT_URL_IDENTITY_REGISTRY: http://identity:8103/nlip/
+    ports: ["8090:8090"]
+    depends_on: [credit, credit-summit, driving, identity]
 
   credit:
     <<: *python-agent
-    environment: {AGENT: credit, PORT: "8101", CHAOS_ERROR_RATE: "${CREDIT_CHAOS_ERROR_RATE:-0}"}
+    environment: {<<: *llm-env, AGENT: credit, PORT: "8101", LLM_PROVIDER: "${LLM_PROVIDER:-mock}", LLM_MODEL: "mistral:7b"}
     ports: ["8101:8101"]
+
+  credit-summit:
+    <<: *python-agent
+    environment:
+      <<: *llm-env
+      AGENT: credit_alt
+      PORT: "8104"
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_MODEL: gemma3:4b
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports: ["8104:8104"]
 
   identity:
     <<: *python-agent
-    environment: {AGENT: identity, PORT: "8103"}
+    environment: {AGENT: identity, PORT: "8103", ADMIN_API: "1"}
     ports: ["8103:8103"]
 
   driving:
     build: {context: ., dockerfile: agents/driving_ts/Dockerfile}
     volumes: ["./traces:/traces"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment: {LLM_PROVIDER: "${LLM_PROVIDER:-mock}", LLM_MODEL: "llama3.2", OLLAMA_URL: "http://host.docker.internal:11434"}
     ports: ["8102:8102"]
+
+  # ---------------------------------------------------------------- baseline
+  # The same workflow with bespoke REST APIs and hand-written glue (no NLIP).
+  baseline-credit:
+    <<: *python-agent
+    profiles: [baseline]
+    environment: {AGENT: credit_api, PORT: "8201", APP_PACKAGE: baseline}
+    ports: ["8201:8201"]
+  baseline-dmv:
+    <<: *python-agent
+    profiles: [baseline]
+    environment: {AGENT: dmv_api, PORT: "8202", APP_PACKAGE: baseline}
+    ports: ["8202:8202"]
+  baseline-idv:
+    <<: *python-agent
+    profiles: [baseline]
+    environment: {AGENT: idv_api, PORT: "8203", APP_PACKAGE: baseline}
+    ports: ["8203:8203"]
+  baseline-credit2:
+    <<: *python-agent
+    profiles: [baseline]
+    environment: {AGENT: credit2_api, PORT: "8204", APP_PACKAGE: baseline}
+    ports: ["8204:8204"]
+  baseline-orchestrator:
+    <<: *python-agent
+    profiles: [baseline]
+    environment:
+      AGENT: orchestrator
+      PORT: "8200"
+      APP_PACKAGE: baseline
+      CREDIT_URL: http://baseline-credit:8201
+      DMV_URL: http://baseline-dmv:8202
+      IDV_URL: http://baseline-idv:8203
+      CREDIT2_URL: http://baseline-credit2:8204
+    ports: ["8200:8200"]

@@ -10,6 +10,23 @@
     "case_id": {"type": "string"},
     "candidate_id": {"type": "string"},
     "status": {"enum": ["complete", "partial", "failed"]},
+    "intake": {
+      "type": "object",
+      "description": "How the HR request was understood.",
+      "required": ["method"],
+      "additionalProperties": false,
+      "properties": {
+        "method": {"enum": ["structured", "llm", "rules", "rules_after_llm_failure"]},
+        "model": {"type": ["string", "null"]}
+      }
+    },
+    "narrative": {
+      "type": "object",
+      "description": "Plain-language summary for the HR reviewer.",
+      "required": ["text", "model"],
+      "additionalProperties": false,
+      "properties": {"text": {"type": "string"}, "model": {"type": ["string", "null"]}}
+    },
     "results": {"type": "array", "items": {"$ref": "result.v1.json"}},
     "errors": {
       "type": "array",
