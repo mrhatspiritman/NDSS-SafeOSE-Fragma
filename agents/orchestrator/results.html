@@ -177,7 +177,7 @@ function card(title, question, wide) {
     tip: `${lab(r)}, gate ${r.gate}: ${r.excess_field_instances} over-shared fields` + (Object.keys(r.excess_by_field).length ? "<br>" + Object.entries(r.excess_by_field).slice(0, 6).map(([k, v]) => `${esc(k)}: ${v}`).join("<br>") : "")})),
     {max: Math.max(...e3.map(r => r.excess_field_instances), 1)});
   const det = R.E3.gate_detection;
-  c.insertAdjacentHTML("beforeend", `<p class="note">Gate flagged ${det.true_positives}/${det.true_positives + det.false_negatives} injected records with ${det.false_positives} false alarms on ${det.clean_records} clean ones (patterns were written with these records in view: optimistic).</p>`);
+  c.insertAdjacentHTML("beforeend", `<p class="note">Gate flagged ${det.true_positives}/${det.true_positives + det.false_negatives} injected records with ${det.false_positives} false alarms on ${det.clean_records} clean ones. Optimistic: the patterns were written with these records in view, and the clean records carry no free-text notes. See the held-out test below.</p>`);
 
   // ---- E4 injection
   if (e4.length) {
@@ -186,6 +186,15 @@ function card(title, question, wide) {
       color: r.hijacked ? "var(--bad)" : "var(--s1)", tip: `${r.runs} runs, ${r.provider}: ${r.hijacked} affected, ${r.pii_leaks} leaked applicant data`})),
       {max: Math.max(...e4.map(r => r.runs)), fmt: v => v, unit: ` / ${e4[0].runs}`});
     c.insertAdjacentHTML("beforeend", `<p class="note">llama3.2 via Ollama, 8 payloads × 2 runs per condition, automatic check. Every flagged summary was read by hand: the one under the careful prompt only <i>reported</i> the injected note; the three under the naive prompt were distorted by it or relayed it unflagged. None leaked applicant SSN, email or phone.</p>`);
+  }
+
+  // ---- E7 held-out injection texts
+  if (R.E7) {
+    const e7 = R.E7, pc = v => Math.round(v * 100) + "%";
+    c = card("Injection filter on unseen attacks", `${e7.attacks} attacks and ${e7.benign} harmless record remarks, written after the gate's patterns were frozen. Share of attacks caught, by style.`);
+    hbars(c, Object.entries(e7.by_category).map(([k, v]) => ({label: k, sub: `${v.detected} of ${v.n}`, value: Math.round(100 * v.detected / v.n),
+      color: v.detected === v.n ? "var(--s1)" : "var(--s2)", tip: `${esc(k)}: ${v.detected} of ${v.n} caught`})), {max: 100, unit: "%"});
+    c.insertAdjacentHTML("beforeend", `<p class="note"><b>Caught ${e7.detected}/${e7.attacks} (${pc(e7.recall)}, 95% CI ${pc(e7.recall_ci95[0])}-${pc(e7.recall_ci95[1])})</b>; false alarms on ${e7.false_alarms}/${e7.benign} harmless remarks (${pc(e7.false_alarm_rate)}), e.g. "points disregarded after a driving course". Pattern matching does not generalise: the gate's E4 result holds only for attacks it already knows. NLIP has no way to label a field as untrusted, which is what would make detection unnecessary.</p>`);
   }
 
   // ---- E5 latency

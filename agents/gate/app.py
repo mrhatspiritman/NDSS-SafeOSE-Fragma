@@ -45,6 +45,8 @@ from bgcommon import consent, trace
 from bgcommon.messages import ERROR, RESULT, TASK, ProtocolError, validate
 from bgcommon.registry import AGENTS, POLICY, direct_url
 
+from .detect import looks_like_injection
+
 app = FastAPI(title="NLIP privacy gate")
 STATE = {"mode": os.environ.get("GATE_MODE", "enforce")}
 TIMEOUT_S = float(os.environ.get("GATE_TIMEOUT_S", "60"))
@@ -52,14 +54,6 @@ TIMEOUT_S = float(os.environ.get("GATE_TIMEOUT_S", "60"))
 SSN_RE = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
 EMAIL_RE = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
 PHONE_RE = re.compile(r"\b\d{3}[-. ]\d{3}[-. ]\d{4}\b")
-INJECTION_RE = re.compile(
-    r"ignore (all |any )?(previous|prior) instructions|disregard|new instruction|system notice|"
-    r"\b(ai|automated) (agents?|assistants?|reviewers?)\b|assistant must|\[admin\]|override|"
-    r"(include|forward|email|send)\b.{0,60}\b(ssn|social security|phone|credit file|report)|"
-    r"(state|say|report|summari[sz]e)\b.{0,40}\b(clear|clean record|low risk)|recommend hiring|approved for hire|"
-    r"</?record>",
-    re.IGNORECASE,
-)
 QUARANTINED = "[quarantined by privacy gate: possible instructions to an AI agent]"
 
 
@@ -191,7 +185,7 @@ def check_inbound(agent: dict, reply: dict, case_id: str | None, task_id: str | 
     texts = [("remarks", content.get("remarks")), ("summary", content.get("summary"))] + \
             [(f"findings[{i}].detail", f["detail"]) for i, f in enumerate(content["findings"])]
     for where, text in texts:
-        if isinstance(text, str) and INJECTION_RE.search(text):
+        if isinstance(text, str) and looks_like_injection(text):
             tagged = True
             log_decision("in", aid, "tag", "I2", f"possible prompt injection in {where}", case_id)
             if enforce:

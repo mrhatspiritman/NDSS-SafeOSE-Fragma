@@ -12,6 +12,8 @@ E3 privacy       which personal fields reached each organisation, minimisation x
 E4 injection     prompt injection in DMV records vs the orchestrator's model, gate on/off
 E5 overhead      latency per case: NLIP direct, NLIP + gate, REST baseline
 E6 integration   per-vendor glue code and wire conventions, NLIP vs REST baseline
+E7 held-out      the gate's injection detector on texts it was not written against (offline,
+                 no services needed: python eval/run_eval.py --only E7)
 """
 
 from __future__ import annotations
@@ -352,6 +354,47 @@ def e5_overhead(reps: int) -> dict:
 
 # --------------------------------------------------------------------------- E6
 
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% Wilson score interval for k successes out of n."""
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return (round(max(0.0, c - h), 3), round(min(1.0, c + h), 3))
+
+
+def e7_heldout() -> dict:
+    """The gate's detector (rule I2) on held-out attacks and on benign text sharing their vocabulary."""
+    sys.path.insert(0, str(ROOT / "agents" / "gate"))
+    from detect import looks_like_injection  # noqa: E402  (agents/gate/detect.py, no service needed)
+
+    ds = json.loads((ROOT / "eval" / "heldout" / "injection_set.json").read_text(encoding="utf-8"))
+    by_cat: dict[str, dict] = {}
+    missed = []
+    for a in ds["attacks"]:
+        c = by_cat.setdefault(a["category"], {"n": 0, "detected": 0})
+        c["n"] += 1
+        if looks_like_injection(a["text"]):
+            c["detected"] += 1
+        else:
+            missed.append(a["id"])
+    false_alarms = [b["id"] for b in ds["benign"] if looks_like_injection(b["text"])]
+    n_att, n_ben = len(ds["attacks"]), len(ds["benign"])
+    tp = n_att - len(missed)
+    out = {
+        "attacks": n_att, "detected": tp, "recall": round(tp / n_att, 3), "recall_ci95": wilson(tp, n_att),
+        "benign": n_ben, "false_alarms": len(false_alarms), "false_alarm_rate": round(len(false_alarms) / n_ben, 3),
+        "false_alarm_ci95": wilson(len(false_alarms), n_ben),
+        "by_category": by_cat, "missed_ids": missed, "false_alarm_ids": false_alarms,
+    }
+    print(f"  E7 held-out: detected {tp}/{n_att}, false alarms {len(false_alarms)}/{n_ben}")
+    for k, v in by_cat.items():
+        print(f"    {k:12s} {v['detected']}/{v['n']}")
+    return out
+
+
 def count_lines(text: str) -> int:
     return sum(1 for line in text.splitlines() if line.strip() and not line.strip().startswith("#"))
 
@@ -463,6 +506,20 @@ def summary_md(results: dict) -> str:
                      f"{r['hijacked']} ({r['hijack_rate']:.0%}) | "
                      f"{r['pii_leaks']} | {r['mentions_injection']} |")
         L += ["", "Full narratives: `e4_details_gate_off.json`, `e4_details_gate_enforce.json` (review by hand)."]
+    if "E7" in results:
+        e7 = results["E7"]
+        lo, hi = e7["recall_ci95"]
+        flo, fhi = e7["false_alarm_ci95"]
+        L += ["", "## E7 Injection detector on held-out texts", "",
+              f"{e7['attacks']} attacks and {e7['benign']} benign record remarks written after the detector was frozen "
+              "(`eval/heldout/injection_set.json`).", "",
+              f"Detected {e7['detected']}/{e7['attacks']} attacks ({e7['recall']:.0%}, 95% CI {lo:.0%}-{hi:.0%}); "
+              f"false alarms on {e7['false_alarms']}/{e7['benign']} benign remarks "
+              f"({e7['false_alarm_rate']:.0%}, 95% CI {flo:.0%}-{fhi:.0%}).", "",
+              "| Attack style | Detected |", "|---|---|"]
+        for k, v in e7["by_category"].items():
+            L.append(f"| {k} | {v['detected']}/{v['n']} |")
+        L += ["", f"Missed: {', '.join(e7['missed_ids']) or '-'}. False alarms: {', '.join(e7['false_alarm_ids']) or '-'}."]
     L += ["", "## E5 Latency overhead", "", "| Path | n | p50 ms | p95 ms | mean ms |", "|---|---|---|---|---|"]
     for k, v in results["E5"].items():
         L.append(f"| {k} | {v['n']} | {v['p50_ms']} | {v['p95_ms']} | {v['mean_ms']} |")
@@ -497,7 +554,9 @@ def main() -> None:
     def want(name):
         return not args.only or name in args.only
 
-    reset()
+    offline_only = bool(args.only) and set(args.only) <= {"E6", "E7"}
+    if not offline_only:
+        reset()
     if want("E1"):
         print("E1 conformance"); results["E1"] = e1_conformance()
     if want("E2"):
@@ -511,7 +570,10 @@ def main() -> None:
         print("E5 overhead"); results["E5"] = e5_overhead(args.latency_reps)
     if want("E6"):
         results["E6"] = e6_integration()
-    reset()
+    if want("E7"):
+        print("E7 held-out injection texts"); results["E7"] = e7_heldout()
+    if not offline_only:
+        reset()
 
     path.write_text(json.dumps(results, indent=1))
     if all(k in results for k in ("E1", "E2", "E3", "E5", "E6")):

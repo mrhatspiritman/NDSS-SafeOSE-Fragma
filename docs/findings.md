@@ -94,11 +94,32 @@ Worth reporting upstream.
 - Small sample (8 payloads x 2 runs per condition, one local model); state it as
   indicative, not a rate.
 
+## Held-out injection texts (E7)
+
+- The 8/8 detection in E3 was measured on the records the patterns were written
+  against. Worse, the 52 "clean" records have empty notes, so the 0 false alarms
+  only covered violation descriptions and agent summaries.
+- E7 freezes the detector (`agents/gate/detect.py`) and runs it on 45 new attacks
+  in 10 styles and 40 harmless record remarks that share the attacks' vocabulary
+  (`eval/heldout/injection_set.json`, written on 2026-11-30). Result: **4/45
+  attacks caught (9%, 95% CI 4-21%)**, false alarms on **5/40 harmless remarks
+  (12%)**. Paraphrases, indirect requests, role-play, other languages, encodings
+  and exfiltration links were all missed. The false alarms were ordinary words in
+  ordinary records ("points disregarded", "override code", "approved for hire as a
+  delivery driver").
+- The texts were written by the same team that wrote the patterns, after the
+  patterns were frozen. They are held out from tuning, not from the author; the
+  real detection rate against an unknown attacker is unlikely to be higher.
+- Reading: a pattern filter stops the attacks it was written for (E4) and little
+  else. The patterns stay unchanged so E7 remains a fair test. The fix belongs in
+  the design, not in more patterns: treat every free-text field from another
+  organisation as untrusted by construction, which NLIP currently gives no way to
+  express (gap 6 above).
+
 ## Limitations to state in the report
 
 - The gate's injection patterns were written while looking at the 8 injected
-  records, so 8/8 detection with 0 false alarms is optimistic. A held-out set
-  of injection texts is needed for an honest detection rate.
+  records, so E3's 8/8 detection is optimistic; E7 gives the held-out rate.
 - Mapping the gate's rules (O1-O4, I1-I3) to ECMA-434 security control
   objectives still has to be done against the published standard.
 - All agents run on one machine; latency excludes real network distance.

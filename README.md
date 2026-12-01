@@ -126,7 +126,8 @@ Results: [`eval/results/summary.md`](eval/results/summary.md).
 | E1 Conformance | All 4 agents (incl. TypeScript without the SDK) pass 9/9 protocol probes |
 | E2 Reliability | 80% injected failures at the primary bureau: 34% of credit checks complete with retry only, 100% with fallback |
 | E3 Privacy | A buggy orchestrator sending everything: 900 over-shared field instances without the gate, 0 with it |
-| E3 Detection | Gate flags 8/8 injected records, 0 false alarms on 52 clean records |
+| E3 Detection | Gate flags 8/8 injected records, 0 false alarms on 52 clean records (the records its patterns were written against) |
+| E7 Held-out | On 45 attacks written after the patterns were frozen, the gate catches 4 (9%) and false-alarms on 5 of 40 harmless remarks: pattern filtering does not generalise |
 | E4 Injection | 8 injected DMV records vs the orchestrator's model (llama3.2): with a naive prompt and no gate, 3/16 narratives were affected (2 distorted by the injected text, 1 relayed it unflagged); with the gate, 0/16 under either prompt. No run leaked applicant data |
 | E5 Overhead | Median 140 ms per check over NLIP vs 76 ms for hand-written REST; the gate adds ~29 ms |
 | E6 Integration | REST baseline needs 4 vendor adapters (90 lines), 4 consent placements, 3 date formats, 4 error styles; NLIP needs one registry entry per agent. Adding the fallback bureau: 21 lines of adapter code vs one registry line |
