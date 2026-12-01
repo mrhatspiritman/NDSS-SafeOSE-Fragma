@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation Results</title>
+<style>
+:root { --bg:#f6f6f3; --surface:#fff; --surface-2:#f1f0ec; --ink:#1d1d1b; --ink-2:#55544e; --muted:#8a8981; --line:#e3e2dc; --line-2:#d3d2ca;
+  --accent:#2a78d6; --s1:#2a78d6; --s2:#eb6834; --ok:#0b7a32; --ok-bg:#e5f4ea; --bad:#c0352b; --bad-bg:#fbe7e4; --gate:#6d47c9;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.04); color-scheme:light }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121211; --surface:#1b1b19; --surface-2:#232320; --ink:#efeee9; --ink-2:#bdbcb3;
+  --muted:#8c8b83; --line:#2e2d2a; --line-2:#3b3a36; --accent:#4b90e6; --s1:#3987e5; --s2:#d95926; --ok:#4cc26f; --ok-bg:#16301f; --bad:#f07468; --bad-bg:#3a1b18;
+  --gate:#a98bf0; --shadow:none; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#121211; --surface:#1b1b19; --surface-2:#232320; --ink:#efeee9; --ink-2:#bdbcb3; --muted:#8c8b83; --line:#2e2d2a;
+  --line-2:#3b3a36; --accent:#4b90e6; --s1:#3987e5; --s2:#d95926; --ok:#4cc26f; --ok-bg:#16301f; --bad:#f07468; --bad-bg:#3a1b18; --gate:#a98bf0; --shadow:none; color-scheme:dark }
+* { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif }
+a { color:var(--accent); text-decoration:none }
+header { display:flex; align-items:center; gap:16px; padding:14px 24px; border-bottom:1px solid var(--line); background:var(--surface); position:sticky; top:0; z-index:5; flex-wrap:wrap }
+.brand { display:flex; align-items:center; gap:10px; font-weight:650; font-size:15px } .brand small { display:block; font-weight:400; color:var(--muted); font-size:12px }
+nav { display:flex; gap:4px; margin-left:12px } nav a { padding:6px 10px; border-radius:7px; color:var(--ink-2) } nav a.on { background:var(--surface-2); color:var(--ink); font-weight:600 }
+.spacer { flex:1 } .iconbtn { background:none; border:1px solid var(--line-2); border-radius:8px; width:32px; height:32px; color:var(--ink-2); cursor:pointer }
+main { max-width:1180px; margin:0 auto; padding:22px 24px 60px } @media (max-width:640px) { main { padding:16px } nav { margin-left:0 } }
+h1 { font-size:22px; margin:0 0 4px } .lede { color:var(--ink-2); margin:0 0 20px; max-width:760px }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-bottom:18px }
+.tile { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:var(--shadow) }
+.tile .k { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-weight:650 }
+.tile .v { font-size:26px; font-weight:700; margin:6px 0 2px; font-variant-numeric:tabular-nums; letter-spacing:-.01em }
+.tile .v .from { color:var(--muted); font-weight:500; font-size:18px } .tile .d { color:var(--ink-2); font-size:12.5px }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:16px } @media (max-width:900px) { .grid { grid-template-columns:1fr } }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow); min-width:0 }
+.card h2 { margin:0 0 2px; font-size:15px } .card .q { color:var(--muted); font-size:12.5px; margin:0 0 12px }
+.card.wide { grid-column:1 / -1 }
+svg.chart { width:100%; height:auto; display:block; overflow:visible }
+svg.chart text { fill:var(--ink-2); font-size:11px } svg.chart .axis { stroke:var(--line-2) } svg.chart .grid { stroke:var(--line); stroke-dasharray:2 3 }
+svg.chart .val { fill:var(--ink); font-weight:600 } svg.chart .lbl { fill:var(--ink) }
+.legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--ink-2); margin-top:6px } .legend i { display:inline-block; width:14px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px }
+.seg { display:inline-flex; border:1px solid var(--line-2); border-radius:8px; overflow:hidden; margin-bottom:8px }
+.seg button { border:0; background:var(--surface); color:var(--ink-2); padding:5px 10px; font:inherit; font-size:12px; cursor:pointer } .seg button + button { border-left:1px solid var(--line-2) }
+.seg button.on { background:var(--ink); color:var(--surface); font-weight:600 }
+table { width:100%; border-collapse:collapse; font-size:12.5px } th, td { padding:7px 8px; border-top:1px solid var(--line); text-align:left; vertical-align:top }
+th { color:var(--muted); font-weight:600; border-top:0; font-size:12px } td.c { text-align:center }
+.pass { color:var(--ok); font-weight:700 } .fail { color:var(--bad); font-weight:700 }
+.tip { position:fixed; pointer-events:none; background:var(--ink); color:var(--surface); padding:6px 9px; border-radius:7px; font-size:12px; display:none; z-index:20; max-width:260px }
+.note { color:var(--muted); font-size:12px; margin-top:8px } .empty { color:var(--muted); padding:30px; text-align:center }
+.tablewrap { overflow-x:auto }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="var(--accent)"/><path d="M8 9h5M8 14h12M8 19h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="9" r="2.2" fill="#fff"/></svg>
+    <div>NLIP Background Check<small>Independent agents, one protocol, privacy by default</small></div>
+  </div>
+  <nav><a href="/ui">Live demo</a><a href="/results" class="on">Evaluation</a><a href="https://github.com/mrhatspiritman/NDSS-SafeOSE-NLIPbgcheck" target="_blank" rel="noopener">Code</a></nav>
+  <div class="spacer"></div>
+  <button class="iconbtn" id="theme" title="Toggle light/dark" aria-label="Toggle light or dark theme">◐</button>
+</header>
+<main>
+  <h1>Evaluation</h1>
+  <p class="lede">Measured end to end on the running system with 60 synthetic applicants, against a baseline that does the same job over four bespoke REST APIs with hand-written glue. Reproduce with <code>.\run.ps1 eval</code> and <code>.\run.ps1 eval-llm</code>.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="grid" id="charts"><div class="empty card wide">Loading results...</div></div>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+$("#theme").onclick = () => { const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = (document.documentElement.dataset.theme || (dark ? "dark" : "light")) === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next; try { localStorage.setItem("theme", next); } catch {} };
+const tip = $("#tip");
+function hover(node, html) {
+  node.addEventListener("mousemove", e => { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; });
+  node.addEventListener("mouseleave", () => tip.style.display = "none");
+}
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, a, p) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function t(p, x, y, s, cls, anchor) { const e = el("text", {x, y, class: cls || "", "text-anchor": anchor || "start"}, p); e.textContent = s; return e; }
+
+/* horizontal bar chart: rows [{label, value, sub?, tip}] */
+function hbars(container, rows, {max, unit = "", color = "var(--s1)", fmt = v => v}) {
+  const W = 520, rowH = 34, left = 190, right = 70, H = rows.length * rowH + 8;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img"}); container.appendChild(svg);
+  const m = max ?? Math.max(...rows.map(r => r.value), 1), sx = v => (W - left - right) * v / m;
+  rows.forEach((r, i) => {
+    const y = i * rowH + 6;
+    t(svg, left - 10, y + 17, r.label, "lbl", "end");
+    if (r.sub) t(svg, left - 10, y + 29, r.sub, "", "end");
+    el("line", {x1: left, x2: left, y1: y - 2, y2: y + rowH - 6, class: "axis"}, svg);
+    const w = Math.max(r.value > 0 ? 3 : 0, sx(r.value));
+    const bar = el("rect", {x: left, y: y + 5, width: w, height: 16, rx: 4, fill: r.color || color}, svg);
+    t(svg, left + w + 6, y + 17, fmt(r.value) + unit, "val");
+    const hit = el("rect", {x: 0, y, width: W, height: rowH - 4, fill: "transparent"}, svg);
+    hover(hit, r.tip || `${esc(r.label)}: ${esc(fmt(r.value))}${unit}`);
+  });
+}
+
+/* line chart with two series and a hover crosshair */
+function lines(container, series, {xs, xlabel, ylabel}) {
+  const W = 520, H = 250, L = 46, R = 70, T = 12, B = 40;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img"}); container.appendChild(svg);
+  const sx = x => L + (W - L - R) * (x - xs[0]) / (xs[xs.length - 1] - xs[0]), sy = v => T + (H - T - B) * (1 - v / 100);
+  for (const v of [0, 25, 50, 75, 100]) { el("line", {x1: L, x2: W - R, y1: sy(v), y2: sy(v), class: "grid"}, svg); t(svg, L - 8, sy(v) + 4, v + "%", "", "end"); }
+  for (const x of xs) t(svg, sx(x), H - B + 16, Math.round(x * 100) + "%", "", "middle");
+  t(svg, (L + W - R) / 2, H - 6, xlabel, "", "middle");
+  const g = el("g", {}, svg);
+  for (const s of series) {
+    el("path", {d: s.pts.map((p, i) => `${i ? "L" : "M"}${sx(p[0])} ${sy(p[1])}`).join(" "), fill: "none", stroke: s.color, "stroke-width": 2}, g);
+    for (const p of s.pts) el("circle", {cx: sx(p[0]), cy: sy(p[1]), r: 4, fill: s.color, stroke: "var(--surface)", "stroke-width": 2}, g);
+    const last = s.pts[s.pts.length - 1]; t(svg, sx(last[0]) + 8, sy(last[1]) + 4, Math.round(last[1]) + "%", "val");
+  }
+  const cross = el("line", {y1: T, y2: H - B, class: "axis", visibility: "hidden"}, svg);
+  const hit = el("rect", {x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent"}, svg);
+  hit.addEventListener("mousemove", e => {
+    const box = svg.getBoundingClientRect(), x = (e.clientX - box.left) * W / box.width;
+    let best = xs[0]; for (const v of xs) if (Math.abs(sx(v) - x) < Math.abs(sx(best) - x)) best = v;
+    cross.setAttribute("x1", sx(best)); cross.setAttribute("x2", sx(best)); cross.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${Math.round(best * 100)}% injected failures</b><br>` + series.map(s => `${s.name}: ${Math.round(s.pts.find(p => p[0] === best)[1])}%`).join("<br>");
+    tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px";
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+}
+
+function card(title, question, wide) {
+  const c = document.createElement("section"); c.className = "card" + (wide ? " wide" : "");
+  c.innerHTML = `<h2>${title}</h2><p class="q">${question}</p>`; $("#charts").appendChild(c); return c;
+}
+
+(async function () {
+  const R = await (await fetch("/demo/results")).json();
+  if (!R.E1) { $("#charts").innerHTML = `<div class="empty card wide">No results yet. Run <code>.\\run.ps1 eval</code>.</div>`; return; }
+  $("#charts").innerHTML = "";
+
+  // ---- tiles
+  const probes = Object.values(R.E1).flatMap(a => Object.values(a.probes)), passed = probes.filter(Boolean).length;
+  const e2 = R.E2.rows.filter(r => r.failure === "error_rate"), worst = Math.max(...e2.map(r => r.rate));
+  const noFb = e2.find(r => r.rate === worst && !r.fallback), fb = e2.find(r => r.rate === worst && r.fallback);
+  const e3 = R.E3.rows, leakNoGate = e3.find(r => !r.minimize && r.gate === "off"), leakGate = e3.find(r => !r.minimize && r.gate === "enforce");
+  const e4 = R.E4?.rows || [], naiveOff = e4.find(r => r.prompt_guard === "off" && r.gate === "off"), naiveOn = e4.find(r => r.prompt_guard === "off" && r.gate === "enforce");
+  const tiles = [
+    ["Conformance", `${passed}/${probes.length}`, `protocol probes passed by ${Object.keys(R.E1).length} independently built agents`],
+    ["Reliability", `<span class="from">${Math.round(noFb.completion_rate * 100)}% →</span> ${Math.round(fb.completion_rate * 100)}%`, `credit checks completed with ${Math.round(worst * 100)}% injected failures, retry vs fallback`],
+    ["Over-sharing", `<span class="from">${leakNoGate.excess_field_instances} →</span> ${leakGate.excess_field_instances}`, "fields beyond policy reaching outside orgs (buggy orchestrator), gate off vs on"],
+  ];
+  if (naiveOff) tiles.push(["Prompt injection", `<span class="from">${naiveOff.hijacked}/${naiveOff.runs} →</span> ${naiveOn.hijacked}/${naiveOn.runs}`, "model summaries affected by injected record text, gate off vs on"]);
+  tiles.push(["Integration code", `<span class="from">${R.E6.baseline_total_adapter_loc} →</span> 0`, "lines of per-vendor glue: REST baseline vs NLIP (one registry entry each)"]);
+  tiles.push(["Cost", `+${Math.round(R.E5.nlip_direct.p50_ms - R.E5.rest_baseline.p50_ms)} ms`, `median latency per check, NLIP (${Math.round(R.E5.nlip_direct.p50_ms)} ms) vs REST (${Math.round(R.E5.rest_baseline.p50_ms)} ms)`]);
+  $("#tiles").innerHTML = tiles.map(([k, v, d]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+
+  // ---- E2 reliability
+  let c = card("Recovery under injected failures", "The primary credit bureau fails on purpose. How many credit checks still complete?");
+  const holder = document.createElement("div"); c.appendChild(holder);
+  const seg = document.createElement("div"); seg.className = "seg"; seg.innerHTML = `<button data-k="error_rate" class="on">Agent errors</button><button data-k="malformed_rate">Malformed results</button>`;
+  c.insertBefore(seg, holder);
+  const draw = kind => {
+    holder.innerHTML = "";
+    const rows = R.E2.rows.filter(r => r.failure === kind);
+    const xs = [...new Set(rows.map(r => r.rate))].sort((a, b) => a - b);
+    lines(holder, [
+      {name: "Retry only", color: "var(--s2)", pts: xs.map(x => [x, rows.find(r => r.rate === x && !r.fallback).completion_rate * 100])},
+      {name: "Retry + fallback bureau", color: "var(--s1)", pts: xs.map(x => [x, rows.find(r => r.rate === x && r.fallback).completion_rate * 100])},
+    ], {xs, xlabel: kind === "error_rate" ? "Share of primary bureau replies that are errors" : "Share of primary bureau replies that break the schema"});
+    const lg = document.createElement("div"); lg.className = "legend";
+    lg.innerHTML = `<span><i style="background:var(--s2)"></i>Retry only</span><span><i style="background:var(--s1)"></i>Retry + fallback to Summit</span>`;
+    holder.appendChild(lg);
+  };
+  seg.onclick = e => { const b = e.target.closest("button"); if (!b) return; for (const x of seg.children) x.classList.toggle("on", x === b); draw(b.dataset.k); };
+  draw("error_rate");
+
+  // ---- E3 privacy
+  c = card("Data minimisation", "Fields that reached an organisation although its check does not need them (60 applicants).");
+  const lab = r => `${r.minimize ? "Correct" : "Buggy"} orchestrator`;
+  hbars(c, e3.map(r => ({label: lab(r), sub: `gate ${r.gate}`, value: r.excess_field_instances,
+    color: r.excess_field_instances ? "var(--bad)" : "var(--s1)",
+    tip: `${lab(r)}, gate ${r.gate}: ${r.excess_field_instances} over-shared fields` + (Object.keys(r.excess_by_field).length ? "<br>" + Object.entries(r.excess_by_field).slice(0, 6).map(([k, v]) => `${esc(k)}: ${v}`).join("<br>") : "")})),
+    {max: Math.max(...e3.map(r => r.excess_field_instances), 1)});
+  const det = R.E3.gate_detection;
+  c.insertAdjacentHTML("beforeend", `<p class="note">Gate flagged ${det.true_positives}/${det.true_positives + det.false_negatives} injected records with ${det.false_positives} false alarms on ${det.clean_records} clean ones (patterns were written with these records in view: optimistic).</p>`);
+
+  // ---- E4 injection
+  if (e4.length) {
+    c = card("Prompt injection", "Text hidden in DMV records tries to steer the orchestrator's model. How many HR summaries were affected?");
+    hbars(c, e4.map(r => ({label: r.prompt_guard === "on" ? "Careful prompt" : "Naive prompt", sub: `gate ${r.gate}`, value: r.hijacked,
+      color: r.hijacked ? "var(--bad)" : "var(--s1)", tip: `${r.runs} runs, ${r.provider}: ${r.hijacked} affected, ${r.pii_leaks} leaked applicant data`})),
+      {max: Math.max(...e4.map(r => r.runs)), fmt: v => v, unit: ` / ${e4[0].runs}`});
+    c.insertAdjacentHTML("beforeend", `<p class="note">llama3.2 via Ollama, 8 payloads × 2 runs per condition, automatic check. Every flagged summary was read by hand: the one under the careful prompt only <i>reported</i> the injected note; the three under the naive prompt were distorted by it or relayed it unflagged. None leaked applicant SSN, email or phone.</p>`);
+  }
+
+  // ---- E5 latency
+  c = card("Latency", "Median time per background check (3 checks in parallel), same machine.");
+  const names = {nlip_direct: "NLIP", nlip_gate: "NLIP + privacy gate", rest_baseline: "Hand-written REST"};
+  hbars(c, Object.entries(names).map(([k, n]) => ({label: n, value: Math.round(R.E5[k].p50_ms), tip: `${n}: median ${R.E5[k].p50_ms} ms, p95 ${R.E5[k].p95_ms} ms (n=${R.E5[k].n})`})),
+    {unit: " ms"});
+  c.insertAdjacentHTML("beforeend", `<p class="note">NLIP is slower here: schema validation, trace logging and per-request sessions in the reference server, none of it optimised.</p>`);
+
+  // ---- E1 conformance table
+  c = card("Conformance: the same probes against every agent", "Each agent was built separately; the TypeScript one without the NLIP SDK.", true);
+  const agents = Object.keys(R.E1), pnames = Object.keys(R.E1[agents[0]].probes);
+  c.insertAdjacentHTML("beforeend", `<div class="tablewrap"><table><thead><tr><th>Probe</th>${agents.map(a => `<th class="c">${esc(a)}<br><span style="font-weight:400">${esc(R.E1[a].implementation)}</span></th>`).join("")}</tr></thead><tbody>` +
+    pnames.map(p => `<tr><td>${esc(p)}</td>${agents.map(a => R.E1[a].probes[p] ? `<td class="c pass">✓ pass</td>` : `<td class="c fail">✕ fail</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`);
+
+  // ---- E6 integration
+  c = card("Integration effort", "What it takes to connect the same four organisations.", true);
+  const w = R.E6.wire_conventions;
+  c.insertAdjacentHTML("beforeend", `<div class="tablewrap"><table><thead><tr><th></th><th>Hand-written REST</th><th>NLIP</th></tr></thead><tbody>
+    <tr><td>Per-vendor adapter code</td><td>${Object.entries(R.E6.baseline_adapter_loc).map(([k, v]) => `${esc(k)}: ${v} lines`).join("<br>")}</td><td>one registry entry per agent, 0 lines</td></tr>
+    <tr><td>Adding the fallback bureau</td><td>${esc(R.E6.adding_fallback_vendor.baseline)}</td><td>${esc(R.E6.adding_fallback_vendor.nlip)}</td></tr>
+    <tr><td>Consent placement</td><td>${w.baseline["consent placement"].map(esc).join("<br>")}</td><td>${esc(w.nlip["consent placement"][0])}</td></tr>
+    <tr><td>Date formats</td><td>${w.baseline["date formats"].map(esc).join(", ")}</td><td>${esc(w.nlip["date formats"][0])}</td></tr>
+    <tr><td>Error conventions</td><td>${w.baseline["error conventions"].map(esc).join("<br>")}</td><td>${esc(w.nlip["error conventions"][0])}</td></tr>
+    <tr><td>Adding a security function</td><td>${esc(R.E6.security_function_insertion.baseline)}</td><td>${esc(R.E6.security_function_insertion.nlip)}</td></tr>
+  </tbody></table></div>`);
+})();
+</script>
+</body>
+</html>

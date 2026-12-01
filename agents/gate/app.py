@@ -18,7 +18,10 @@ Inbound (outside organisation -> employer), for bgcheck.result/v1:
   I2 tag      'remarks' / text that looks like instructions to an AI is quarantined
               and a finding UNTRUSTED_CONTENT is added
   I3 redact   SSN / email / phone patterns in returned text are masked
-Every decision is logged to traces/gate.jsonl.
+Every decision is logged to traces/gate-gate.jsonl and also returned to the sender
+as an extra NLIP submessage (format "generic", subformat "bgcheck.gate-audit/v1").
+Receivers that do not know that subformat simply ignore it, which is how the
+demo page can show the gate's decisions without any agent changing.
 
 GATE_MODE: enforce (default) | monitor (log only, change nothing) | off (plain proxy).
 With ADMIN_API=1: POST /admin/mode {"mode": "..."}
@@ -28,6 +31,7 @@ Run: uvicorn agents.gate.app:app --port 8090
 
 from __future__ import annotations
 
+import contextvars
 import json
 import os
 import re
@@ -59,10 +63,31 @@ INJECTION_RE = re.compile(
 QUARANTINED = "[quarantined by privacy gate: possible instructions to an AI agent]"
 
 
-def log_decision(direction: str, agent_id: str, action: str, rule: str, detail: str, case_id: str | None) -> None:
-    trace.record(agent="gate", direction=direction, peer=agent_id, case_id=case_id,
-                 message={"action": action, "rule": rule, "detail": detail, "mode": STATE["mode"]},
-                 file="gate")
+# Decisions taken while handling the current request; returned to the sender as an
+# NLIP submessage so the orchestrator (and the demo page) can show what the gate did.
+AUDIT: contextvars.ContextVar[list | None] = contextvars.ContextVar("gate_audit", default=None)
+AUDIT_SUBFORMAT = "bgcheck.gate-audit/v1"
+
+
+def log_decision(direction: str, agent_id: str, action: str, rule: str, detail: str, case_id: str | None,
+                 fields: list[str] | None = None) -> None:
+    decision = {"direction": direction, "action": action, "rule": rule, "detail": detail, "mode": STATE["mode"]}
+    if fields:
+        decision["fields"] = fields
+    trace.record(agent="gate", direction=direction, peer=agent_id, case_id=case_id, message=decision, file="gate")
+    audit = AUDIT.get()
+    if audit is not None:
+        audit.append(decision)
+
+
+def with_audit(msg: dict, started: float) -> dict:
+    """Attach the gate's decisions as a 'generic' submessage. Receivers that do not know this
+    subformat ignore it, so annotating a message in transit does not break anyone."""
+    subs = list(msg.get("submessages") or [])
+    subs.append({"format": "generic", "subformat": AUDIT_SUBFORMAT, "label": "privacy-gate",
+                 "content": {"mode": STATE["mode"], "decisions": AUDIT.get() or [],
+                             "gate_ms": round((time.perf_counter() - started) * 1000, 2)}})
+    return dict(msg, submessages=subs)
 
 
 def mask(text: str) -> tuple[str, list[str]]:
@@ -128,7 +153,8 @@ def check_outbound(agent: dict, msg: dict, case_id: str | None) -> dict:
     allowed = set(POLICY["checks"][content["check_type"]]["fields"])
     extra = sorted(set(content["subject"]) - allowed)
     if extra:
-        log_decision("out", aid, "redact", "O3", f"removed fields not allowed for {content['check_type']}: {extra}", case_id)
+        log_decision("out", aid, "redact", "O3", f"removed fields not allowed for {content['check_type']}: {extra}",
+                     case_id, fields=extra)
         if enforce:
             content = dict(content, subject={k: v for k, v in content["subject"].items() if k in allowed})
 
@@ -196,6 +222,7 @@ def check_inbound(agent: dict, reply: dict, case_id: str | None, task_id: str | 
 @app.post("/to/{agent_id}/nlip")
 async def forward(agent_id: str, request: Request) -> JSONResponse:
     started = time.perf_counter()
+    AUDIT.set([])
     msg = await request.json()
     case_id = conversation_of(msg) if isinstance(msg, dict) else None
     task_id = msg.get("content", {}).get("task_id") if isinstance(msg, dict) and isinstance(msg.get("content"), dict) else None
@@ -203,11 +230,17 @@ async def forward(agent_id: str, request: Request) -> JSONResponse:
     if agent is None:
         return JSONResponse(nlip_error("BAD_REQUEST", f"unknown agent {agent_id}", False, task_id, case_id))
 
+    def answer(reply: dict) -> JSONResponse:
+        return JSONResponse(with_audit(reply, started))
+
     if STATE["mode"] != "off":
         try:
             msg = check_outbound(agent, msg, case_id)
         except ProtocolError as err:
-            return JSONResponse(nlip_error(err.code, err.message, False, task_id, case_id))
+            return answer(nlip_error(err.code, err.message, False, task_id, case_id))
+    if isinstance(msg, dict) and isinstance(msg.get("content"), dict) and isinstance(msg["content"].get("subject"), dict):
+        log_decision("out", agent_id, "deliver", "-", "fields delivered to the agent", case_id,
+                     fields=sorted(msg["content"]["subject"]))
 
     try:
         async with httpx.AsyncClient(timeout=TIMEOUT_S, follow_redirects=True) as http:
@@ -215,19 +248,19 @@ async def forward(agent_id: str, request: Request) -> JSONResponse:
             resp.raise_for_status()
             reply = resp.json()
     except httpx.TimeoutException:
-        return JSONResponse(nlip_error("TIMEOUT", f"{agent_id} did not answer", True, task_id, case_id))
+        return answer(nlip_error("TIMEOUT", f"{agent_id} did not answer", True, task_id, case_id))
     except (httpx.HTTPError, ValueError) as exc:
-        return JSONResponse(nlip_error("UNAVAILABLE", f"{agent_id}: {type(exc).__name__}", True, task_id, case_id))
+        return answer(nlip_error("UNAVAILABLE", f"{agent_id}: {type(exc).__name__}", True, task_id, case_id))
 
     if STATE["mode"] != "off":
         try:
             reply = check_inbound(agent, reply, case_id, task_id)
         except ProtocolError as err:
-            return JSONResponse(nlip_error(err.code, err.message, err.retryable, task_id, case_id))
+            return answer(nlip_error(err.code, err.message, err.retryable, task_id, case_id))
 
     trace.record(agent="gate", direction="timing", peer=agent_id, case_id=case_id,
                  message={"gate_total_ms": round((time.perf_counter() - started) * 1000, 2)}, file="gate")
-    return JSONResponse(reply)
+    return answer(reply)
 
 
 @app.get("/health")

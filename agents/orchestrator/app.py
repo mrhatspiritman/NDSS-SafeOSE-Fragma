@@ -27,15 +27,17 @@ Run: uvicorn agents.orchestrator.app:app --port 8100
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import json
 import os
 import pathlib
 import re
 import time
 import uuid
+from typing import Awaitable, Callable
 
 import httpx
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, StreamingResponse
 from nlip_sdk.nlip import AllowedFormats, NLIP_Message
 from nlip_server.server import NLIP_Session, SafeApplication, setup_server
 
@@ -97,6 +99,38 @@ def build_task(case_id: str, check_type: str, candidate: dict) -> dict:
     }
 
 
+# ----------------------------------------------------------------------------- live progress (demo page)
+
+Emitter = Callable[[dict], Awaitable[None]]
+EMIT: contextvars.ContextVar[Emitter | None] = contextvars.ContextVar("emit", default=None)
+GATE_AUDIT = "bgcheck.gate-audit/v1"
+
+
+async def emit(event: dict) -> None:
+    """Send a progress event to the demo page if one is listening; a no-op for normal NLIP calls."""
+    sink = EMIT.get()
+    if sink is not None:
+        await sink(event | {"t": round(time.time(), 3)})
+
+
+def gate_audit(reply: NLIP_Message | None) -> dict | None:
+    for sub in (reply.submessages or []) if reply is not None else []:
+        if (sub.subformat or "").lower() == GATE_AUDIT and isinstance(sub.content, dict):
+            return sub.content
+    return None
+
+
+async def emit_reply(step: dict, agent: dict, reply: NLIP_Message | None, *,
+                     result: dict | None = None, error: dict | None = None) -> None:
+    await emit({"type": "reply", "check": step["check_type"], "agent": agent["id"], "org": agent["org"],
+                "attempt": step["attempt"], "outcome": step["outcome"], "latency_ms": step["latency_ms"],
+                "status": result["status"] if result else None,
+                "model": result["provenance"].get("model") if result else None,
+                "implementation": result["provenance"].get("implementation") if result else None,
+                "error": error, "gate": gate_audit(reply),
+                "message": reply.to_dict() if reply is not None else None})
+
+
 # ----------------------------------------------------------------------------- delegation
 
 async def dispatch(case_id: str, check_type: str, candidate: dict, token: str) -> tuple[dict | None, dict | None, list]:
@@ -116,7 +150,11 @@ async def dispatch(case_id: str, check_type: str, candidate: dict, token: str) -
             step = {"check_type": check_type, "agent_id": agent["id"], "attempt": attempt,
                     "fields_sent": sorted(task["subject"])}
             trace.record(agent=AGENT_ID, direction="out", peer=agent["id"], message=msg.to_dict(), case_id=case_id)
+            await emit({"type": "send", "check": check_type, "agent": agent["id"], "org": agent["org"],
+                        "attempt": attempt, "fields": step["fields_sent"], "via_gate": SETTINGS["use_gate"],
+                        "message": msg.to_dict()})
             started = time.perf_counter()
+            reply = None
             try:
                 reply = await client.send(url, msg, timeout_s=retry["timeout_s"])
                 trace.record(agent=AGENT_ID, direction="in", peer=agent["id"], message=reply.to_dict(), case_id=case_id)
@@ -127,6 +165,7 @@ async def dispatch(case_id: str, check_type: str, candidate: dict, token: str) -
                     raise ProtocolError("SCHEMA_INVALID", "result answers a different task", retryable=True)
                 step.update(outcome="ok", latency_ms=round((time.perf_counter() - started) * 1000, 1))
                 steps.append(step)
+                await emit_reply(step, agent, reply, result=result)
                 return result, None, steps
             except ProtocolError as err:
                 last_error = err
@@ -139,6 +178,7 @@ async def dispatch(case_id: str, check_type: str, candidate: dict, token: str) -
 
             step.update(outcome=f"error:{last_error.code}", latency_ms=round((time.perf_counter() - started) * 1000, 1))
             steps.append(step)
+            await emit_reply(step, agent, reply, error=last_error.to_content())
             if not last_error.retryable:
                 # Consent or policy refusals will not change by asking again or asking someone else.
                 return None, last_error.to_content() | {"task_id": task["task_id"]}, steps
@@ -236,6 +276,11 @@ async def run_case(msg: NLIP_Message) -> NLIP_Message:
     checks = request.get("checks") or list(POLICY["checks"])
     case_id = f"CASE-{uuid.uuid4().hex[:8]}"
     token = candidate["consent_token"]  # signed by the consent portal when the applicant agreed
+    await emit({"type": "case", "case_id": case_id, "candidate_id": candidate["candidate_id"],
+                "candidate_name": f"{candidate['first_name']} {candidate['last_name']}", "checks": checks,
+                "intake": intake, "consent_scopes": candidate["consent"]["scopes"],
+                "consent_expires": candidate["consent"]["expires_at"], "settings": dict(SETTINGS),
+                "llm": llm.describe()})
 
     outcomes = await asyncio.gather(*(dispatch(case_id, c, candidate, token) for c in checks))
 
@@ -250,6 +295,7 @@ async def run_case(msg: NLIP_Message) -> NLIP_Message:
     status = "complete" if not errors else ("partial" if results else "failed")
     report = {"case_id": case_id, "candidate_id": candidate["candidate_id"], "status": status,
               "intake": intake, "results": results, "errors": errors, "trace": steps}
+    await emit({"type": "narrative_start", "model": llm.describe() if SETTINGS["narrative"] else None})
     report["narrative"] = await write_narrative(report)
     problems = validate(REPORT, report)
     if problems:
@@ -277,12 +323,115 @@ class OrchestratorApp(SafeApplication):
 app = setup_server(OrchestratorApp())
 
 
-UI_FILE = pathlib.Path(__file__).with_name("ui.html")
+# ----------------------------------------------------------------------------- demo page
+
+HERE = pathlib.Path(__file__).parent
+RESULTS_FILE = pathlib.Path(os.environ.get("RESULTS_FILE", HERE.parents[1] / "eval" / "results" / "results.json"))
+SCENARIOS = load("scenarios")
+DEMO = {"keystone_down": False}
 
 
+@app.get("/", include_in_schema=False)
 @app.get("/ui", response_class=HTMLResponse)
-def ui() -> str:
-    return UI_FILE.read_text(encoding="utf-8")
+def ui() -> HTMLResponse:
+    return HTMLResponse((HERE / "ui.html").read_text(encoding="utf-8"))
+
+
+@app.get("/results", response_class=HTMLResponse)
+def results_page() -> HTMLResponse:
+    return HTMLResponse((HERE / "results.html").read_text(encoding="utf-8"))
+
+
+@app.get("/demo/results")
+def demo_results() -> dict:
+    return json.loads(RESULTS_FILE.read_text(encoding="utf-8")) if RESULTS_FILE.exists() else {}
+
+
+@app.get("/demo/info")
+def demo_info() -> dict:
+    """What the page needs to draw itself: agents, policy, employer-held fields, scenarios, settings."""
+    tags = {c: t for t, cs in SCENARIOS.items() if isinstance(cs, list) for c in cs}
+    return {
+        "agents": REGISTRY["agents"],
+        "policy": POLICY["checks"],
+        "employer_fields": list(subject_view(next(iter(CANDIDATES.values())))),
+        "candidates": [{"id": c, "name": f"{v['first_name']} {v['last_name']}", "scenario": tags.get(c)}
+                       for c, v in CANDIDATES.items()],
+        "settings": SETTINGS | DEMO,
+        "llm": llm.describe(),
+        "admin": os.environ.get("ADMIN_API") == "1",
+    }
+
+
+@app.get("/demo/run")
+async def demo_run(q: str) -> StreamingResponse:
+    """Run one case and stream its progress as server-sent events (the page's live flow diagram)."""
+    queue: asyncio.Queue = asyncio.Queue()
+
+    async def sink(event: dict) -> None:
+        await queue.put(event)
+
+    async def worker() -> None:
+        EMIT.set(sink)  # copied into every task run_case starts
+        msg = NLIP_Message(format=AllowedFormats.text, subformat="english", content=q)
+        await sink({"type": "request", "message": msg.to_dict()})
+        trace.record(agent=AGENT_ID, direction="in", peer="hr-user", message=msg.to_dict())
+        try:
+            reply = await run_case(msg)
+            await sink({"type": "report", "report": reply.content, "message": reply.to_dict()})
+        except ProtocolError as err:
+            await sink({"type": "error", "error": err.to_content()})
+        except Exception as exc:  # noqa: BLE001 - surface anything to the page
+            await sink({"type": "error", "error": {"code": "INTERNAL", "message": type(exc).__name__}})
+        finally:
+            await queue.put(None)
+
+    async def stream():
+        task = asyncio.create_task(worker())
+        try:
+            while (event := await queue.get()) is not None:
+                yield f"data: {json.dumps(event, default=str)}\n\n"
+        finally:
+            await task
+
+    return StreamingResponse(stream(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+def _admin_base(agent_id: str) -> str:
+    return direct_url(AGENTS[agent_id]).split("/nlip")[0]
+
+
+@app.post("/demo/controls")
+async def demo_controls(changes: dict) -> dict:
+    """Scenario switches for the demo page. Only available when ADMIN_API=1."""
+    if os.environ.get("ADMIN_API") != "1":
+        return {"error": "demo controls are disabled (ADMIN_API is not 1)"}
+    async with httpx.AsyncClient(timeout=5) as http:
+        if "keystone_down" in changes:
+            DEMO["keystone_down"] = bool(changes["keystone_down"])
+            await http.post(f"{_admin_base('credit-primary')}/admin/chaos",
+                            json={"error_rate": 1.0 if DEMO["keystone_down"] else 0.0})
+        if "gate_mode" in changes and GATE_URL and changes["gate_mode"] in ("enforce", "monitor", "off"):
+            await http.post(f"{GATE_URL}/admin/mode", json={"mode": changes["gate_mode"]})
+    for key in ("minimize", "fallback", "prompt_guard", "narrative"):
+        if key in changes:
+            SETTINGS[key] = bool(changes[key])
+    if changes.get("llm_provider") in ("mock", "ollama", "anthropic"):
+        os.environ["LLM_PROVIDER"] = changes["llm_provider"]
+    return await demo_state()
+
+
+@app.get("/demo/state")
+async def demo_state() -> dict:
+    gate = None
+    if GATE_URL:
+        try:
+            async with httpx.AsyncClient(timeout=3) as http:
+                gate = (await http.get(f"{GATE_URL}/health")).json().get("mode")
+        except httpx.HTTPError:
+            gate = "unreachable"
+    return SETTINGS | DEMO | {"gate_mode": gate, "llm": llm.describe()}
 
 
 @app.get("/trace/{case_id}")

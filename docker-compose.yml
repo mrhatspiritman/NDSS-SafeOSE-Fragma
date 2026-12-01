@@ -28,6 +28,7 @@ services:
       AGENT_URL_DRIVING_DMV: http://driving:8102/nlip/
       AGENT_URL_IDENTITY_REGISTRY: http://identity:8103/nlip/
     ports: ["8100:8100"]
+    volumes: ["./traces:/traces", "./eval/results:/app/eval/results:ro"]  # results page reads the latest evaluation
     depends_on: [gate]
 
   gate:

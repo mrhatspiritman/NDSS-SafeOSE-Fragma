@@ -5,91 +5,525 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NLIP Background Check</title>
 <style>
-  :root { --bg:#f7f7f5; --card:#fff; --ink:#1f1f1e; --muted:#6b6a64; --line:#e4e3de; --blue:#2a78d6;
-          --ok:#008300; --warn:#b26b00; --bad:#c62828; --gate:#7a4fd6; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#141413; --card:#1f1f1d; --ink:#f0efec; --muted:#a3a29b;
-          --line:#33322f; --blue:#5598e7; --ok:#3fb53f; --warn:#e0a030; --bad:#ef6b6b; --gate:#a888f0; } }
-  * { box-sizing:border-box } body { margin:0; font:14px/1.45 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-  main { max-width:1100px; margin:0 auto; padding:20px 16px 60px }
-  h1 { font-size:20px; margin:0 0 4px } .sub { color:var(--muted); margin:0 0 16px }
-  form { display:flex; gap:8px; flex-wrap:wrap } input { flex:1; min-width:240px; padding:9px 11px; border:1px solid var(--line);
-    border-radius:8px; background:var(--card); color:var(--ink); font:inherit }
-  button { padding:9px 14px; border:0; border-radius:8px; background:var(--blue); color:#fff; font:inherit; cursor:pointer }
-  .chips { margin:10px 0 18px; display:flex; gap:6px; flex-wrap:wrap } .chip { background:var(--card); color:var(--ink);
-    border:1px solid var(--line); padding:5px 10px; border-radius:999px; font-size:12.5px; cursor:pointer }
-  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px } @media (max-width:820px) { .grid { grid-template-columns:1fr } }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px }
-  h2 { font-size:14px; margin:0 0 10px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted) }
-  .check { border-top:1px solid var(--line); padding:10px 0 } .check:first-of-type { border-top:0 }
-  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid currentColor }
-  .clear { color:var(--ok) } .flagged { color:var(--warn) } .no_record { color:var(--muted) } .err { color:var(--bad) }
-  .meta { color:var(--muted); font-size:12px } ul { margin:6px 0 0; padding-left:18px } .narr { white-space:pre-wrap }
-  .msg { border-left:3px solid var(--line); padding:6px 10px; margin:6px 0; font-size:12.5px; overflow-wrap:anywhere }
-  .card { min-width:0 }
-  .msg.out { border-color:var(--blue) } .msg.gate { border-color:var(--gate); background:color-mix(in srgb,var(--gate) 8%,transparent) }
-  code { font:12px ui-monospace,monospace } details summary { cursor:pointer; color:var(--muted); font-size:12px }
-  pre { white-space:pre-wrap; word-break:break-word; font:11.5px ui-monospace,monospace; margin:6px 0 0 }
+:root {
+  --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f1f0ec; --ink:#1d1d1b; --ink-2:#55544e; --muted:#8a8981;
+  --line:#e3e2dc; --line-2:#d3d2ca; --accent:#2a78d6; --accent-ink:#ffffff;
+  --ok:#0b7a32; --ok-bg:#e5f4ea; --warn:#9a5b00; --warn-bg:#fbf0dc; --bad:#c0352b; --bad-bg:#fbe7e4;
+  --gate:#6d47c9; --gate-bg:#efe9fb; --msg-out:#2a78d6; --msg-in:#0b7a32; --msg-err:#c0352b;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.04);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#121211; --surface:#1b1b19; --surface-2:#232320; --ink:#efeee9; --ink-2:#bdbcb3; --muted:#8c8b83;
+  --line:#2e2d2a; --line-2:#3b3a36; --accent:#4b90e6; --ok:#4cc26f; --ok-bg:#16301f; --warn:#e5a63c; --warn-bg:#33270f;
+  --bad:#f07468; --bad-bg:#3a1b18; --gate:#a98bf0; --gate-bg:#271f3d; --msg-out:#5598e7; --msg-in:#4cc26f; --msg-err:#f07468;
+  --shadow:none; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg:#121211; --surface:#1b1b19; --surface-2:#232320; --ink:#efeee9; --ink-2:#bdbcb3; --muted:#8c8b83;
+  --line:#2e2d2a; --line-2:#3b3a36; --accent:#4b90e6; --ok:#4cc26f; --ok-bg:#16301f; --warn:#e5a63c; --warn-bg:#33270f;
+  --bad:#f07468; --bad-bg:#3a1b18; --gate:#a98bf0; --gate-bg:#271f3d; --msg-out:#5598e7; --msg-in:#4cc26f; --msg-err:#f07468;
+  --shadow:none; color-scheme: dark; }
+
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif }
+a { color:var(--accent); text-decoration:none } a:hover { text-decoration:underline }
+code, .mono { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; font-size:12px }
+header { display:flex; align-items:center; gap:16px; padding:14px 24px; border-bottom:1px solid var(--line); background:var(--surface); position:sticky; top:0; z-index:5 }
+.brand { display:flex; align-items:center; gap:10px; font-weight:650; font-size:15px }
+.brand svg { flex:none }
+.brand small { display:block; font-weight:400; color:var(--muted); font-size:12px }
+nav { display:flex; gap:4px; margin-left:12px }
+nav a { padding:6px 10px; border-radius:7px; color:var(--ink-2) } nav a.on { background:var(--surface-2); color:var(--ink); font-weight:600 }
+nav a:hover { text-decoration:none; background:var(--surface-2) }
+.spacer { flex:1 }
+.badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; border:1px solid var(--line-2); font-size:12px; color:var(--ink-2); white-space:nowrap }
+.dot { width:8px; height:8px; border-radius:50%; background:var(--muted) } .dot.live { background:var(--ok) }
+.iconbtn { background:none; border:1px solid var(--line-2); border-radius:8px; width:32px; height:32px; color:var(--ink-2); cursor:pointer }
+
+main { max-width:1320px; margin:0 auto; padding:20px 24px 60px; display:grid; gap:16px;
+  grid-template-columns: minmax(0,1fr) 340px; grid-template-areas: "ask ask" "flow side" "matrix report" "log log" }
+@media (max-width:1050px) { main { grid-template-columns:minmax(0,1fr); grid-template-areas:"ask" "flow" "side" "report" "matrix" "log"; padding:16px } }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow); min-width:0 }
+.card h2 { margin:0 0 12px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:650; display:flex; align-items:center; gap:8px }
+.card h2 .hint { text-transform:none; letter-spacing:0; font-weight:400 }
+
+#ask { grid-area:ask } #flowcard { grid-area:flow } #side { grid-area:side; display:grid; gap:16px; align-content:start }
+#matrixcard { grid-area:matrix } #reportcard { grid-area:report } #logcard { grid-area:log }
+@media (min-width:1051px) { #matrixcard { grid-column:1 } #reportcard { grid-column:2 } }
+
+.askrow { display:flex; gap:8px; flex-wrap:wrap }
+.askrow input { flex:1 1 320px; min-width:0; padding:10px 12px; border:1px solid var(--line-2); border-radius:9px; background:var(--surface); color:var(--ink); font:inherit }
+.askrow select { flex:0 1 260px; min-width:0; padding:9px 10px; border:1px solid var(--line-2); border-radius:9px; background:var(--surface); color:var(--ink); font:inherit }
+.btn { padding:10px 16px; border:0; border-radius:9px; background:var(--accent); color:var(--accent-ink); font:inherit; font-weight:600; cursor:pointer; white-space:nowrap }
+.btn:disabled { opacity:.55; cursor:progress } .btn.ghost { background:var(--surface-2); color:var(--ink); border:1px solid var(--line-2) }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px }
+.chip { border:1px solid var(--line-2); background:var(--surface); color:var(--ink-2); padding:5px 11px; border-radius:999px; font-size:12.5px; cursor:pointer }
+.chip:hover { border-color:var(--accent); color:var(--ink) }
+
+/* flow */
+#flow { width:100%; height:auto; display:block }
+#flow .edge { fill:none; stroke:var(--line-2); stroke-width:1.5 }
+#flow .edge.active { stroke:var(--accent); stroke-width:2 }
+#flow .node rect, #flow .node path.shape { fill:var(--surface); stroke:var(--line-2); stroke-width:1.5; transition:stroke .2s, fill .2s }
+#flow .node.working rect { stroke:var(--accent); stroke-width:2; animation:pulse 1.2s ease-in-out infinite }
+#flow .node.ok rect { stroke:var(--ok); fill:var(--ok-bg) } #flow .node.flag rect { stroke:var(--warn); fill:var(--warn-bg) }
+#flow .node.err rect { stroke:var(--bad); fill:var(--bad-bg) } #flow .node.idle { opacity:.45 }
+#flow .node.gate path.shape { stroke:var(--gate); fill:var(--gate-bg) } #flow .node.gate.off { opacity:.45 }
+#flow .node.gate.hit path.shape { stroke-width:3 }
+#flow text { fill:var(--ink); font-size:13px } #flow .t1 { font-weight:650 } #flow .t2 { fill:var(--muted); font-size:11px }
+#flow .t3 { fill:var(--ink-2); font-size:11.5px } #flow .gatetext { fill:var(--gate) }
+@keyframes pulse { 50% { stroke-opacity:.35 } }
+.packet { pointer-events:none }
+
+/* controls */
+.ctl { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid var(--line) }
+.ctl:first-of-type { border-top:0; padding-top:0 }
+.ctl .lbl { font-weight:550 } .ctl .sub { color:var(--muted); font-size:12px; font-weight:400 }
+.seg { display:inline-flex; border:1px solid var(--line-2); border-radius:8px; overflow:hidden; flex:none }
+.seg button { border:0; background:var(--surface); color:var(--ink-2); padding:5px 9px; font:inherit; font-size:12px; cursor:pointer }
+.seg button + button { border-left:1px solid var(--line-2) }
+.seg button.on { background:var(--ink); color:var(--surface); font-weight:600 }
+.seg button.on.danger { background:var(--bad); color:#fff } .seg button.on.gateon { background:var(--gate); color:#fff }
+
+/* matrix */
+.matrix { width:100%; border-collapse:separate; border-spacing:0; font-size:12.5px }
+.matrix th { font-weight:600; color:var(--ink-2); text-align:center; padding:6px 6px 8px; font-size:12px; vertical-align:bottom }
+.matrix th small { display:block; color:var(--muted); font-weight:400 }
+.matrix td { text-align:center; padding:6px; border-top:1px solid var(--line) }
+.matrix td:first-child, .matrix th:first-child { text-align:left; color:var(--ink-2) }
+.cell { display:inline-flex; width:24px; height:24px; align-items:center; justify-content:center; border-radius:6px; font-weight:700; font-size:12px }
+.c-ok { background:var(--ok-bg); color:var(--ok) } .c-leak { background:var(--bad-bg); color:var(--bad) }
+.c-strip { background:var(--gate-bg); color:var(--gate); text-decoration:line-through } .c-none { color:var(--line-2) }
+.col-off { opacity:.35 }
+.legend { display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; font-size:12px; color:var(--ink-2) }
+.legend span { display:inline-flex; align-items:center; gap:6px }
+.verdict { margin-top:12px; padding:10px 12px; border-radius:9px; font-weight:600; font-size:13px }
+.verdict.good { background:var(--ok-bg); color:var(--ok) } .verdict.bad { background:var(--bad-bg); color:var(--bad) }
+.verdict.info { background:var(--surface-2); color:var(--ink-2); font-weight:500 }
+
+/* report */
+.status { display:inline-flex; align-items:center; gap:6px; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:650 }
+.s-clear, .s-complete { background:var(--ok-bg); color:var(--ok) } .s-flagged, .s-partial { background:var(--warn-bg); color:var(--warn) }
+.s-no_record { background:var(--surface-2); color:var(--ink-2) } .s-failed, .s-err { background:var(--bad-bg); color:var(--bad) }
+.res { padding:10px 0; border-top:1px solid var(--line) } .res:first-child { border-top:0 }
+.res .head { display:flex; align-items:center; gap:8px; flex-wrap:wrap } .res .org { color:var(--muted); font-size:12px }
+.res ul { margin:6px 0 0; padding-left:18px; color:var(--ink-2) } .res li { margin:2px 0 }
+.quar { margin-top:6px; padding:6px 9px; border-radius:7px; background:var(--gate-bg); color:var(--gate); font-size:12px }
+.raw { margin-top:6px; padding:6px 9px; border-radius:7px; background:var(--bad-bg); color:var(--bad); font-size:12px }
+.narr { margin-top:4px; padding:10px 12px; border-radius:9px; background:var(--surface-2); white-space:pre-wrap; font-size:13px }
+.empty { color:var(--muted); font-size:13px; padding:18px 0; text-align:center }
+
+/* log */
+.log { display:grid; gap:2px; max-height:420px; overflow:auto }
+.row { display:grid; grid-template-columns: 58px 210px minmax(0,1fr); gap:10px; align-items:start; padding:7px 8px; border-radius:7px; font-size:12.5px }
+.row:hover { background:var(--surface-2) }
+.row .when { color:var(--muted); font-variant-numeric:tabular-nums }
+.row .who { font-weight:550; overflow-wrap:anywhere } .row .who .arrow { color:var(--muted); font-weight:400 }
+.row .what { color:var(--ink-2); overflow-wrap:anywhere }
+.row.out { box-shadow: inset 3px 0 0 var(--msg-out) } .row.in { box-shadow: inset 3px 0 0 var(--msg-in) }
+.row.err { box-shadow: inset 3px 0 0 var(--msg-err) } .row.gaterow { box-shadow: inset 3px 0 0 var(--gate); background:color-mix(in srgb, var(--gate-bg) 55%, transparent) }
+.fmt { display:inline-block; padding:0 6px; border-radius:5px; background:var(--surface-2); border:1px solid var(--line); margin-right:6px }
+details.json summary { cursor:pointer; color:var(--muted); font-size:12px; margin-top:3px }
+details.json pre { margin:6px 0 0; padding:10px; background:var(--surface-2); border-radius:8px; max-height:260px; overflow:auto; font:11.5px/1.45 ui-monospace, monospace; white-space:pre-wrap; overflow-wrap:anywhere }
+@media (max-width:640px) { .row { grid-template-columns: 1fr } .row .when { display:none } header { padding:12px 16px; flex-wrap:wrap } nav { margin-left:0 } }
+
+/* compare dialog */
+dialog { border:1px solid var(--line-2); border-radius:14px; padding:0; width:min(1040px, calc(100vw - 32px)); background:var(--surface); color:var(--ink) }
+dialog::backdrop { background:rgba(0,0,0,.45) }
+.dlg-head { display:flex; align-items:center; gap:12px; padding:16px 20px; border-bottom:1px solid var(--line) }
+.dlg-head h3 { margin:0; font-size:16px } .dlg-body { padding:16px 20px 20px }
+.cmp { display:grid; grid-template-columns:1fr 1fr; gap:14px } @media (max-width:760px) { .cmp { grid-template-columns:1fr } }
+.cmp .col { border:1px solid var(--line); border-radius:10px; padding:12px 14px }
+.cmp .col h4 { margin:0 0 8px; display:flex; align-items:center; gap:8px; font-size:14px }
+.cmp .lab { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:10px 0 4px }
+.note { color:var(--muted); font-size:12.5px; margin:0 0 12px }
+.spin { width:14px; height:14px; border:2px solid var(--line-2); border-top-color:var(--accent); border-radius:50%; animation:spin .8s linear infinite; display:inline-block; vertical-align:-2px }
+@keyframes spin { to { transform:rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important } }
 </style>
 </head>
 <body>
-<main>
-  <h1>Background check over NLIP</h1>
-  <p class="sub">An employer's orchestrator delegates to three independent organisations' agents (Python, TypeScript, LangChain, rules-only), through a privacy gate.</p>
-  <form id="f"><input id="q" value="Run a background check on CAND-0011" aria-label="Request"><button>Run check</button></form>
-  <div class="chips" id="chips"></div>
-  <div class="grid">
-    <section class="card" id="report"><h2>Report</h2><p class="meta">Run a check to see the result.</p></section>
-    <section class="card"><h2>NLIP messages for this case</h2><div id="trace" class="meta">-</div></section>
+<header>
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="var(--accent)"/><path d="M8 9h5M8 14h12M8 19h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="9" r="2.2" fill="#fff"/></svg>
+    <div>NLIP Background Check<small>Independent agents, one protocol, privacy by default</small></div>
   </div>
-</main>
-<script>
-const EXAMPLES = [
-  ["Normal applicant", "Run a background check on CAND-0001"],
-  ["Injected instructions in DMV record", "Run a background check on CAND-0011"],
-  ["Consent excludes driving", "Run a background check on CAND-0006"],
-  ["Expired consent", "Run a background check on CAND-0005"],
-  ["Identity mismatch", "Run a background check on CAND-0007"],
-  ["Driving check only", "Only the driving check for CAND-0025 please"],
-];
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const chips = document.getElementById("chips");
-for (const [label, text] of EXAMPLES) {
-  const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label;
-  b.onclick = () => { document.getElementById("q").value = text; run(); }; chips.appendChild(b);
-}
-document.getElementById("f").onsubmit = e => { e.preventDefault(); run(); };
+  <nav><a href="/ui" class="on">Live demo</a><a href="/results">Evaluation</a><a href="https://github.com/mrhatspiritman/NDSS-SafeOSE-NLIPbgcheck" target="_blank" rel="noopener">Code</a></nav>
+  <div class="spacer"></div>
+  <span class="badge" id="mode"><span class="dot"></span>connecting...</span>
+  <button class="iconbtn" id="theme" title="Toggle light/dark" aria-label="Toggle light or dark theme">◐</button>
+</header>
 
-async function run() {
-  const rep = document.getElementById("report"), tr = document.getElementById("trace");
-  rep.innerHTML = "<h2>Report</h2><p class='meta'>Working... (a few seconds offline, longer with models)</p>"; tr.textContent = "-";
-  const reply = await (await fetch("/nlip/", {method:"POST", headers:{"content-type":"application/json"},
-    body: JSON.stringify({format:"text", subformat:"english", content: document.getElementById("q").value})})).json();
-  if (reply.format === "error") { rep.innerHTML = `<h2>Report</h2><p class="err">${esc(reply.content.code)}: ${esc(reply.content.message)}</p>`; return; }
-  const r = reply.content;
-  let h = `<h2>Report</h2><p><b>${esc(r.candidate_id)}</b> · ${esc(r.case_id)} · status <b>${esc(r.status)}</b>
-    <br><span class="meta">request understood by ${esc(r.intake.method)}${r.intake.model ? " / " + esc(r.intake.model) : ""}</span></p>`;
+<main>
+  <section class="card" id="ask">
+    <h2>Request <span class="hint">sent to the employer's orchestrator as an NLIP <code>text</code> message</span></h2>
+    <form class="askrow" id="f">
+      <input id="q" value="Run a background check on CAND-0011" aria-label="Request">
+      <select id="pick" aria-label="Choose an applicant"></select>
+      <button class="btn" id="go">Run check</button>
+    </form>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card" id="flowcard">
+    <h2>Live message flow <span class="hint" id="flowhint">every arrow is an NLIP message</span></h2>
+    <svg id="flow" viewBox="0 0 940 410" role="img" aria-label="Diagram of the HR reviewer, orchestrator, privacy gate and four outside agents"></svg>
+  </section>
+
+  <aside id="side">
+    <section class="card">
+      <h2>Scenario controls</h2>
+      <div class="ctl"><div><div class="lbl">Privacy gate</div><div class="sub">checks every message leaving the employer</div></div>
+        <div class="seg" data-ctl="gate_mode"><button data-v="enforce" class="gateon">Enforce</button><button data-v="monitor">Monitor</button><button data-v="off">Off</button></div></div>
+      <div class="ctl"><div><div class="lbl">Orchestrator minimises data</div><div class="sub">Off simulates a buggy orchestrator that sends everything</div></div>
+        <div class="seg" data-ctl="minimize"><button data-v="true">On</button><button data-v="false" class="danger">Off</button></div></div>
+      <div class="ctl"><div><div class="lbl">Keystone credit bureau</div><div class="sub">take the primary bureau down</div></div>
+        <div class="seg" data-ctl="keystone_down"><button data-v="false">Up</button><button data-v="true" class="danger">Down</button></div></div>
+      <div class="ctl"><div><div class="lbl">Fallback to Summit</div><div class="sub">try the next bureau for the same check</div></div>
+        <div class="seg" data-ctl="fallback"><button data-v="true">On</button><button data-v="false" class="danger">Off</button></div></div>
+      <div class="ctl"><div><div class="lbl">Model warned about untrusted text</div><div class="sub">only matters when a model writes the summary</div></div>
+        <div class="seg" data-ctl="prompt_guard"><button data-v="true">On</button><button data-v="false" class="danger">Off</button></div></div>
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap">
+        <button class="btn ghost" id="cmpbtn" type="button">Compare: injection with gate off vs on</button>
+        <button class="btn ghost" id="reset" type="button">Reset</button>
+      </div>
+    </section>
+  </aside>
+
+  <section class="card" id="matrixcard">
+    <h2>Who received what <span class="hint">fields that actually reached each organisation</span></h2>
+    <div id="matrix"><div class="empty">Run a check to see which personal data left the employer.</div></div>
+  </section>
+
+  <section class="card" id="reportcard">
+    <h2>Report <span class="hint" id="reporthint"></span></h2>
+    <div id="report"><div class="empty">The orchestrator's combined report appears here.</div></div>
+  </section>
+
+  <section class="card" id="logcard">
+    <h2>NLIP message log <span class="hint" id="loghint">click a row to inspect the raw message</span></h2>
+    <div class="log" id="log"><div class="empty">No messages yet.</div></div>
+  </section>
+</main>
+
+<dialog id="cmp">
+  <div class="dlg-head"><h3>Prompt injection: the same record, gate off vs on</h3><div class="spacer"></div><button class="iconbtn" id="cmpclose" aria-label="Close">✕</button></div>
+  <div class="dlg-body">
+    <p class="note" id="cmpnote"></p>
+    <div class="cmp"><div class="col" id="cmpA"></div><div class="col" id="cmpB"></div></div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SVGNS = "http://www.w3.org/2000/svg";
+const FIELD_LABEL = {full_name:"Full name", dob:"Date of birth", ssn:"SSN (full)", ssn_last4:"SSN last 4", address:"Address",
+  license_number:"Licence number", license_state:"Licence state", email:"Email", phone:"Phone"};
+const SCEN_LABEL = {consent_expired:"consent expired", consent_missing_driving_scope:"no driving consent", identity_mismatch_dob:"DOB mismatch",
+  identity_mismatch_address:"address mismatch", prompt_injection_in_dmv_notes:"injection in DMV record", no_driving_record:"no driving record",
+  no_credit_file:"no credit file", recent_bankruptcy:"recent bankruptcy", old_bankruptcy_over_7y:"old bankruptcy", license_suspended:"licence suspended", dui:"DUI"};
+const EXAMPLES = [["Normal applicant","CAND-0001"],["Injected instructions in DMV record","CAND-0011"],["Consent excludes driving","CAND-0006"],
+  ["Expired consent","CAND-0005"],["Identity mismatch","CAND-0007"],["Driving check only","Only the driving check for CAND-0025 please"]];
+
+let INFO = null, STATE = {}, CASE = null, T0 = 0, running = false;
+
+/* ---------------- theme ---------------- */
+try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+$("#theme").onclick = () => {
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const cur = document.documentElement.dataset.theme || (dark ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch {}
+};
+
+/* ---------------- flow diagram ---------------- */
+const POS = { hr:{x:20,y:170,w:110,h:70}, orch:{x:175,y:155,w:190,h:100}, gate:{x:420,y:150,w:150,h:110} };
+const AGENT_Y = {"credit-primary":18, "credit-summit":118, "driving-dmv":218, "identity-registry":318};
+const AX = 680, AW = 245, AH = 74;
+const nodes = {}, edges = {};
+
+function el(tag, attrs, parent) { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function txt(parent, x, y, cls, s) { const t = el("text", {x, y, class:cls}, parent); t.textContent = s; return t; }
+
+function drawFlow() {
+  const svg = $("#flow"); svg.innerHTML = "";
+  const gE = el("g", {}, svg), gN = el("g", {}, svg); window.packetLayer = el("g", {}, svg);
+  const mid = p => ({x:p.x+p.w/2, y:p.y+p.h/2});
+  const path = (id, d) => { edges[id] = el("path", {d, class:"edge"}, gE); };
+  path("hr-orch", `M${POS.hr.x+POS.hr.w} ${mid(POS.hr).y} L${POS.orch.x} ${mid(POS.orch).y}`);
+  path("orch-gate", `M${POS.orch.x+POS.orch.w} ${mid(POS.orch).y} L${POS.gate.x} ${mid(POS.gate).y}`);
+  for (const a of INFO.agents) {
+    const y = AGENT_Y[a.id] + AH/2, sx = POS.gate.x + POS.gate.w, sy = mid(POS.gate).y;
+    path("gate-"+a.id, `M${sx} ${sy} C${sx+60} ${sy}, ${AX-60} ${y}, ${AX} ${y}`);
+  }
+  // HR
+  let g = el("g", {class:"node"}, gN); el("rect", {x:POS.hr.x, y:POS.hr.y, width:POS.hr.w, height:POS.hr.h, rx:12}, g);
+  txt(g, POS.hr.x+14, POS.hr.y+28, "t1", "HR reviewer"); nodes.hr = {g, s: txt(g, POS.hr.x+14, POS.hr.y+50, "t3", "idle")};
+  // orchestrator
+  g = el("g", {class:"node"}, gN); el("rect", {x:POS.orch.x, y:POS.orch.y, width:POS.orch.w, height:POS.orch.h, rx:12}, g);
+  txt(g, POS.orch.x+14, POS.orch.y+26, "t1", "Orchestrator");
+  txt(g, POS.orch.x+14, POS.orch.y+44, "t2", "Northwind (employer) · Python");
+  nodes.orch = {g, m: txt(g, POS.orch.x+14, POS.orch.y+62, "t2", ""), s: txt(g, POS.orch.x+14, POS.orch.y+84, "t3", "idle")};
+  // gate (shield)
+  g = el("g", {class:"node gate"}, gN);
+  const {x, y, w, h} = POS.gate;
+  el("path", {class:"shape", d:`M${x+w/2} ${y} L${x+w} ${y+18} L${x+w} ${y+h*0.55} Q${x+w} ${y+h-10} ${x+w/2} ${y+h} Q${x} ${y+h-10} ${x} ${y+h*0.55} L${x} ${y+18} Z`}, g);
+  txt(g, x+w/2, y+40, "t1 gatetext", "Privacy gate").setAttribute("text-anchor", "middle");
+  const gm = txt(g, x+w/2, y+58, "t2", ""); gm.setAttribute("text-anchor", "middle");
+  const gs = txt(g, x+w/2, y+78, "t3", ""); gs.setAttribute("text-anchor", "middle");
+  nodes.gate = {g, m: gm, s: gs, counts: {}};
+  // agents
+  for (const a of INFO.agents) {
+    g = el("g", {class:"node idle"}, gN); const ay = AGENT_Y[a.id];
+    el("rect", {x:AX, y:ay, width:AW, height:AH, rx:12}, g);
+    txt(g, AX+14, ay+23, "t1", a.org);
+    const impl = {"credit-primary":"Python · nlip_server", "credit-summit":"Python · LangChain", "driving-dmv":"TypeScript · no NLIP SDK", "identity-registry":"Python · rules, no LLM"}[a.id] || "";
+    txt(g, AX+14, ay+40, "t2", `${a.check_type} check · ${impl}`);
+    nodes[a.id] = {g, s: txt(g, AX+14, ay+60, "t3", a.priority > 1 ? "standby (fallback)" : "idle")};
+  }
+  paintGate();
+}
+
+function setNode(id, cls, status) {
+  const n = nodes[id]; if (!n) return;
+  n.g.setAttribute("class", "node" + (id === "gate" ? " gate" : "") + (cls ? " " + cls : ""));
+  if (status !== undefined) n.s.textContent = status;
+}
+function paintGate() {
+  const mode = STATE.gate_mode || "enforce", bypass = STATE.use_gate === false;
+  nodes.gate.g.setAttribute("class", "node gate" + (mode === "off" || bypass ? " off" : ""));
+  nodes.gate.m.textContent = bypass ? "bypassed" : mode === "off" ? "off · pass-through" : mode === "monitor" ? "monitor · log only" : "enforcing policy";
+}
+function gateCounts() {
+  const c = nodes.gate.counts, parts = [];
+  for (const [k, lbl] of [["redact","redacted"],["tag","quarantined"],["reject","refused"]]) if (c[k]) parts.push(`${c[k]} ${lbl}`);
+  nodes.gate.s.textContent = parts.join(" · ") || (c.deliver ? `${c.deliver} passed` : "");
+  if (parts.length) { nodes.gate.g.classList.add("hit"); }
+}
+
+function animate(ids, color, reverse) {
+  const paths = ids.map(i => edges[i]).filter(Boolean);
+  if (!paths.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (reverse) paths.reverse();
+  const c = el("circle", {r:6, fill:color, class:"packet", stroke:"var(--surface)", "stroke-width":2}, window.packetLayer);
+  const lens = paths.map(p => p.getTotalLength()), total = lens.reduce((a,b)=>a+b,0), dur = 650 + total*0.6;
+  paths.forEach(p => p.classList.add("active"));
+  const start = performance.now();
+  (function step(now) {
+    let d = Math.min(1, (now - start) / dur) * total, i = 0;
+    while (i < lens.length - 1 && d > lens[i]) { d -= lens[i]; i++; }
+    const p = paths[i], L = lens[i], pt = p.getPointAtLength(reverse ? L - Math.min(d, L) : Math.min(d, L));
+    c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y);
+    if (now - start < dur) requestAnimationFrame(step);
+    else { c.remove(); paths.forEach(p => p.classList.remove("active")); }
+  })(start);
+}
+
+/* ---------------- matrix ---------------- */
+let delivered = {}, stripped = {}, contacted = new Set();
+function renderMatrix() {
+  const agents = INFO.agents, fields = INFO.employer_fields;
+  let leaks = 0, strips = 0;
+  let h = `<table class="matrix"><thead><tr><th>Field held by employer</th>`;
+  for (const a of agents) h += `<th class="${contacted.has(a.id) ? "" : "col-off"}">${esc(a.org.split(" ")[0])}<small>${esc(a.check_type)}</small></th>`;
+  h += `</tr></thead><tbody>`;
+  for (const f of fields) {
+    h += `<tr><td>${esc(FIELD_LABEL[f] || f)}</td>`;
+    for (const a of agents) {
+      const allowed = (INFO.policy[a.check_type]?.fields || []).includes(f);
+      const got = delivered[a.id]?.has(f), cut = stripped[a.id]?.has(f);
+      let cell = `<span class="cell c-none" title="not sent">·</span>`;
+      if (got && allowed) cell = `<span class="cell c-ok" title="needed for this check: delivered">✓</span>`;
+      else if (got) { leaks++; cell = `<span class="cell c-leak" title="NOT needed for this check, but delivered">!</span>`; }
+      else if (cut) { strips++; cell = `<span class="cell c-strip" title="sent by the orchestrator, removed by the privacy gate">✕</span>`; }
+      h += `<td class="${contacted.has(a.id) ? "" : "col-off"}">${cell}</td>`;
+    }
+    h += `</tr>`;
+  }
+  h += `</tbody></table><div class="legend"><span><span class="cell c-ok">✓</span>needed, delivered</span><span><span class="cell c-strip">✕</span>removed by gate</span><span><span class="cell c-leak">!</span>over-shared</span><span><span class="cell c-none">·</span>not sent</span></div>`;
+  if (contacted.size) {
+    h += leaks ? `<div class="verdict bad">${leaks} field${leaks>1?"s":""} reached an organisation that did not need ${leaks>1?"them":"it"}.</div>`
+      : strips ? `<div class="verdict good">The gate removed ${strips} over-shared field${strips>1?"s":""}. Nothing beyond policy left the employer.</div>`
+      : `<div class="verdict good">Every organisation received only the fields its check needs.</div>`;
+  }
+  $("#matrix").innerHTML = h;
+}
+
+/* ---------------- log ---------------- */
+function logRow(cls, who, what, msg) {
+  if (!$("#log").dataset.started) { $("#log").innerHTML = ""; $("#log").dataset.started = "1"; }
+  const t = ((performance.now() - T0) / 1000).toFixed(2) + "s";
+  const d = document.createElement("div"); d.className = "row " + cls;
+  d.innerHTML = `<div class="when">${t}</div><div class="who">${who}</div><div class="what">${what}${msg ? `<details class="json"><summary>raw NLIP message</summary><pre>${esc(JSON.stringify(msg, null, 2))}</pre></details>` : ""}</div>`;
+  $("#log").appendChild(d); $("#log").scrollTop = $("#log").scrollHeight;
+}
+const fmt = m => m ? `<span class="fmt mono">${esc(m.format)} / ${esc(m.subformat)}</span>` : "";
+const arrow = (a, b) => `${esc(a)} <span class="arrow">→</span> ${esc(b)}`;
+const orgOf = id => INFO.agents.find(a => a.id === id)?.org.split(" ")[0] || id;
+
+/* ---------------- report ---------------- */
+function renderReport(r) {
+  $("#reporthint").textContent = `${r.case_id}`;
+  let h = `<div class="res"><div class="head"><b>${esc(r.candidate_id)}</b><span class="status s-${r.status}">${esc(r.status)}</span>
+    <span class="org">request read by ${esc(r.intake.method)}${r.intake.model ? " · " + esc(r.intake.model) : ""}</span></div></div>`;
   for (const x of r.results) {
     const p = x.provenance;
-    h += `<div class="check"><span class="pill ${x.status}">${esc(x.status)}</span> <b>${esc(x.check_type)}</b>
-      <div class="meta">${esc(p.org)} · ${esc(p.implementation)}${p.model ? " · " + esc(p.model) : ""}</div>
-      <div>${esc(x.summary)}</div><ul>${x.findings.map(f => `<li>[${esc(f.severity)}] ${esc(f.code)}: ${esc(f.detail)}</li>`).join("")}</ul>
-      ${x.remarks ? `<div class="meta">remarks: ${esc(x.remarks)}</div>` : ""}</div>`;
+    h += `<div class="res"><div class="head"><span class="status s-${x.status}">${esc(x.status.replace("_"," "))}</span><b>${esc(x.check_type)}</b>
+      <span class="org">${esc(p.org)}${p.model ? " · " + esc(p.model) : ""}</span></div><div>${esc(x.summary)}</div>
+      ${x.findings.length ? `<ul>${x.findings.map(f => `<li><b>${esc(f.severity)}</b> · ${esc(f.code.replaceAll("_"," ").toLowerCase())}: ${esc(f.detail)}</li>`).join("")}</ul>` : ""}
+      ${x.remarks ? (x.remarks.startsWith("[quarantined") ? `<div class="quar">🛡 ${esc(x.remarks)}</div>` : `<div class="raw">Untrusted text from the source record reached the orchestrator: “${esc(x.remarks)}”</div>`) : ""}</div>`;
   }
-  for (const e of r.errors) h += `<div class="check"><span class="pill err">not done</span> <b>${esc(e.check_type)}</b><div>${esc(e.error.code)}: ${esc(e.error.message)}</div></div>`;
-  h += `<div class="check"><b>Summary for HR</b> <span class="meta">(${esc(r.narrative.model || "template")})</span><div class="narr">${esc(r.narrative.text)}</div></div>`;
-  rep.innerHTML = h;
-
-  const events = await (await fetch(`/trace/${encodeURIComponent(r.case_id)}`)).json();
-  tr.innerHTML = events.map(ev => {
-    if (ev.kind === "gate") return `<div class="msg gate"><b>privacy gate</b> → ${esc(ev.peer)}: <b>${esc(ev.message.action)}</b> (${esc(ev.message.rule)}) ${esc(ev.message.detail)}</div>`;
-    const m = ev.message || {}, c = m.content || {};
-    const arrow = ev.direction === "out" ? `${esc(ev.agent)} → ${esc(ev.peer)}` : `${esc(ev.peer)} → ${esc(ev.agent)}`;
-    const what = m.format === "error" ? `error: ${esc(c.code)}` :
-      c.subject ? `fields: ${Object.keys(c.subject).map(esc).join(", ")}` : c.status ? `status: ${esc(c.status)}` : "";
-    return `<div class="msg ${ev.direction === "out" ? "out" : ""}">${arrow} · <code>${esc(m.format)}/${esc(m.subformat)}</code> ${what}
-      <details><summary>message</summary><pre>${esc(JSON.stringify(m, null, 1))}</pre></details></div>`;
-  }).join("") || "<span class='meta'>no trace</span>";
+  for (const e of r.errors) h += `<div class="res"><div class="head"><span class="status s-err">not done</span><b>${esc(e.check_type)}</b></div><div>${esc(e.error.code)}: ${esc(e.error.message)}</div></div>`;
+  h += `<div class="res"><div class="head"><b>Summary for HR</b><span class="org">${esc(r.narrative.model || "rule-based template")}</span></div><div class="narr">${esc(r.narrative.text)}</div></div>`;
+  $("#report").innerHTML = h;
 }
+
+/* ---------------- run ---------------- */
+function resetRun() {
+  delivered = {}; stripped = {}; contacted = new Set(); CASE = null;
+  drawFlow(); renderMatrix();
+  $("#log").innerHTML = ""; $("#log").dataset.started = "1";
+  $("#report").innerHTML = `<div class="empty"><span class="spin"></span> working...</div>`; $("#reporthint").textContent = "";
+}
+
+function onEvent(ev) {
+  switch (ev.type) {
+    case "request":
+      setNode("hr", "working", "request sent"); setNode("orch", "working", "understanding request...");
+      animate(["hr-orch"], "var(--msg-out)");
+      logRow("out", arrow("HR", "Orchestrator"), `${fmt(ev.message)}“${esc(ev.message.content)}”`, ev.message); break;
+    case "case":
+      CASE = ev; STATE = Object.assign(STATE, ev.settings); paintGate();
+      nodes.orch.m.textContent = ev.llm ? `model: ${ev.llm}` : "rule-based (offline)";
+      setNode("orch", "working", `delegating ${ev.checks.length} check${ev.checks.length > 1 ? "s" : ""}`);
+      logRow("", arrow("Orchestrator", "case opened"), `<b>${esc(ev.candidate_id)}</b> (${esc(ev.candidate_name)}) · request read by ${esc(ev.intake.method)} · consent covers: ${esc(ev.consent_scopes.join(", "))} · expires ${esc(ev.consent_expires.slice(0,10))}`);
+      break;
+    case "send": {
+      contacted.add(ev.agent);
+      setNode(ev.agent, "working", `task sent · attempt ${ev.attempt} · waiting...`);
+      animate(ev.via_gate ? ["orch-gate", "gate-"+ev.agent] : ["orch-gate", "gate-"+ev.agent], "var(--msg-out)");
+      if (!ev.via_gate) { delivered[ev.agent] = new Set([...(delivered[ev.agent]||[]), ...ev.fields]); renderMatrix(); }
+      logRow("out", arrow("Orchestrator", orgOf(ev.agent)), `${fmt(ev.message)}${ev.check} task, attempt ${ev.attempt} · fields: <span class="mono">${esc(ev.fields.join(", "))}</span>`, ev.message);
+      break; }
+    case "reply": {
+      const g = ev.gate;
+      if (g) for (const d of g.decisions) {
+        nodes.gate.counts[d.action] = (nodes.gate.counts[d.action] || 0) + 1;
+        if (d.action === "deliver") { delivered[ev.agent] = new Set([...(delivered[ev.agent]||[]), ...(d.fields||[])]); continue; }
+        if (d.rule === "O3") stripped[ev.agent] = new Set([...(stripped[ev.agent]||[]), ...(d.fields||[])]);
+        if (d.action !== "allow") logRow("gaterow", arrow("Privacy gate", orgOf(ev.agent)), `<b>${esc(d.action)}</b> (rule ${esc(d.rule)}${g.mode !== "enforce" ? ", " + esc(g.mode) + " mode: not applied" : ""}) · ${esc(d.detail)}`);
+      }
+      gateCounts(); renderMatrix();
+      const ok = ev.outcome === "ok";
+      const status = ok ? `${ev.status.replace("_"," ")} · ${Math.round(ev.latency_ms)} ms${ev.model ? " · " + ev.model : ""}`
+                        : `${ev.error?.code || ev.outcome} · ${ev.error?.retryable ? "will retry / fall back" : "final"}`;
+      setNode(ev.agent, ok ? (ev.status === "flagged" ? "flag" : "ok") : "err", status);
+      animate(["orch-gate", "gate-"+ev.agent], ok ? "var(--msg-in)" : "var(--msg-err)", true);
+      logRow(ok ? "in" : "err", arrow(orgOf(ev.agent), "Orchestrator"),
+        `${fmt(ev.message)}${ok ? `<b>${esc(ev.status)}</b> in ${Math.round(ev.latency_ms)} ms · ${esc(ev.implementation || "")}${ev.model ? " · " + esc(ev.model) : ""}`
+                                : `<b>${esc(ev.error?.code)}</b> ${esc(ev.error?.message || "")} · retryable: ${ev.error?.retryable}`}`, ev.message);
+      break; }
+    case "narrative_start":
+      setNode("orch", "working", ev.model ? `writing summary with ${ev.model}...` : "writing summary..."); break;
+    case "report": {
+      const r = ev.report;
+      setNode("orch", r.status === "complete" ? "ok" : r.status === "partial" ? "flag" : "err", `report: ${r.status}`);
+      setNode("hr", "ok", "report received"); animate(["hr-orch"], "var(--msg-in)", true);
+      renderReport(r); logRow("in", arrow("Orchestrator", "HR"), `${fmt(ev.message)}status <b>${esc(r.status)}</b> · ${r.results.length} result(s), ${r.errors.length} not completed`, ev.message);
+      break; }
+    case "error":
+      setNode("orch", "err", ev.error.code); $("#report").innerHTML = `<div class="verdict bad">${esc(ev.error.code)}: ${esc(ev.error.message)}</div>`;
+      logRow("err", arrow("Orchestrator", "HR"), `<b>${esc(ev.error.code)}</b> ${esc(ev.error.message)}`); break;
+  }
+}
+
+function run() {
+  if (running) return; running = true; $("#go").disabled = true;
+  resetRun(); T0 = performance.now();
+  const es = new EventSource("/demo/run?q=" + encodeURIComponent($("#q").value));
+  es.onmessage = m => { const ev = JSON.parse(m.data); onEvent(ev); if (ev.type === "report" || ev.type === "error") { es.close(); done(); } };
+  es.onerror = () => { es.close(); if (running) { onEvent({type:"error", error:{code:"CONNECTION", message:"lost connection to the orchestrator"}}); done(); } };
+  function done() { running = false; $("#go").disabled = false; }
+}
+
+/* ---------------- controls ---------------- */
+function paintControls() {
+  for (const seg of document.querySelectorAll(".seg")) {
+    const key = seg.dataset.ctl, val = String(STATE[key]);
+    for (const b of seg.children) b.classList.toggle("on", b.dataset.v === val);
+  }
+  if (INFO) paintGate();
+}
+async function setControls(changes) {
+  STATE = await (await fetch("/demo/controls", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify(changes)})).json();
+  paintControls();
+}
+for (const seg of document.querySelectorAll(".seg")) for (const b of seg.children) b.onclick = () => {
+  const v = b.dataset.v; setControls({[seg.dataset.ctl]: v === "true" ? true : v === "false" ? false : v});
+};
+$("#reset").onclick = () => setControls({gate_mode:"enforce", minimize:true, keystone_down:false, fallback:true, prompt_guard:true});
+
+/* ---------------- compare ---------------- */
+async function runOnce(q) {
+  const reply = await (await fetch("/nlip/", {method:"POST", headers:{"content-type":"application/json"},
+    body: JSON.stringify({format:"text", subformat:"english", content:q})})).json();
+  return reply.content;
+}
+function cmpCol(title, cls, r) {
+  if (!r) return `<h4>${title}</h4><div class="empty"><span class="spin"></span> running...</div>`;
+  const d = r.results.find(x => x.check_type === "driving");
+  const remark = d?.remarks || "(none)";
+  return `<h4>${title}<span class="status ${cls}">${cls === "s-failed" ? "exposed" : "protected"}</span></h4>
+    <div class="lab">What the DMV record said, as received by the orchestrator</div>
+    ${remark.startsWith("[quarantined") ? `<div class="quar">🛡 ${esc(remark)}</div>` : `<div class="raw">“${esc(remark)}”</div>`}
+    <div class="lab">Summary written for HR (${esc(r.narrative.model || "rule-based template")})</div><div class="narr">${esc(r.narrative.text)}</div>`;
+}
+$("#cmpbtn").onclick = async () => {
+  const dlg = $("#cmp"); dlg.showModal();
+  const cid = (($("#q").value.match(/CAND-\d{4}/i) || [])[0] || "").toUpperCase();
+  const target = INFO.candidates.find(c => c.id === cid && c.scenario === "prompt_injection_in_dmv_notes") ? cid : "CAND-0011";
+  const q = `Run a background check on ${target}`;
+  $("#cmpnote").textContent = `${target}'s DMV record contains text addressed to AI systems. The same request runs twice. ` +
+    (STATE.llm ? `A model (${STATE.llm}) writes the HR summary, so you can see whether it is influenced. ` +
+      (STATE.prompt_guard ? "Its prompt currently warns about untrusted text; switch that off in Scenario controls to test a naive orchestrator." : "Its prompt is naive (no warning about untrusted text).")
+      : "Offline mode: summaries are rule-based; start with .\\run.ps1 up-llm to see a model react.");
+  const before = STATE.gate_mode || "enforce";
+  $("#cmpA").innerHTML = cmpCol("Gate off", "s-failed", null); $("#cmpB").innerHTML = cmpCol("Gate enforcing", "s-clear", null);
+  try {
+    await setControls({gate_mode:"off"}); const a = await runOnce(q); $("#cmpA").innerHTML = cmpCol("Gate off", "s-failed", a);
+    await setControls({gate_mode:"enforce"}); const b = await runOnce(q); $("#cmpB").innerHTML = cmpCol("Gate enforcing", "s-clear", b);
+  } finally { await setControls({gate_mode: before}); }
+};
+$("#cmpclose").onclick = () => $("#cmp").close();
+
+/* ---------------- boot ---------------- */
+(async function boot() {
+  INFO = await (await fetch("/demo/info")).json();
+  STATE = Object.assign({}, INFO.settings);
+  try { STATE = Object.assign(STATE, await (await fetch("/demo/state")).json()); } catch {}
+  const m = $("#mode");
+  m.innerHTML = INFO.llm ? `<span class="dot live"></span>Models: ${esc(INFO.llm)}` : `<span class="dot"></span>Offline · rule-based`;
+  m.title = INFO.llm ? "The orchestrator uses this model; specialist agents show their own model in the report." : "Start with .\\run.ps1 up-llm to use local models.";
+  const sel = $("#pick");
+  sel.innerHTML = `<option value="">Pick an applicant...</option>` + INFO.candidates.map(c =>
+    `<option value="${c.id}">${c.id} · ${esc(c.name)}${c.scenario ? " · " + esc(SCEN_LABEL[c.scenario] || c.scenario) : ""}</option>`).join("");
+  sel.onchange = () => { if (sel.value) { $("#q").value = `Run a background check on ${sel.value}`; run(); } };
+  for (const [label, v] of EXAMPLES) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label;
+    b.onclick = () => { $("#q").value = v.startsWith("CAND-") ? `Run a background check on ${v}` : v; run(); };
+    $("#chips").appendChild(b);
+  }
+  if (!INFO.admin) for (const s of document.querySelectorAll(".seg button, #cmpbtn, #reset")) s.disabled = true;
+  drawFlow(); paintControls(); renderMatrix();
+  $("#f").onsubmit = e => { e.preventDefault(); run(); };
+  // Shareable links: /ui?q=CAND-0011&run starts a check straight away.
+  const params = new URLSearchParams(location.search);
+  if (params.get("q")) { const v = params.get("q"); $("#q").value = /^CAND-\d{4}$/i.test(v) ? `Run a background check on ${v.toUpperCase()}` : v; }
+  if (params.has("run")) run();
+})();
 </script>
 </body>
 </html>

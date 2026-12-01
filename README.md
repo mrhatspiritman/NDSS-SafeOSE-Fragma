@@ -1,4 +1,6 @@
-# nlip-bgcheck
+# NLIP Background Check
+
+![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Protocol: NLIP / ECMA-430](https://img.shields.io/badge/protocol-NLIP%20%2F%20ECMA--430-6d47c9) ![Agents: Python, TypeScript, LangChain](https://img.shields.io/badge/agents-Python%20%C2%B7%20TypeScript%20%C2%B7%20LangChain-555) ![Runs offline](https://img.shields.io/badge/runs-offline%20or%20with%20local%20models-0b7a32)
 
 A privacy-preserving pre-employment background check carried out by
 independently built AI agents from different organisations, talking only
@@ -12,12 +14,23 @@ agents written in different languages, on different frameworks and models, can
 be retried, swapped for a fallback, and wrapped by a security function, without
 per-pair glue code.
 
+![The live demo page: a check in progress, with the privacy gate removing fields a buggy orchestrator over-shared and quarantining injected instructions](docs/img/demo.png)
+
+```mermaid
+flowchart LR
+    HR([HR reviewer]) -- "NLIP text" --> O["Orchestrator<br/><small>employer · Python · Claude or llama3.2</small>"]
+    O -- "bgcheck.task/v1<br/>+ signed consent token" --> G{{"Privacy gate<br/><small>minimise · verify consent · quarantine</small>"}}
+    G --> K["Keystone credit bureau<br/><small>Python · nlip_server · mistral:7b</small>"]
+    G -. "fallback" .-> S["Summit credit services<br/><small>Python · LangChain · gemma3:4b or GPT</small>"]
+    G --> D["State motor vehicle records<br/><small>TypeScript · no NLIP SDK · llama3.2</small>"]
+    G --> C["Civic identity verification<br/><small>Python · rules only, no LLM</small>"]
+    classDef gate fill:#efe9fb,stroke:#6d47c9,color:#3b2580
+    class G gate
 ```
-                                     ┌──▶ Keystone credit bureau   Python + nlip_server        (mistral:7b)
-HR ──NLIP──▶ Orchestrator ──NLIP──▶ Privacy ──▶ Summit credit (fallback) Python + LangChain       (gemma3:4b / GPT)
-           (Claude or llama3.2)      gate   ├──▶ DMV driving records      TypeScript, no NLIP SDK    (llama3.2)
-                                             └──▶ Civic identity check    Python, rules only, no LLM
-```
+
+**In 60 seconds:** `.\run.ps1 up`, then `.\run.ps1 ui`, click *Injected instructions in DMV record*,
+switch *Orchestrator minimises data* to **Off** and run it again: the matrix shows the gate removing
+every over-shared field, and the report shows the injected text quarantined.
 
 ## Operating it
 
@@ -60,6 +73,26 @@ Set `OPENAI_API_KEY` to make the Summit agent use GPT through LangChain instead 
 
 `data/generated/scenarios.json` lists every edge case. All people are synthetic;
 SSNs use area numbers 900-999, which are never issued.
+
+## The demo page
+
+`.\run.ps1 ui` opens `http://localhost:8100/ui`:
+
+- **Live message flow.** Each NLIP message moves across the diagram as it happens (blue out, green back,
+  red for errors). Each agent shows its status, latency and model, so the wait in model mode is visible.
+- **Scenario controls.** Gate enforce / monitor / off, a buggy orchestrator that sends every field,
+  taking the primary credit bureau down, fallback on/off, and a naive model prompt. Each control
+  demonstrates one evaluation result live.
+- **Who received what.** Every field the employer holds, against every organisation: delivered, removed
+  by the gate, or over-shared. It is built from the gate's audit of the real messages.
+- **Injection comparison.** The same poisoned record run with the gate off and on, side by side.
+- **Message log.** Every message with its NLIP `format/subformat`, and the raw JSON one click away.
+- **Evaluation page** (`/results`): the measured results as interactive charts.
+- **Shareable links:** `http://localhost:8100/ui?q=CAND-0006&run` opens and runs a check.
+
+The page needs no build step and no external scripts, and supports light and dark mode.
+
+![Evaluation page](docs/img/results.png)
 
 ## How it works
 

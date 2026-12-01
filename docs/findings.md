@@ -62,6 +62,12 @@ Worth reporting upstream.
 - **Security.** One generic gate covers every agent with no code changes on
   either side. With a deliberately buggy orchestrator that sends every field,
   over-shared fields go from 900 instances to 0 (E3). See E4 for prompt injection.
+- **Annotation in transit.** The gate attaches its decisions to every reply as an
+  extra submessage (`generic / bgcheck.gate-audit/v1`). The orchestrator and the
+  demo page read it; agents that do not know the subformat ignore it. NLIP's
+  submessage list made adding an auditable intermediary a non-breaking change,
+  though nothing in the standard says how to mark who added a submessage or
+  whether it can be trusted.
 - **Cost.** NLIP is slower here: median 140 ms per check vs 76 ms for the REST
   baseline, and the gate adds about 29 ms. Most of it is per-message schema
   validation, trace logging and `nlip_server`'s per-request session setup, not
