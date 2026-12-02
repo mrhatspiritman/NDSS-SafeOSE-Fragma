@@ -3,7 +3,7 @@
 Day 1: deterministic rules. Planned: LangChain + an OpenAI model writes the
 summary, with these rules kept as the source of truth for findings.
 
-Run: uvicorn agents.credit.app:app --port 8101
+Run: AGENT=credit PORT=8101 TLS_IDENTITY=credit-primary python -m bgcommon.serve
 """
 
 from bgcommon.agent import make_agent

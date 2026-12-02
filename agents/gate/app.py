@@ -18,6 +18,9 @@ Inbound (outside organisation -> employer), for bgcheck.result/v1:
   I2 tag      'remarks' / text that looks like instructions to an AI is quarantined
               and a finding UNTRUSTED_CONTENT is added
   I3 redact   SSN / email / phone patterns in returned text are masked
+Transport (every mode, including off):
+  T1 reject   the agent's TLS certificate does not name the agent the task is for
+              (mutual TLS against the demo CA; see bgcommon/tls.py)
 Every decision is logged to traces/gate-gate.jsonl and also returned to the sender
 as an extra NLIP submessage (format "generic", subformat "bgcheck.gate-audit/v1").
 Receivers that do not know that subformat simply ignore it, which is how the
@@ -25,8 +28,10 @@ demo page can show the gate's decisions without any agent changing.
 
 GATE_MODE: enforce (default) | monitor (log only, change nothing) | off (plain proxy).
 With ADMIN_API=1: POST /admin/mode {"mode": "..."}
+                  POST /admin/redirect {"agent": "driving-dmv", "to": "credit-summit" | null}
+                  (demo: misroute one agent's traffic to another organisation's server, which T1 catches)
 
-Run: uvicorn agents.gate.app:app --port 8090
+Run: AGENT=gate PORT=8090 TLS_IDENTITY=gate python -m bgcommon.serve
 """
 
 from __future__ import annotations
@@ -41,14 +46,14 @@ import httpx
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from bgcommon import consent, trace
+from bgcommon import consent, tls, trace
 from bgcommon.messages import ERROR, RESULT, TASK, ProtocolError, validate
 from bgcommon.registry import AGENTS, POLICY, direct_url
 
 from .detect import looks_like_injection
 
 app = FastAPI(title="NLIP privacy gate")
-STATE = {"mode": os.environ.get("GATE_MODE", "enforce")}
+STATE = {"mode": os.environ.get("GATE_MODE", "enforce"), "redirect": {}}  # redirect: demo of a hijacked address
 TIMEOUT_S = float(os.environ.get("GATE_TIMEOUT_S", "60"))
 
 SSN_RE = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
@@ -237,10 +242,17 @@ async def forward(agent_id: str, request: Request) -> JSONResponse:
                      fields=sorted(msg["content"]["subject"]))
 
     try:
-        async with httpx.AsyncClient(timeout=TIMEOUT_S, follow_redirects=True) as http:
-            resp = await http.post(direct_url(agent), json=msg)
+        hijack = STATE["redirect"].get(agent_id)  # demo only: traffic for this agent reaches another server
+        url = direct_url(AGENTS[hijack]) if hijack else direct_url(agent)
+        tls.check_url(url)
+        async with httpx.AsyncClient(timeout=TIMEOUT_S, follow_redirects=False, verify=tls.client_context()) as http:
+            resp = await http.post(url, json=msg)
+            tls.check_peer(resp, agent_id)  # T1: the certificate must name the agent we meant to reach
             resp.raise_for_status()
             reply = resp.json()
+    except tls.AgentIdentityError as exc:
+        log_decision("out", agent_id, "reject", "T1", str(exc), case_id)
+        return answer(nlip_error("AGENT_IDENTITY", str(exc), True, task_id, case_id))
     except httpx.TimeoutException:
         return answer(nlip_error("TIMEOUT", f"{agent_id} did not answer", True, task_id, case_id))
     except (httpx.HTTPError, ValueError) as exc:
@@ -267,4 +279,14 @@ if os.environ.get("ADMIN_API") == "1":
     def set_mode(body: dict) -> dict:
         if body.get("mode") in ("enforce", "monitor", "off"):
             STATE["mode"] = body["mode"]
+        return STATE
+
+    @app.post("/admin/redirect")
+    def set_redirect(body: dict) -> dict:
+        agent, to = body.get("agent"), body.get("to")
+        if agent in AGENTS and (to is None or to in AGENTS):
+            if to:
+                STATE["redirect"][agent] = to
+            else:
+                STATE["redirect"].pop(agent, None)
         return STATE

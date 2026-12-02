@@ -11,4 +11,5 @@ COPY config/ config/
 COPY data/generated/ data/generated/
 COPY eval/results/results.json eval/results/results.json
 ENV APP_PACKAGE=agents AGENT=orchestrator PORT=8100 TRACE_DIR=/traces PYTHONUNBUFFERED=1
-CMD uvicorn ${APP_PACKAGE}.${AGENT}.app:app --host 0.0.0.0 --port ${PORT}
+# TLS_IDENTITY set: mutual TLS on PORT (bgcommon/serve.py)
+CMD ["python", "-m", "bgcommon.serve"]

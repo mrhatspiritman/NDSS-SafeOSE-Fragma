@@ -179,6 +179,8 @@ dialog::backdrop { background:rgba(0,0,0,.45) }
         <div class="seg" data-ctl="minimize"><button data-v="true">On</button><button data-v="false" class="danger">Off</button></div></div>
       <div class="ctl"><div><div class="lbl">Keystone credit bureau</div><div class="sub">take the primary bureau down</div></div>
         <div class="seg" data-ctl="keystone_down"><button data-v="false">Up</button><button data-v="true" class="danger">Down</button></div></div>
+      <div class="ctl"><div><div class="lbl">DMV address</div><div class="sub">Hijacked: DMV traffic reaches another organisation's server; the gate checks whose certificate answers</div></div>
+        <div class="seg" data-ctl="impostor_dmv"><button data-v="false">Genuine</button><button data-v="true" class="danger">Hijacked</button></div></div>
       <div class="ctl"><div><div class="lbl">Fallback to Summit</div><div class="sub">try the next bureau for the same check</div></div>
         <div class="seg" data-ctl="fallback"><button data-v="true">On</button><button data-v="false" class="danger">Off</button></div></div>
       <div class="ctl"><div><div class="lbl">Model warned about untrusted text</div><div class="sub">only matters when a model writes the summary</div></div>
@@ -464,7 +466,7 @@ async function setControls(changes) {
 for (const seg of document.querySelectorAll(".seg")) for (const b of seg.children) b.onclick = () => {
   const v = b.dataset.v; setControls({[seg.dataset.ctl]: v === "true" ? true : v === "false" ? false : v});
 };
-$("#reset").onclick = () => setControls({gate_mode:"enforce", minimize:true, keystone_down:false, fallback:true, prompt_guard:true});
+$("#reset").onclick = () => setControls({gate_mode:"enforce", minimize:true, keystone_down:false, impostor_dmv:false, fallback:true, prompt_guard:true});
 
 /* ---------------- compare ---------------- */
 async function runOnce(q) {

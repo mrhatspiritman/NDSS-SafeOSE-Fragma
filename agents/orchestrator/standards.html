@@ -65,7 +65,7 @@ ol.obs { margin:0; padding-left:20px; color:var(--ink-2) } ol.obs li { margin:0 
     <p class="q">ECMA-434 (1st edition, December 2025) lists security countermeasures and objectives (SCOs) in three profiles. Descriptions are our paraphrases; clause numbers are the standard's. Full mapping: <a href="https://github.com/mrhatspiritman/NDSS-SafeOSE-NLIPbgcheck/blob/main/docs/ecma-434.md" target="_blank" rel="noopener">docs/ecma-434.md</a>.</p>
     <div class="tiles" id="profiles"></div>
     <div class="tablewrap"><table><thead><tr><th>Clause</th><th>Objective</th><th>Status</th><th>How this system does it</th><th>Evidence</th></tr></thead><tbody id="scos"></tbody></table></div>
-    <p class="note">Proofs of concept are exempt from the profiles (ECMA-434 clause 6). We map the system anyway to show what is already there and what a production version would still need.</p>
+    <p class="note">Proofs of concept are exempt from the profiles (ECMA-434 clause 6); we map the system anyway. Demo caveat: the CA and all private keys are published in the repository, so anyone can mint a certificate. A real deployment keeps each organisation's key with that organisation.</p>
   </section>
 
   <section class="card">
@@ -73,9 +73,10 @@ ol.obs { margin:0; padding-left:20px; color:var(--ink-2) } ol.obs li { margin:0 
     <p class="q">Observations from applying the profiles to a real multi-agent flow.</p>
     <ol class="obs">
       <li><b>Objectives without tests.</b> 7.3.1 asks for countermeasures that detect or filter injected content but sets no bar. Our gate meets the wording and still misses 41 of 45 unseen attacks (<a href="/results">E7</a>).</li>
-      <li><b>No place for intermediaries.</b> The SCOs describe an agent and its client. A gateway that rewrites messages between organisations is neither, so it is unclear which party 7.1.2 should authenticate: the gate, the agent behind it, or both.</li>
+      <li><b>No place for intermediaries.</b> The SCOs describe an agent and its client. Our answer to 7.1.2 is a chain: the orchestrator authenticates the gate, the gate authenticates the agent. The orchestrator then has to trust the gate's word about who answered; NLIP has no way for an agent to sign its reply end to end.</li>
       <li><b>Consent is not client authentication.</b> In delegated work the authority comes from a third party (the applicant), not from the client. ECMA-430 reserves <code>token/authorization</code>, but neither standard defines what it carries.</li>
       <li><b>Untrusted content needs a label, not only a filter.</b> 7.3.1 names other agents as a source of untrusted content, but there is no way to mark a submessage as untrusted. Every receiver has to detect it on its own.</li>
+      <li><b>Agent identity is not defined.</b> 7.1.2 says authenticate agents "for example by certificate", but not what the certificate should prove. A hostname identifies a server, not an agent: where agents share a name, a real certificate for a <i>different</i> agent passes TLS and hostname checks at the DMV's address (<a href="/results">E8</a>). We put the agent id in the certificate (<code>urn:nlip-agent:&lt;id&gt;</code>), a convention other implementations would not know.</li>
       <li><b>Minimisation is left to regulation.</b> 7.2.6 points to regulations such as GDPR. A field-level purpose or recipient annotation would let any gateway enforce minimisation without application-specific policy files.</li>
     </ol>
   </section>
@@ -92,8 +93,8 @@ $("#theme").onclick = () => { const dark = matchMedia("(prefers-color-scheme: da
 // [title, the gap, what we built, link text, href]
 const GAPS = [
   ["Discovery and capability description", "NLIP does not say how a client finds an agent or learns what it can do.",
-   "A hand-written registry (config/agents.json): id, check type, organisation, URL, priority. Fallback works only because the registry says two agents perform the same check.",
-   "Take Keystone down in the live demo", "/ui"],
+   "A hand-written registry (config/agents.json): id, check type, organisation, URL, priority. Nothing says what proves an agent's identity either: we put the id in each TLS certificate and check it against the registry.",
+   "Hijack the DMV address in the live demo", "/ui"],
   ["Error codes and retry semantics", "NLIP has an error format but no error vocabulary.",
    "bgcheck.error/v1 with a retryable flag. All recovery depends on it: two organisations that disagree on whether TIMEOUT is retryable break each other's recovery silently.",
    "Recovery results (E2)", "/results"],
@@ -120,10 +121,10 @@ $("#gaps").innerHTML = GAPS.map(([h, gap, built, see, href], i) => `<div class="
 const S = {met: ["met", "Met"], part: ["part", "Partly"], not: ["not", "Not met"]};
 // [profile, clause, objective, status, how, evidence]
 const SCOS = [
-  [1, "7.1.1", "TLS with integrity on every hop", "not", "Plain HTTP inside one Docker network", ""],
-  [1, "7.1.2", "Clients authenticate the agents they call", "not", "Agents are trusted because the registry lists their URL", ""],
+  [1, "7.1.1", "TLS with integrity on every hop", "met", "TLS 1.3 against a demo CA on every NLIP hop, Python and TypeScript; plain HTTP refused", "E8: 6/6 services"],
+  [1, "7.1.2", "Clients authenticate the agents they call", "met", "Certificates name the agent id; clients check it against the registry (gate rule T1)", "E8 impostor test; demo: DMV address Hijacked"],
   [1, "7.1.3", "Ethical-by-design, public ethics statement", "met", "ETHICS.md", ""],
-  [2, "7.2.1", "Agents authenticate their clients", "part", "Agents verify the signed consent token: proves the applicant consented, not who sent the request", "E1 consent probes"],
+  [2, "7.2.1", "Agents authenticate their clients", "met", "Mutual TLS: every agent requires a client certificate from the CA, then verifies the applicant's signed consent", "E8: foreign client certificates refused"],
   [2, "7.2.2", "Authorise before privacy-sensitive access", "met", "Consent scope, purpose and expiry checked by the gate (O2) and again by every agent before any record is read", "E1; CAND-0005, CAND-0006"],
   [2, "7.2.3", "No confused-deputy misuse of privileges", "part", "Tasks bound to one check and one scope; gate rejects tasks sent to the wrong kind of agent (O1)", "E1 wrong-check probe"],
   [2, "7.2.4", "Traceable, auditable, cost-aware behaviour", "part", "One conversation token end to end, per-agent traces, gate audit on every reply. No cost accounting", "E3 is computed from the traces"],
@@ -144,9 +145,9 @@ $("#scos").innerHTML = rows;
 const count = p => { const r = SCOS.filter(s => s[0] === p); return {n: r.length, met: r.filter(s => s[3] === "met").length, part: r.filter(s => s[3] === "part").length}; };
 const c1 = count(1), c2 = count(2), c3 = count(3);
 $("#profiles").innerHTML = [
-  ["Profile 1", `${c1.met} of ${c1.n} met`, "Not conformant: TLS and agent authentication are missing. Both are deployment work, not protocol work."],
-  ["Profile 2", `${c2.met} met, ${c2.part} partly, of ${c2.n}`, "Would count once Profile 1 is met: it requires all of Profile 1 plus at least one Profile 2 objective."],
-  ["Profile 3", `${c3.met} met, ${c3.part} partly, of ${c3.n}`, "Run-time validation is complete; the injection defence works only against known attacks."],
+  ["Profile 1", `${c1.met} of ${c1.n} met`, "Conformant: mutual TLS on every hop, agents identified by the id in their certificate, ethics statement."],
+  ["Profile 2", `${c2.met} met, ${c2.part} partly, of ${c2.n}`, "Partially conformant (all of Profile 1 plus at least one). Missing: throttling."],
+  ["Profile 3", `${c3.met} met, ${c3.part} partly, of ${c3.n}`, "Partially conformant. Run-time validation is complete; the injection defence works only against known attacks."],
 ].map(([k, v, d]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
 </script>
 </body>

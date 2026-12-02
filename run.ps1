@@ -19,12 +19,12 @@ Set-Location $PSScriptRoot
 $py = ".\.venv\Scripts\python.exe"
 
 function Wait-Healthy {
-    foreach ($port in 8100, 8090, 8101, 8102, 8103, 8104) {
-        for ($i = 0; $i -lt 60; $i++) {
-            try { Invoke-WebRequest -UseBasicParsing "http://localhost:$port/health" -TimeoutSec 2 | Out-Null; break } catch { Start-Sleep 1 }
-        }
+    # Agents only speak mutual TLS, so readiness is checked with the demo client certificate.
+    if (Test-Path $py) { & $py scripts/wait_ready.py; return }
+    for ($i = 0; $i -lt 90; $i++) {
+        try { Invoke-WebRequest -UseBasicParsing "http://localhost:8100/health" -TimeoutSec 2 | Out-Null; break } catch { Start-Sleep 1 }
     }
-    Write-Host "All agents are up. Try:  .\run.ps1 check CAND-0007   or   .\run.ps1 ui"
+    Write-Host "Demo page is up:  .\run.ps1 ui   (run .\run.ps1 setup for the CLI, tests and evaluation)"
 }
 
 switch ($Command) {

@@ -6,6 +6,7 @@ Each organisation gets only its own file, as it would in reality:
   dmv_records.json          - driving records keyed by "STATE:LICENSE"
   identity_registry.json    - identity records keyed by SSN
   scenarios.json            - which candidate exercises which edge case (ground truth)
+  pki/                      - demo CA and per-agent TLS certificates (data/make_pki.py)
 
 All people are fake. SSNs use area numbers 900-999, which the US Social
 Security Administration never issues. Output is deterministic for a given seed.
@@ -206,6 +207,9 @@ def main() -> None:
                        ("scenarios", {"reference_date": TODAY.isoformat(), "seed": args.seed, **scenarios})]:
         (OUT / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {len(candidates)} candidates to {OUT}")
+
+    import make_pki  # data/make_pki.py: CA and per-agent TLS certificates
+    make_pki.main(args.seed)
 
 
 if __name__ == "__main__":

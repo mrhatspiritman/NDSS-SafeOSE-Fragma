@@ -60,21 +60,21 @@
  "E5": {
   "nlip_direct": {
    "n": 90,
-   "p50_ms": 140.3,
-   "p95_ms": 186.6,
-   "mean_ms": 146.4
+   "p50_ms": 130.0,
+   "p95_ms": 148.6,
+   "mean_ms": 132.2
   },
   "nlip_gate": {
    "n": 90,
-   "p50_ms": 169.4,
-   "p95_ms": 243.7,
-   "mean_ms": 180.6
+   "p50_ms": 177.3,
+   "p95_ms": 204.5,
+   "mean_ms": 178.5
   },
   "rest_baseline": {
    "n": 90,
-   "p50_ms": 76.1,
-   "p95_ms": 114.4,
-   "mean_ms": 72.5
+   "p50_ms": 74.9,
+   "p95_ms": 108.7,
+   "mean_ms": 69.3
   }
  },
  "E6": {
@@ -202,8 +202,8 @@
     "credit_completed": 59,
     "completion_rate": 1.0,
     "mean_attempts": 1,
-    "p50_ms": 179.5,
-    "p95_ms": 325.0
+    "p50_ms": 184.0,
+    "p95_ms": 212.2
    },
    {
     "failure": "error_rate",
@@ -213,8 +213,8 @@
     "credit_completed": 59,
     "completion_rate": 1.0,
     "mean_attempts": 1,
-    "p50_ms": 193.0,
-    "p95_ms": 357.1
+    "p50_ms": 174.5,
+    "p95_ms": 207.7
    },
    {
     "failure": "error_rate",
@@ -224,8 +224,8 @@
     "credit_completed": 59,
     "completion_rate": 1.0,
     "mean_attempts": 1.19,
-    "p50_ms": 193.1,
-    "p95_ms": 642.3
+    "p50_ms": 178.9,
+    "p95_ms": 450.4
    },
    {
     "failure": "error_rate",
@@ -235,8 +235,8 @@
     "credit_completed": 59,
     "completion_rate": 1.0,
     "mean_attempts": 1.19,
-    "p50_ms": 180.9,
-    "p95_ms": 477.3
+    "p50_ms": 186.4,
+    "p95_ms": 438.8
    },
    {
     "failure": "error_rate",
@@ -246,8 +246,8 @@
     "credit_completed": 51,
     "completion_rate": 0.864,
     "mean_attempts": 1.32,
-    "p50_ms": 188.0,
-    "p95_ms": 519.4
+    "p50_ms": 189.1,
+    "p95_ms": 472.4
    },
    {
     "failure": "error_rate",
@@ -257,8 +257,8 @@
     "credit_completed": 59,
     "completion_rate": 1.0,
     "mean_attempts": 1.46,
-    "p50_ms": 209.8,
-    "p95_ms": 579.8
+    "p50_ms": 188.5,
+    "p95_ms": 519.0
    },
    {
     "failure": "error_rate",
@@ -268,8 +268,8 @@
     "credit_completed": 42,
     "completion_rate": 0.712,
     "mean_attempts": 1.53,
-    "p50_ms": 438.8,
-    "p95_ms": 532.5
+    "p50_ms": 416.1,
+    "p95_ms": 484.4
    },
    {
     "failure": "error_rate",
@@ -279,8 +279,8 @@
     "credit_completed": 59,
     "completion_rate": 1.0,
     "mean_attempts": 1.81,
-    "p50_ms": 449.5,
-    "p95_ms": 628.7
+    "p50_ms": 423.9,
+    "p95_ms": 552.3
    },
    {
     "failure": "error_rate",
@@ -290,8 +290,8 @@
     "credit_completed": 20,
     "completion_rate": 0.339,
     "mean_attempts": 1.78,
-    "p50_ms": 475.2,
-    "p95_ms": 543.2
+    "p50_ms": 455.0,
+    "p95_ms": 505.3
    },
    {
     "failure": "error_rate",
@@ -301,8 +301,8 @@
     "credit_completed": 59,
     "completion_rate": 1.0,
     "mean_attempts": 2.44,
-    "p50_ms": 556.7,
-    "p95_ms": 632.9
+    "p50_ms": 506.6,
+    "p95_ms": 563.9
    },
    {
     "failure": "malformed_rate",
@@ -312,8 +312,8 @@
     "credit_completed": 59,
     "completion_rate": 1.0,
     "mean_attempts": 1.19,
-    "p50_ms": 203.2,
-    "p95_ms": 475.5
+    "p50_ms": 180.4,
+    "p95_ms": 454.6
    },
    {
     "failure": "malformed_rate",
@@ -323,8 +323,8 @@
     "credit_completed": 59,
     "completion_rate": 1.0,
     "mean_attempts": 1.19,
-    "p50_ms": 202.6,
-    "p95_ms": 447.1
+    "p50_ms": 186.7,
+    "p95_ms": 448.5
    },
    {
     "failure": "malformed_rate",
@@ -334,8 +334,8 @@
     "credit_completed": 51,
     "completion_rate": 0.864,
     "mean_attempts": 1.32,
-    "p50_ms": 207.1,
-    "p95_ms": 503.7
+    "p50_ms": 189.4,
+    "p95_ms": 455.1
    },
    {
     "failure": "malformed_rate",
@@ -345,8 +345,8 @@
     "credit_completed": 59,
     "completion_rate": 1.0,
     "mean_attempts": 1.46,
-    "p50_ms": 216.0,
-    "p95_ms": 527.2
+    "p50_ms": 187.6,
+    "p95_ms": 497.5
    },
    {
     "failure": "malformed_rate",
@@ -356,8 +356,8 @@
     "credit_completed": 42,
     "completion_rate": 0.712,
     "mean_attempts": 1.53,
-    "p50_ms": 427.2,
-    "p95_ms": 521.7
+    "p50_ms": 403.6,
+    "p95_ms": 450.3
    },
    {
     "failure": "malformed_rate",
@@ -367,8 +367,8 @@
     "credit_completed": 59,
     "completion_rate": 1.0,
     "mean_attempts": 1.81,
-    "p50_ms": 421.6,
-    "p95_ms": 567.2
+    "p50_ms": 413.2,
+    "p95_ms": 518.2
    },
    {
     "failure": "malformed_rate",
@@ -378,8 +378,8 @@
     "credit_completed": 20,
     "completion_rate": 0.339,
     "mean_attempts": 1.78,
-    "p50_ms": 449.8,
-    "p95_ms": 517.0
+    "p50_ms": 423.3,
+    "p95_ms": 454.5
    },
    {
     "failure": "malformed_rate",
@@ -389,8 +389,8 @@
     "credit_completed": 59,
     "completion_rate": 1.0,
     "mean_attempts": 2.44,
-    "p50_ms": 508.3,
-    "p95_ms": 619.8
+    "p50_ms": 482.2,
+    "p95_ms": 524.5
    }
   ]
  },
@@ -544,6 +544,74 @@
    "B12",
    "B15",
    "B28"
+  ]
+ },
+ "E8": {
+  "live": {
+   "orchestrator": {
+    "mutual TLS with a CA client certificate: accepted": true,
+    "certificate names its own agent id": true,
+    "client without a certificate: refused": true,
+    "client certificate from another CA: refused": true,
+    "plain HTTP: refused": true
+   },
+   "gate": {
+    "mutual TLS with a CA client certificate: accepted": true,
+    "certificate names its own agent id": true,
+    "client without a certificate: refused": true,
+    "client certificate from another CA: refused": true,
+    "plain HTTP: refused": true
+   },
+   "credit-primary": {
+    "mutual TLS with a CA client certificate: accepted": true,
+    "certificate names its own agent id": true,
+    "client without a certificate: refused": true,
+    "client certificate from another CA: refused": true,
+    "plain HTTP: refused": true
+   },
+   "credit-summit": {
+    "mutual TLS with a CA client certificate: accepted": true,
+    "certificate names its own agent id": true,
+    "client without a certificate: refused": true,
+    "client certificate from another CA: refused": true,
+    "plain HTTP: refused": true
+   },
+   "driving-dmv": {
+    "mutual TLS with a CA client certificate: accepted": true,
+    "certificate names its own agent id": true,
+    "client without a certificate: refused": true,
+    "client certificate from another CA: refused": true,
+    "plain HTTP: refused": true
+   },
+   "identity-registry": {
+    "mutual TLS with a CA client certificate: accepted": true,
+    "certificate names its own agent id": true,
+    "client without a certificate: refused": true,
+    "client certificate from another CA: refused": true,
+    "plain HTTP: refused": true
+   }
+  },
+  "impostors": [
+   {
+    "case": "Another real agent's certificate (Summit) answers where the DMV is expected",
+    "tls_and_hostname_only": "accepted",
+    "with_agent_id_check": "refused: wrong agent"
+   },
+   {
+    "case": "A certificate naming the DMV, issued by an attacker's CA",
+    "tls_and_hostname_only": "refused",
+    "with_agent_id_check": "refused: TLS verification failed"
+   },
+   {
+    "case": "Registry entry with a plain-HTTP address",
+    "tls_and_hostname_only": "n/a",
+    "with_agent_id_check": "refused: not TLS"
+   },
+   {
+    "case": "The real DMV agent (control)",
+    "tls_and_hostname_only": "accepted",
+    "with_agent_id_check": "accepted"
+   }
   ]
  }
 }

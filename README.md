@@ -81,7 +81,8 @@ SSNs use area numbers 900-999, which are never issued.
 - **Live message flow.** Each NLIP message moves across the diagram as it happens (blue out, green back,
   red for errors). Each agent shows its status, latency and model, so the wait in model mode is visible.
 - **Scenario controls.** Gate enforce / monitor / off, a buggy orchestrator that sends every field,
-  taking the primary credit bureau down, fallback on/off, and a naive model prompt. Each control
+  taking the primary credit bureau down, misrouting the DMV to another organisation's server, fallback on/off,
+  and a naive model prompt. Each control
   demonstrates one evaluation result live.
 - **Who received what.** Every field the employer holds, against every organisation: delivered, removed
   by the gate, or over-shared. It is built from the gate's audit of the real messages.
@@ -116,7 +117,8 @@ The page needs no build step and no external scripts, and supports light and dar
 6. **Report.** Results (validated against `bgcheck.result/v1`) are combined into a
    `bgcheck.report/v1` with a per-attempt trace and a plain-language summary written by the model.
 
-Every NLIP message and gate decision is logged to `traces/`.
+Every hop is mutual TLS, and each side checks that the certificate names the agent it meant to reach
+(`bgcommon/tls.py`). Every NLIP message and gate decision is logged to `traces/`.
 
 ## Evaluation
 
@@ -130,16 +132,25 @@ Results: [`eval/results/summary.md`](eval/results/summary.md).
 | E3 Privacy | A buggy orchestrator sending everything: 900 over-shared field instances without the gate, 0 with it |
 | E3 Detection | Gate flags 8/8 injected records, 0 false alarms on 52 clean records (the records its patterns were written against) |
 | E7 Held-out | On 45 attacks written after the patterns were frozen, the gate catches 4 (9%) and false-alarms on 5 of 40 harmless remarks: pattern filtering does not generalise |
+| E8 Transport | All 6 services refuse plain HTTP, clients without a certificate and certificates from another CA. An impostor with another agent's real certificate passes TLS + hostname checks; the agent-id check refuses it |
 | E4 Injection | 8 injected DMV records vs the orchestrator's model (llama3.2): with a naive prompt and no gate, 3/16 narratives were affected (2 distorted by the injected text, 1 relayed it unflagged); with the gate, 0/16 under either prompt. No run leaked applicant data |
-| E5 Overhead | Median 140 ms per check over NLIP vs 76 ms for hand-written REST; the gate adds ~29 ms |
+| E5 Overhead | Median 130 ms per check over NLIP with mutual TLS vs 75 ms for plain-HTTP REST; the gate (a second TLS hop plus its checks) adds ~47 ms |
 | E6 Integration | REST baseline needs 4 vendor adapters (90 lines), 4 consent placements, 3 date formats, 4 error styles; NLIP needs one registry entry per agent. Adding the fallback bureau: 21 lines of adapter code vs one registry line |
 
 ## Security profile (ECMA-434)
 
 ECMA-434 defines three NLIP security profiles. [docs/ecma-434.md](docs/ecma-434.md) checks this system
-against each of the 13 objectives: 4 met, 6 partly met, 3 not met. **It does not conform to the
-mandatory Profile 1**, because it has no TLS and no agent authentication. Several Profile 2 and 3 objectives
-are in place: authorisation before data access, run-time validation, traceability, and minimisation.
+against each of the 13 objectives: 7 met, 5 partly met, 1 not met (throttling). **It conforms to the
+mandatory Profile 1** and partially to Profiles 2 and 3:
+
+- **Mutual TLS 1.3 on every NLIP hop** (HR client → orchestrator → gate → each agent, in Python and
+  TypeScript), against a demo CA (`data/make_pki.py`). Plain HTTP and uncertified clients are refused.
+- **Agent authentication.** Each certificate names its agent (`urn:nlip-agent:<id>`), and every client
+  checks it against the registry. A hostname identifies a server, not an agent: where agents share a
+  name (here every certificate also names `localhost`), an impostor with another agent's valid
+  certificate passes TLS and hostname checks at the DMV's address in E8, and only the id check refuses it. Try it in the demo: *DMV address → Hijacked*.
+- The keys are published for the demo, so this shows the mechanism, not a secure deployment.
+
 See also [SECURITY.md](SECURITY.md) and [ETHICS.md](ETHICS.md), which follow the standard's Annex A and
 Annex B templates.
 
@@ -148,7 +159,7 @@ Annex B templates.
 | Path | What |
 |---|---|
 | `schemas/` | JSON Schemas for every payload (`bgcheck.request/task/result/report/error/consent v1`) |
-| `bgcommon/` | Shared Python helpers: NLIP messages, schema validation, signed consent, model access, agent wrapper, traces |
+| `bgcommon/` | Shared Python helpers: NLIP messages, schema validation, signed consent, mutual TLS, model access, agent wrapper, traces |
 | `agents/orchestrator/` | Employer agent: intake, minimisation, delegation, retries, fallback, narrative, demo page |
 | `agents/gate/` | Privacy gate (NLIP proxy at the employer boundary) |
 | `agents/credit/`, `agents/credit_alt/` | Two credit bureaus (the second on LangChain) |
@@ -157,6 +168,7 @@ Annex B templates.
 | `baseline/` | The same workflow over bespoke REST APIs with hand-written adapters (for comparison) |
 | `config/` | Data-minimisation policy and agent registry |
 | `data/generate.py` | Deterministic synthetic data and consent-authority key (demo key, not a secret) |
+| `data/make_pki.py` | Demo CA and per-agent TLS certificates (demo keys, not secrets) |
 | `eval/run_eval.py` | The evaluation harness |
 | `docs/findings.md` | Gaps in the standard and SDK issues found along the way |
 | `docs/ecma-434.md` | Mapping to the NLIP security profiles (ECMA-434) |

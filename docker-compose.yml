@@ -2,6 +2,8 @@
 # With models:    $env:LLM_PROVIDER="ollama"; docker compose up -d   (needs Ollama on the host)
 # Claude as the orchestrator: also set ORCH_LLM_PROVIDER=anthropic and ANTHROPIC_API_KEY
 # Baseline (hand-written REST glue) for comparison: docker compose --profile baseline up -d
+# Every NLIP hop is mutual TLS against the demo CA in data/generated/pki (TLS_IDENTITY names each
+# party's certificate). NLIP_TLS=0 on every service would turn it off; the baseline stays plain HTTP.
 x-python-agent: &python-agent
   build: {context: ., dockerfile: Dockerfile.python}
   image: nlip-bgcheck-python
@@ -18,16 +20,18 @@ services:
     environment:
       <<: *llm-env
       AGENT: orchestrator
-      PORT: "8100"
+      TLS_IDENTITY: orchestrator
+      PORT: "8443"        # NLIP, mutual TLS
+      PLAIN_PORT: "8100"  # HR demo page on localhost; NLIP refused here
       LLM_PROVIDER: ${ORCH_LLM_PROVIDER:-${LLM_PROVIDER:-mock}}
       LLM_MODEL: ${ORCH_LLM_MODEL:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      GATE_URL: http://gate:8090
-      AGENT_URL_CREDIT_PRIMARY: http://credit:8101/nlip/
-      AGENT_URL_CREDIT_SUMMIT: http://credit-summit:8104/nlip/
-      AGENT_URL_DRIVING_DMV: http://driving:8102/nlip/
-      AGENT_URL_IDENTITY_REGISTRY: http://identity:8103/nlip/
-    ports: ["8100:8100"]
+      GATE_URL: https://gate:8090
+      AGENT_URL_CREDIT_PRIMARY: https://credit:8101/nlip/
+      AGENT_URL_CREDIT_SUMMIT: https://credit-summit:8104/nlip/
+      AGENT_URL_DRIVING_DMV: https://driving:8102/nlip/
+      AGENT_URL_IDENTITY_REGISTRY: https://identity:8103/nlip/
+    ports: ["8100:8100", "8443:8443"]
     volumes: ["./traces:/traces", "./eval/results:/app/eval/results:ro"]  # results page reads the latest evaluation
     depends_on: [gate]
 
@@ -36,18 +40,19 @@ services:
     environment:
       ADMIN_API: "1"
       AGENT: gate
+      TLS_IDENTITY: gate
       PORT: "8090"
       GATE_MODE: ${GATE_MODE:-enforce}
-      AGENT_URL_CREDIT_PRIMARY: http://credit:8101/nlip/
-      AGENT_URL_CREDIT_SUMMIT: http://credit-summit:8104/nlip/
-      AGENT_URL_DRIVING_DMV: http://driving:8102/nlip/
-      AGENT_URL_IDENTITY_REGISTRY: http://identity:8103/nlip/
+      AGENT_URL_CREDIT_PRIMARY: https://credit:8101/nlip/
+      AGENT_URL_CREDIT_SUMMIT: https://credit-summit:8104/nlip/
+      AGENT_URL_DRIVING_DMV: https://driving:8102/nlip/
+      AGENT_URL_IDENTITY_REGISTRY: https://identity:8103/nlip/
     ports: ["8090:8090"]
     depends_on: [credit, credit-summit, driving, identity]
 
   credit:
     <<: *python-agent
-    environment: {<<: *llm-env, AGENT: credit, PORT: "8101", LLM_PROVIDER: "${LLM_PROVIDER:-mock}", LLM_MODEL: "mistral:7b"}
+    environment: {<<: *llm-env, AGENT: credit, TLS_IDENTITY: credit-primary, PORT: "8101", LLM_PROVIDER: "${LLM_PROVIDER:-mock}", LLM_MODEL: "mistral:7b"}
     ports: ["8101:8101"]
 
   credit-summit:
@@ -55,6 +60,7 @@ services:
     environment:
       <<: *llm-env
       AGENT: credit_alt
+      TLS_IDENTITY: credit-summit
       PORT: "8104"
       LLM_PROVIDER: ${LLM_PROVIDER:-mock}
       LLM_MODEL: gemma3:4b
@@ -63,7 +69,7 @@ services:
 
   identity:
     <<: *python-agent
-    environment: {AGENT: identity, PORT: "8103", ADMIN_API: "1"}
+    environment: {AGENT: identity, TLS_IDENTITY: identity-registry, PORT: "8103", ADMIN_API: "1"}
     ports: ["8103:8103"]
 
   driving:

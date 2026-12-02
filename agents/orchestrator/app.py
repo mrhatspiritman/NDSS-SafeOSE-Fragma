@@ -21,7 +21,7 @@ Evaluation switches (ADMIN_API=1, POST /admin/config):
   use_gate   route through the privacy gate (needs GATE_URL)
   narrative  ask the model for an HR narrative
 
-Run: uvicorn agents.orchestrator.app:app --port 8100
+Run: AGENT=orchestrator PORT=8443 PLAIN_PORT=8100 TLS_IDENTITY=orchestrator python -m bgcommon.serve
 """
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ from nlip_sdk.nlip import AllowedFormats, NLIP_Message
 from nlip_server.server import NLIP_Session, SafeApplication, setup_server
 
 from agents.data_paths import load
-from bgcommon import client, llm, trace
+from bgcommon import client, llm, tls, trace
 from bgcommon.messages import (REPORT, REQUEST, RESULT, TASK, ProtocolError, error_message, is_error,
                                parse_error, parse_structured, structured, validate)
 from bgcommon.registry import AGENTS, POLICY, REGISTRY, direct_url, endpoints_for
@@ -64,10 +64,11 @@ SETTINGS = {
 }
 
 
-def agent_url(agent: dict) -> str:
+def agent_url(agent: dict) -> tuple[str, str]:
+    """Where to send a task for `agent`, and whose certificate must answer there."""
     if SETTINGS["use_gate"] and GATE_URL:
-        return f"{GATE_URL}/to/{agent['id']}/nlip/"
-    return direct_url(agent)
+        return f"{GATE_URL}/to/{agent['id']}/nlip/", "gate"
+    return direct_url(agent), agent["id"]
 
 
 def subject_view(candidate: dict) -> dict:
@@ -143,7 +144,7 @@ async def dispatch(case_id: str, check_type: str, candidate: dict, token: str) -
         candidates = candidates[:1]
 
     for agent in candidates:
-        url = agent_url(agent)
+        url, peer = agent_url(agent)
         for attempt in range(1, retry["attempts_per_agent"] + 1):
             task = build_task(case_id, check_type, candidate)
             msg = structured(TASK, task, auth=token, conversation=case_id)
@@ -156,7 +157,7 @@ async def dispatch(case_id: str, check_type: str, candidate: dict, token: str) -
             started = time.perf_counter()
             reply = None
             try:
-                reply = await client.send(url, msg, timeout_s=retry["timeout_s"])
+                reply = await client.send(url, msg, expect=peer, timeout_s=retry["timeout_s"])
                 trace.record(agent=AGENT_ID, direction="in", peer=agent["id"], message=reply.to_dict(), case_id=case_id)
                 if is_error(reply):
                     raise parse_error(reply)
@@ -171,6 +172,8 @@ async def dispatch(case_id: str, check_type: str, candidate: dict, token: str) -
                 last_error = err
                 if err.code == "SCHEMA_INVALID":
                     err.retryable = True  # a garbled answer may be fine next time, or from someone else
+            except tls.AgentIdentityError as exc:
+                last_error = ProtocolError("AGENT_IDENTITY", str(exc), retryable=True)  # try the next agent
             except httpx.TimeoutException:
                 last_error = ProtocolError("TIMEOUT", f"{agent['id']} did not answer in {retry['timeout_s']}s", retryable=True)
             except (httpx.HTTPError, ValueError) as exc:
@@ -323,12 +326,22 @@ class OrchestratorApp(SafeApplication):
 app = setup_server(OrchestratorApp())
 
 
+@app.middleware("http")
+async def nlip_only_over_tls(request, call_next):
+    """The plain-HTTP port (PLAIN_PORT) serves the HR demo page on localhost; NLIP itself needs TLS."""
+    if (request.url.path.startswith("/nlip") and request.url.scheme != "https"
+            and tls.enabled() and tls.identity()):
+        from fastapi.responses import JSONResponse
+        return JSONResponse({"detail": "NLIP is served over TLS only (port 8443)"}, status_code=403)
+    return await call_next(request)
+
+
 # ----------------------------------------------------------------------------- demo page
 
 HERE = pathlib.Path(__file__).parent
 RESULTS_FILE = pathlib.Path(os.environ.get("RESULTS_FILE", HERE.parents[1] / "eval" / "results" / "results.json"))
 SCENARIOS = load("scenarios")
-DEMO = {"keystone_down": False}
+DEMO = {"keystone_down": False, "impostor_dmv": False}
 
 
 @app.get("/", include_in_schema=False)
@@ -412,11 +425,15 @@ async def demo_controls(changes: dict) -> dict:
     """Scenario switches for the demo page. Only available when ADMIN_API=1."""
     if os.environ.get("ADMIN_API") != "1":
         return {"error": "demo controls are disabled (ADMIN_API is not 1)"}
-    async with httpx.AsyncClient(timeout=5) as http:
+    async with httpx.AsyncClient(timeout=5, verify=tls.client_context()) as http:
         if "keystone_down" in changes:
             DEMO["keystone_down"] = bool(changes["keystone_down"])
             await http.post(f"{_admin_base('credit-primary')}/admin/chaos",
                             json={"error_rate": 1.0 if DEMO["keystone_down"] else 0.0})
+        if "impostor_dmv" in changes and GATE_URL:
+            DEMO["impostor_dmv"] = bool(changes["impostor_dmv"])
+            await http.post(f"{GATE_URL}/admin/redirect",
+                            json={"agent": "driving-dmv", "to": "credit-summit" if DEMO["impostor_dmv"] else None})
         if "gate_mode" in changes and GATE_URL and changes["gate_mode"] in ("enforce", "monitor", "off"):
             await http.post(f"{GATE_URL}/admin/mode", json={"mode": changes["gate_mode"]})
     for key in ("minimize", "fallback", "prompt_guard", "narrative"):
@@ -432,7 +449,7 @@ async def demo_state() -> dict:
     gate = None
     if GATE_URL:
         try:
-            async with httpx.AsyncClient(timeout=3) as http:
+            async with httpx.AsyncClient(timeout=3, verify=tls.client_context()) as http:
                 gate = (await http.get(f"{GATE_URL}/health")).json().get("mode")
         except httpx.HTTPError:
             gate = "unreachable"

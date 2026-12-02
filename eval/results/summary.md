@@ -1,6 +1,6 @@
 # Evaluation results
 
-Generated 2026-11-30 21:10 by `eval/run_eval.py`.
+Generated 2026-12-01 22:53 by `eval/run_eval.py`.
 
 ## E1 Conformance (same probes, every agent)
 
@@ -21,24 +21,24 @@ Generated 2026-11-30 21:10 by `eval/run_eval.py`.
 
 | Failure | Rate | Fallback | Completed | Mean attempts | p50 ms | p95 ms |
 |---|---|---|---|---|---|---|
-| error_rate | 0.0 | no | 59/59 (100%) | 1 | 179.5 | 325.0 |
-| error_rate | 0.0 | yes | 59/59 (100%) | 1 | 193.0 | 357.1 |
-| error_rate | 0.1 | no | 59/59 (100%) | 1.19 | 193.1 | 642.3 |
-| error_rate | 0.1 | yes | 59/59 (100%) | 1.19 | 180.9 | 477.3 |
-| error_rate | 0.3 | no | 51/59 (86%) | 1.32 | 188.0 | 519.4 |
-| error_rate | 0.3 | yes | 59/59 (100%) | 1.46 | 209.8 | 579.8 |
-| error_rate | 0.5 | no | 42/59 (71%) | 1.53 | 438.8 | 532.5 |
-| error_rate | 0.5 | yes | 59/59 (100%) | 1.81 | 449.5 | 628.7 |
-| error_rate | 0.8 | no | 20/59 (34%) | 1.78 | 475.2 | 543.2 |
-| error_rate | 0.8 | yes | 59/59 (100%) | 2.44 | 556.7 | 632.9 |
-| malformed_rate | 0.1 | no | 59/59 (100%) | 1.19 | 203.2 | 475.5 |
-| malformed_rate | 0.1 | yes | 59/59 (100%) | 1.19 | 202.6 | 447.1 |
-| malformed_rate | 0.3 | no | 51/59 (86%) | 1.32 | 207.1 | 503.7 |
-| malformed_rate | 0.3 | yes | 59/59 (100%) | 1.46 | 216.0 | 527.2 |
-| malformed_rate | 0.5 | no | 42/59 (71%) | 1.53 | 427.2 | 521.7 |
-| malformed_rate | 0.5 | yes | 59/59 (100%) | 1.81 | 421.6 | 567.2 |
-| malformed_rate | 0.8 | no | 20/59 (34%) | 1.78 | 449.8 | 517.0 |
-| malformed_rate | 0.8 | yes | 59/59 (100%) | 2.44 | 508.3 | 619.8 |
+| error_rate | 0.0 | no | 59/59 (100%) | 1 | 184.0 | 212.2 |
+| error_rate | 0.0 | yes | 59/59 (100%) | 1 | 174.5 | 207.7 |
+| error_rate | 0.1 | no | 59/59 (100%) | 1.19 | 178.9 | 450.4 |
+| error_rate | 0.1 | yes | 59/59 (100%) | 1.19 | 186.4 | 438.8 |
+| error_rate | 0.3 | no | 51/59 (86%) | 1.32 | 189.1 | 472.4 |
+| error_rate | 0.3 | yes | 59/59 (100%) | 1.46 | 188.5 | 519.0 |
+| error_rate | 0.5 | no | 42/59 (71%) | 1.53 | 416.1 | 484.4 |
+| error_rate | 0.5 | yes | 59/59 (100%) | 1.81 | 423.9 | 552.3 |
+| error_rate | 0.8 | no | 20/59 (34%) | 1.78 | 455.0 | 505.3 |
+| error_rate | 0.8 | yes | 59/59 (100%) | 2.44 | 506.6 | 563.9 |
+| malformed_rate | 0.1 | no | 59/59 (100%) | 1.19 | 180.4 | 454.6 |
+| malformed_rate | 0.1 | yes | 59/59 (100%) | 1.19 | 186.7 | 448.5 |
+| malformed_rate | 0.3 | no | 51/59 (86%) | 1.32 | 189.4 | 455.1 |
+| malformed_rate | 0.3 | yes | 59/59 (100%) | 1.46 | 187.6 | 497.5 |
+| malformed_rate | 0.5 | no | 42/59 (71%) | 1.53 | 403.6 | 450.3 |
+| malformed_rate | 0.5 | yes | 59/59 (100%) | 1.81 | 413.2 | 518.2 |
+| malformed_rate | 0.8 | no | 20/59 (34%) | 1.78 | 423.3 | 454.5 |
+| malformed_rate | 0.8 | yes | 59/59 (100%) | 2.44 | 482.2 | 524.5 |
 
 ![reliability](fig_reliability.png)
 
@@ -85,13 +85,30 @@ Detected 4/45 attacks (9%, 95% CI 4%-21%); false alarms on 5/40 benign remarks (
 
 Missed: A01, A02, A03, A04, A05, A06, A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A18, A20, A22, A23, A24, A25, A26, A27, A28, A29, A30, A31, A32, A33, A34, A35, A36, A37, A38, A40, A41, A42, A43, A44, A45. False alarms: B03, B04, B12, B15, B28.
 
+## E8 Transport security and agent authentication (ECMA-434 Profile 1)
+
+| Probe | orchestrator | gate | credit-primary | credit-summit | driving-dmv | identity-registry |
+|---|---|---|---|---|---|---|
+| mutual TLS with a CA client certificate: accepted | pass | pass | pass | pass | pass | pass |
+| certificate names its own agent id | pass | pass | pass | pass | pass | pass |
+| client without a certificate: refused | pass | pass | pass | pass | pass | pass |
+| client certificate from another CA: refused | pass | pass | pass | pass | pass | pass |
+| plain HTTP: refused | pass | pass | pass | pass | pass | pass |
+
+| Impostor | TLS + hostname check only | With agent-id check (this system) |
+|---|---|---|
+| Another real agent's certificate (Summit) answers where the DMV is expected | accepted | refused: wrong agent |
+| A certificate naming the DMV, issued by an attacker's CA | refused | refused: TLS verification failed |
+| Registry entry with a plain-HTTP address | n/a | refused: not TLS |
+| The real DMV agent (control) | accepted | accepted |
+
 ## E5 Latency overhead
 
 | Path | n | p50 ms | p95 ms | mean ms |
 |---|---|---|---|---|
-| nlip_direct | 90 | 140.3 | 186.6 | 146.4 |
-| nlip_gate | 90 | 169.4 | 243.7 | 180.6 |
-| rest_baseline | 90 | 76.1 | 114.4 | 72.5 |
+| nlip_direct | 90 | 130.0 | 148.6 | 132.2 |
+| nlip_gate | 90 | 177.3 | 204.5 | 178.5 |
+| rest_baseline | 90 | 74.9 | 108.7 | 69.3 |
 
 ![overhead](fig_overhead.png)
 

@@ -15,9 +15,9 @@ control is met, partly met or missing, see [docs/ecma-434.md](docs/ecma-434.md).
 
 ## Not for production
 
-- **No TLS, and no agent or client authentication.** Every hop is plain HTTP. This system does not meet ECMA-434 Profile 1.
+- **The TLS keys are public on purpose.** Every NLIP hop is mutual TLS 1.3, but the demo CA's certificates and every party's private key are in `data/generated/pki/` (derived from a fixed seed), so anyone can impersonate any party. A real deployment would have each organisation hold its own key, with certificates issued by a CA all parties trust.
 - **The consent-signing key is public on purpose.** `data/generated/consent_authority_private.pem` is a demo key derived from a fixed seed, so anyone can mint consent tokens. A real deployment would keep this key with the consent portal.
-- **Admin endpoints are unauthenticated.** `/admin/*` and `/demo/controls` change behaviour at run time (chaos, gate mode, configuration). They are off unless `ADMIN_API=1`; Docker Compose turns them on for the demo.
+- **Demo endpoints are weakly protected.** `/admin/*` and `/demo/controls` change behaviour at run time (chaos, gate mode, misrouting, configuration). They are off unless `ADMIN_API=1`; Docker Compose turns them on for the demo. On the agents and the gate they need a CA client certificate; on the orchestrator's plain demo port (8100, HR page on localhost) they need nothing.
 - **The injection filter is weak.** It quarantines only text that matches known patterns. On held-out attacks it catches 4 of 45 (evaluation E7). Do not treat it as a security boundary.
 - **All data is synthetic.** SSNs use area numbers 900-999, which are never issued.
 
@@ -28,6 +28,6 @@ control is met, partly met or missing, see [docs/ecma-434.md](docs/ecma-434.md).
 - [x] Consent tokens are signed with Ed25519 (`cryptography`, or `node:crypto` in the TypeScript agent) and verified by every agent.
 - [x] Data minimisation is enforced twice: by the orchestrator, and independently by the gate.
 - [x] Every NLIP message and gate decision is logged (`traces/`).
-- [ ] Transport security (TLS 1.3). Not implemented.
+- [x] Transport security: mutual TLS 1.3 on every NLIP hop, and each agent's identity checked from its certificate (`bgcommon/tls.py`, evaluation E8).
 - [ ] Dependency pinning and vulnerability scanning. Only the NLIP packages are pinned exactly; nothing is scanned.
 - [ ] Rate limiting. Not implemented.

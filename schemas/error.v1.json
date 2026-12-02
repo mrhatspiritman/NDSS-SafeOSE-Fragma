@@ -20,6 +20,7 @@
         "CONSENT_SCOPE",
         "POLICY_VIOLATION",
         "UNAVAILABLE",
+        "AGENT_IDENTITY",
         "TIMEOUT",
         "INTERNAL"
       ]

@@ -9,6 +9,10 @@ standardise" discussion. Numbers come from `eval/results/summary.md`.
    finds an agent or learns what it does. We hard-code a registry
    (`config/agents.json`: id, check type, organisation, URL, priority). Fallback
    only works because the registry says that two agents perform the same check.
+   Nor does NLIP say what proves an agent's identity: we put the agent id in each
+   TLS certificate (`urn:nlip-agent:<id>`) and check it against the registry,
+   because a valid certificate for the right hostname can still belong to the
+   wrong agent (E8).
 2. **Error codes and retry semantics.** NLIP defines an `error` format but not
    its content. All recovery in this system depends on our `retryable` flag and
    code list (`bgcheck.error/v1`). Two organisations that disagree on whether
@@ -62,16 +66,29 @@ Worth reporting upstream.
 - **Security.** One generic gate covers every agent with no code changes on
   either side. With a deliberately buggy orchestrator that sends every field,
   over-shared fields go from 900 instances to 0 (E3). See E4 for prompt injection.
+- **Transport and agent identity (E8).** Every NLIP hop is mutual TLS 1.3 against a
+  demo CA, including the TypeScript agent (Node's own `https`, no SDK). All 6 services
+  refuse plain HTTP, clients without a certificate and clients certified by another CA.
+  An impostor presenting Summit's real certificate where the DMV should be passes
+  TLS and hostname verification, because the certificates share a name (`localhost`,
+  as agents behind one domain or gateway would); only the agent-id check refuses it.
+  With a unique DNS name per agent, hostname checks alone would catch this case. In the demo,
+  "DMV address: Hijacked" shows the gate (rule T1) refusing it and the report
+  marking the driving check as not completed.
 - **Annotation in transit.** The gate attaches its decisions to every reply as an
   extra submessage (`generic / bgcheck.gate-audit/v1`). The orchestrator and the
   demo page read it; agents that do not know the subformat ignore it. NLIP's
   submessage list made adding an auditable intermediary a non-breaking change,
   though nothing in the standard says how to mark who added a submessage or
   whether it can be trusted.
-- **Cost.** NLIP is slower here: median 140 ms per check vs 76 ms for the REST
-  baseline, and the gate adds about 29 ms. Most of it is per-message schema
-  validation, trace logging and `nlip_server`'s per-request session setup, not
-  the message format itself; we did not optimise any of it.
+- **Cost.** NLIP is slower here: median 130 ms per check over mutual TLS vs 75 ms
+  for the plain-HTTP REST baseline, and the gate adds about 47 ms. Before TLS the
+  figures were 140 ms and +29 ms: the direct path did not get measurably slower
+  (the difference is within run-to-run variation), but the gate's cost rose because
+  it opens a new TLS connection to the agent for every message (no connection
+  reuse). The rest is per-message schema validation, trace logging and
+  `nlip_server`'s per-request session setup, not the message format itself; we did
+  not optimise any of it.
 
 ## Prompt injection (E4) - how to read it
 

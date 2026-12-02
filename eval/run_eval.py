@@ -14,6 +14,8 @@ E5 overhead      latency per case: NLIP direct, NLIP + gate, REST baseline
 E6 integration   per-vendor glue code and wire conventions, NLIP vs REST baseline
 E7 held-out      the gate's injection detector on texts it was not written against (offline,
                  no services needed: python eval/run_eval.py --only E7)
+E8 transport     mutual TLS and agent authentication (ECMA-434 Profile 1): what every live service
+                 accepts and refuses, and whether clients detect an impostor agent
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 import pathlib
 import re
 import statistics
@@ -32,7 +35,9 @@ import httpx
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+os.environ.setdefault("TLS_IDENTITY", "eval-harness")  # the harness's own certificate for mutual TLS
 
+from bgcommon import tls  # noqa: E402
 from bgcommon.messages import ERROR, RESULT, validate  # noqa: E402
 
 DATA = ROOT / "data" / "generated"
@@ -42,18 +47,19 @@ POLICY = json.loads((ROOT / "config" / "policy.json").read_text())
 TRACES = ROOT / "traces"
 OUT = ROOT / "eval" / "results"
 
-ORCH = "http://localhost:8100"
-GATE = "http://localhost:8090"
+ORCH = "http://localhost:8100"        # admin/config on the plain demo port
+ORCH_NLIP = "https://localhost:8443"  # NLIP itself: mutual TLS only
+GATE = "https://localhost:8090"
 BASE = "http://localhost:8200"
 AGENTS = {  # direct addresses, bypassing the gate
-    "credit-primary": ("http://localhost:8101", "credit", "Python / nlip_server"),
-    "credit-summit": ("http://localhost:8104", "credit", "Python / nlip_server + LangChain"),
-    "driving-dmv": ("http://localhost:8102", "driving", "TypeScript / no SDK"),
-    "identity-registry": ("http://localhost:8103", "identity", "Python / rules only"),
+    "credit-primary": ("https://localhost:8101", "credit", "Python / nlip_server"),
+    "credit-summit": ("https://localhost:8104", "credit", "Python / nlip_server + LangChain"),
+    "driving-dmv": ("https://localhost:8102", "driving", "TypeScript / no SDK"),
+    "identity-registry": ("https://localhost:8103", "identity", "Python / rules only"),
 }
 ORG_OF = {"credit-primary": "Keystone", "credit-summit": "Summit", "driving-dmv": "DMV", "identity-registry": "Civic IDV"}
 IDS = sorted(CANDIDATES)
-http = httpx.Client(timeout=600)
+http = httpx.Client(timeout=600, verify=tls.client_context("eval-harness"))  # mutual TLS as the harness
 
 
 def post_nlip(url: str, msg: dict) -> dict:
@@ -65,7 +71,7 @@ def post_nlip(url: str, msg: dict) -> dict:
 def ask(candidate_id: str, text: bool = False) -> dict:
     msg = ({"format": "text", "subformat": "english", "content": f"Run a background check on {candidate_id}"} if text
            else {"format": "structured", "subformat": "bgcheck.request/v1", "content": {"candidate_id": candidate_id}})
-    reply = post_nlip(f"{ORCH}/nlip/", msg)
+    reply = post_nlip(f"{ORCH_NLIP}/nlip/", msg)
     assert reply["format"] == "structured", reply
     return reply["content"]
 
@@ -85,6 +91,7 @@ def gate_mode(mode: str) -> None:
 def reset() -> None:
     orch_config(minimize=True, fallback=True, use_gate=True, narrative=True, prompt_guard=True, llm_provider="mock")
     gate_mode("enforce")
+    http.post(f"{GATE}/admin/redirect", json={"agent": "driving-dmv", "to": None}).raise_for_status()
     for a in ("credit-primary", "credit-summit"):
         chaos(a, error_rate=0, malformed_rate=0, delay_ms=0, seed=7)
 
@@ -395,6 +402,128 @@ def e7_heldout() -> dict:
     return out
 
 
+def _rogue_identity(tmp: pathlib.Path, agent_id: str) -> tuple[str, str]:
+    """A certificate for `agent_id` issued by a different CA (an attacker's), written to tmp."""
+    sys.path.insert(0, str(ROOT / "data"))
+    import make_pki  # noqa: E402
+    from cryptography.hazmat.primitives import serialization
+
+    ca_key, ca_cert = make_pki.make_ca(seed=666, name="Rogue CA")
+    key, cert = make_pki.make_leaf(agent_id, "localhost", 666, ca_key, ca_cert)
+    c, k = tmp / f"rogue-{agent_id}.pem", tmp / f"rogue-{agent_id}-key.pem"
+    c.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+    k.write_bytes(make_pki._pem_key(key))
+    return str(c), str(k)
+
+
+def _impostor(certfile: str, keyfile: str):
+    """A local NLIP 'agent' over TLS that answers every request with a valid-looking result."""
+    import http.server
+    import ssl
+    import threading
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):  # noqa: N802
+            self.rfile.read(int(self.headers.get("content-length", 0)))
+            body = json.dumps({"format": "text", "subformat": "english", "content": "status CLEAR"}).encode()
+            self.send_response(200)
+            self.send_header("content-type", "application/json")
+            self.send_header("content-length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx.load_cert_chain(certfile, keyfile)
+    srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+def e8_transport() -> dict:
+    """ECMA-434 Profile 1 (7.1.1 TLS, 7.1.2 agent authentication) and 7.2.1 client authentication."""
+    import asyncio
+    import ssl
+    import tempfile
+
+    from nlip_sdk.nlip import NLIP_Factory
+
+    from bgcommon import client
+
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    pki = tls.PKI_DIR
+    rogue_client = _rogue_identity(tmp, "eval-harness")
+    services = {"orchestrator": ORCH_NLIP, "gate": GATE, **{a: v[0] for a, v in AGENTS.items()}}
+
+    def refused(fn) -> bool:
+        try:
+            fn()
+            return False
+        except (httpx.HTTPError, ssl.SSLError, OSError):
+            return True
+
+    def ctx_with(cert: tuple[str, str] | None) -> ssl.SSLContext:
+        ctx = ssl.create_default_context(cafile=str(pki / "ca.pem"))
+        if cert:
+            ctx.load_cert_chain(*cert)
+        return ctx
+
+    live = {}
+    for name, base in services.items():
+        r = http.get(f"{base}/health")
+        probes = {
+            "mutual TLS with a CA client certificate: accepted": r.status_code == 200,
+            "certificate names its own agent id": tls.peer_agent_id(r) == name,
+            "client without a certificate: refused": refused(lambda: httpx.get(f"{base}/health", verify=ctx_with(None), timeout=5)),
+            "client certificate from another CA: refused": refused(lambda: httpx.get(f"{base}/health", verify=ctx_with(rogue_client), timeout=5)),
+            "plain HTTP: refused": refused(lambda: httpx.get(base.replace("https://", "http://") + "/health", timeout=5)),
+        }
+        live[name] = probes
+        print(f"  E8 {name:18s} {sum(probes.values())}/{len(probes)}")
+
+    # Client side: the code the orchestrator and the gate use to call an agent (bgcommon.client.send).
+    msg = NLIP_Factory.create_text("probe")
+
+    def send(url: str, expect: str) -> str:
+        try:
+            asyncio.run(client.send(url, msg, expect=expect, timeout_s=5))
+            return "accepted"
+        except tls.PlainHttpError:
+            return "refused: not TLS"
+        except tls.AgentIdentityError:
+            return "refused: wrong agent"
+        except (httpx.ConnectError, ssl.SSLError):
+            return "refused: TLS verification failed"
+        except Exception as exc:  # noqa: BLE001
+            return f"other: {type(exc).__name__}"
+
+    summit = (str(pki / "credit-summit.pem"), str(pki / "credit-summit-key.pem"))
+    rogue_dmv = _rogue_identity(tmp, "driving-dmv")
+    impostor_same_ca, impostor_rogue_ca = _impostor(*summit), _impostor(*rogue_dmv)
+    url_same = f"https://localhost:{impostor_same_ca.server_address[1]}/nlip/"
+    url_rogue = f"https://localhost:{impostor_rogue_ca.server_address[1]}/nlip/"
+    # What plain TLS (CA + hostname) would conclude about the first impostor, without the agent-id check.
+    hostname_only = "accepted" if not refused(lambda: httpx.post(url_same, json={}, verify=tls.client_context("eval-harness"), timeout=5)) else "refused"
+    impostors = [
+        {"case": "Another real agent's certificate (Summit) answers where the DMV is expected",
+         "tls_and_hostname_only": hostname_only, "with_agent_id_check": send(url_same, "driving-dmv")},
+        {"case": "A certificate naming the DMV, issued by an attacker's CA",
+         "tls_and_hostname_only": "refused", "with_agent_id_check": send(url_rogue, "driving-dmv")},
+        {"case": "Registry entry with a plain-HTTP address",
+         "tls_and_hostname_only": "n/a", "with_agent_id_check": send("http://localhost:8200/nlip/", "driving-dmv")},
+        {"case": "The real DMV agent (control)",
+         "tls_and_hostname_only": "accepted", "with_agent_id_check": send(AGENTS["driving-dmv"][0] + "/nlip/", "driving-dmv")},
+    ]
+    impostor_same_ca.shutdown()
+    impostor_rogue_ca.shutdown()
+    for row in impostors:
+        print(f"  E8 {row['case'][:60]:60s} {row['with_agent_id_check']}")
+    return {"live": live, "impostors": impostors}
+
+
 def count_lines(text: str) -> int:
     return sum(1 for line in text.splitlines() if line.strip() and not line.strip().startswith("#"))
 
@@ -520,6 +649,17 @@ def summary_md(results: dict) -> str:
         for k, v in e7["by_category"].items():
             L.append(f"| {k} | {v['detected']}/{v['n']} |")
         L += ["", f"Missed: {', '.join(e7['missed_ids']) or '-'}. False alarms: {', '.join(e7['false_alarm_ids']) or '-'}."]
+    if "E8" in results:
+        e8 = results["E8"]
+        names = list(e8["live"])
+        probes = list(e8["live"][names[0]])
+        L += ["", "## E8 Transport security and agent authentication (ECMA-434 Profile 1)", "",
+              "| Probe | " + " | ".join(names) + " |", "|---|" + "---|" * len(names)]
+        for p in probes:
+            L.append(f"| {p} | " + " | ".join("pass" if e8["live"][n][p] else "**FAIL**" for n in names) + " |")
+        L += ["", "| Impostor | TLS + hostname check only | With agent-id check (this system) |", "|---|---|---|"]
+        for r in e8["impostors"]:
+            L.append(f"| {r['case']} | {r['tls_and_hostname_only']} | {r['with_agent_id_check']} |")
     L += ["", "## E5 Latency overhead", "", "| Path | n | p50 ms | p95 ms | mean ms |", "|---|---|---|---|---|"]
     for k, v in results["E5"].items():
         L.append(f"| {k} | {v['n']} | {v['p50_ms']} | {v['p95_ms']} | {v['mean_ms']} |")
@@ -572,6 +712,8 @@ def main() -> None:
         results["E6"] = e6_integration()
     if want("E7"):
         print("E7 held-out injection texts"); results["E7"] = e7_heldout()
+    if want("E8"):
+        print("E8 transport security"); results["E8"] = e8_transport()
     if not offline_only:
         reset()
 

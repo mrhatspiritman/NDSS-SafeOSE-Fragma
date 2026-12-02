@@ -8,9 +8,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import pathlib
 import sys
 
 import httpx
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from bgcommon import tls  # noqa: E402
 
 ICON = {"clear": "OK ", "flagged": "!! ", "no_record": "-- "}
 
@@ -18,13 +22,16 @@ ICON = {"clear": "OK ", "flagged": "!! ", "no_record": "-- "}
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("request", help='free text, e.g. "Run a background check on CAND-0007", or just CAND-0007')
-    ap.add_argument("--url", default="http://localhost:8100/nlip/")
+    ap.add_argument("--url", default="https://localhost:8443/nlip/")
     ap.add_argument("--json", action="store_true", help="print the raw NLIP reply")
     args = ap.parse_args()
 
     text = args.request if " " in args.request else f"Run a background check on {args.request}"
-    reply = httpx.post(args.url, json={"format": "text", "subformat": "english", "content": text},
-                       timeout=600, follow_redirects=True).json()
+    # HR's NLIP client: mutual TLS with the hr-client certificate, and the orchestrator must prove who it is.
+    with httpx.Client(timeout=600, verify=tls.client_context("hr-client")) as http:
+        response = http.post(args.url, json={"format": "text", "subformat": "english", "content": text})
+        tls.check_peer(response, "orchestrator")
+        reply = response.json()
     if args.json:
         print(json.dumps(reply, indent=2))
         return 0

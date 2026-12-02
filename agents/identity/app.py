@@ -6,7 +6,7 @@ the same NLIP conversation as model-driven agents.
 It never receives the full SSN, only the last four digits, and looks the
 person up by name + last four.
 
-Run: uvicorn agents.identity.app:app --port 8103
+Run: AGENT=identity PORT=8103 TLS_IDENTITY=identity-registry python -m bgcommon.serve
 """
 
 from bgcommon.agent import make_agent

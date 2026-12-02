@@ -11,6 +11,7 @@
  * Planned: an Ollama-hosted local model writes the summary.
  */
 import { createServer } from "node:http";
+import { createServer as createTlsServer } from "node:https";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { readFileSync, appendFileSync, mkdirSync } from "node:fs";
 import { createPublicKey, verify } from "node:crypto";
@@ -239,7 +240,11 @@ function send(res: ServerResponse, status: number, body: unknown): void {
   res.end(JSON.stringify(body));
 }
 
-createServer((req: IncomingMessage, res: ServerResponse) => {
+// Mutual TLS (ECMA-434 7.1.1): present our certificate, accept only clients with a
+// certificate from the same CA. PKI_DIR unset = plain HTTP (for comparison runs only).
+const PKI_DIR = process.env.PKI_DIR;
+const TLS_IDENTITY = process.env.TLS_IDENTITY ?? AGENT_ID;
+const handler = (req: IncomingMessage, res: ServerResponse) => {
   const path = (req.url ?? "/").split("?")[0];
   if (req.method === "GET" && path === "/health") return send(res, 200, { status: "ok", agent: AGENT_ID });
   if (req.method !== "POST" || (path !== "/nlip" && path !== "/nlip/")) return send(res, 404, { detail: "Not Found" });
@@ -260,4 +265,16 @@ createServer((req: IncomingMessage, res: ServerResponse) => {
     trace("out", reply, caseId);
     send(res, 200, reply);
   });
-}).listen(PORT, () => console.log(`[${AGENT_ID}] NLIP agent listening on :${PORT}`));
+};
+
+const server = PKI_DIR && process.env.NLIP_TLS !== "0"
+  ? createTlsServer({
+      cert: readFileSync(join(PKI_DIR, `${TLS_IDENTITY}.pem`)),
+      key: readFileSync(join(PKI_DIR, `${TLS_IDENTITY}-key.pem`)),
+      ca: readFileSync(join(PKI_DIR, "ca.pem")),
+      requestCert: true,
+      rejectUnauthorized: true,
+      minVersion: "TLSv1.3",
+    }, handler)
+  : createServer(handler);
+server.listen(PORT, () => console.log(`[${AGENT_ID}] NLIP agent listening on :${PORT} (${PKI_DIR ? "mutual TLS" : "plain HTTP"})`));

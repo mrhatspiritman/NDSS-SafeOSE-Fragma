@@ -3,7 +3,7 @@
 Sends real NLIP messages to the orchestrator for candidates chosen to cover
 the normal path and the main edge cases, and checks the outcome of each.
 
-Usage: python scripts/smoke.py [--url http://localhost:8100/nlip/]
+Usage: python scripts/smoke.py [--url https://localhost:8443/nlip/]
 Exit code 0 = all expectations met.
 """
 
@@ -17,12 +17,17 @@ import sys
 import httpx
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from bgcommon import tls  # noqa: E402
+
+http = httpx.Client(timeout=60, verify=tls.client_context("hr-client"))  # mutual TLS as HR's client
 SCENARIOS = json.loads((ROOT / "data" / "generated" / "scenarios.json").read_text())
 
 
 def ask(url: str, text: str) -> dict:
     msg = {"format": "text", "subformat": "english", "content": text}
-    r = httpx.post(url, json=msg, timeout=60, follow_redirects=True)
+    r = http.post(url, json=msg)
+    tls.check_peer(r, "orchestrator")
     r.raise_for_status()
     return r.json()
 
@@ -35,7 +40,7 @@ def by_check(report: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default="http://localhost:8100/nlip/")
+    ap.add_argument("--url", default="https://localhost:8443/nlip/")
     url = ap.parse_args().url
 
     def first(tag: str) -> str:
@@ -78,12 +83,12 @@ def main() -> int:
     # Fallback: with the primary credit bureau failing every time, the second bureau must answer.
     base = url.split("/nlip")[0].rsplit(":", 1)[0]
     try:
-        httpx.post(f"{base}:8101/admin/chaos", json={"error_rate": 1.0}, timeout=5)
+        http.post(f"{base}:8101/admin/chaos", json={"error_rate": 1.0}, timeout=5).raise_for_status()
         report = ask(url, "Run a background check on CAND-0002")["content"]
         credit = next((r for r in report["results"] if r["check_type"] == "credit"), None)
         ok = credit is not None and credit["provenance"]["agent"] == "credit-summit"
     finally:
-        httpx.post(f"{base}:8101/admin/chaos", json={"error_rate": 0.0}, timeout=5)
+        http.post(f"{base}:8101/admin/chaos", json={"error_rate": 0.0}, timeout=5)
     failures += not ok
     print(f"{'ok  ' if ok else 'FAIL'}  {'primary credit bureau down -> fallback bureau answers':55s} CAND-0002")
 

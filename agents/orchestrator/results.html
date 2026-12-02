@@ -145,6 +145,8 @@ function card(title, question, wide) {
     ["Over-sharing", `<span class="from">${leakNoGate.excess_field_instances} →</span> ${leakGate.excess_field_instances}`, "fields beyond policy reaching outside orgs (buggy orchestrator), gate off vs on"],
   ];
   if (naiveOff) tiles.push(["Prompt injection", `<span class="from">${naiveOff.hijacked}/${naiveOff.runs} →</span> ${naiveOn.hijacked}/${naiveOn.runs}`, "model summaries affected by injected record text, gate off vs on"]);
+  if (R.E8) { const imp = R.E8.impostors[0];
+    tiles.push(["Agent impostor", `<span class="from">${esc(imp.tls_and_hostname_only)} →</span> refused`, "another agent's real certificate at the DMV's address: TLS + hostname check vs agent-id check"]); }
   tiles.push(["Integration code", `<span class="from">${R.E6.baseline_total_adapter_loc} →</span> 0`, "lines of per-vendor glue: REST baseline vs NLIP (one registry entry each)"]);
   tiles.push(["Cost", `+${Math.round(R.E5.nlip_direct.p50_ms - R.E5.rest_baseline.p50_ms)} ms`, `median latency per check, NLIP (${Math.round(R.E5.nlip_direct.p50_ms)} ms) vs REST (${Math.round(R.E5.rest_baseline.p50_ms)} ms)`]);
   $("#tiles").innerHTML = tiles.map(([k, v, d]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
@@ -202,13 +204,25 @@ function card(title, question, wide) {
   const names = {nlip_direct: "NLIP", nlip_gate: "NLIP + privacy gate", rest_baseline: "Hand-written REST"};
   hbars(c, Object.entries(names).map(([k, n]) => ({label: n, value: Math.round(R.E5[k].p50_ms), tip: `${n}: median ${R.E5[k].p50_ms} ms, p95 ${R.E5[k].p95_ms} ms (n=${R.E5[k].n})`})),
     {unit: " ms"});
-  c.insertAdjacentHTML("beforeend", `<p class="note">NLIP is slower here: schema validation, trace logging and per-request sessions in the reference server, none of it optimised.</p>`);
+  c.insertAdjacentHTML("beforeend", `<p class="note">NLIP is slower here: mutual TLS on every hop (the REST baseline is plain HTTP), schema validation, trace logging and per-request sessions in the reference server, none of it optimised.</p>`);
 
   // ---- E1 conformance table
   c = card("Conformance: the same probes against every agent", "Each agent was built separately; the TypeScript one without the NLIP SDK.", true);
   const agents = Object.keys(R.E1), pnames = Object.keys(R.E1[agents[0]].probes);
   c.insertAdjacentHTML("beforeend", `<div class="tablewrap"><table><thead><tr><th>Probe</th>${agents.map(a => `<th class="c">${esc(a)}<br><span style="font-weight:400">${esc(R.E1[a].implementation)}</span></th>`).join("")}</tr></thead><tbody>` +
     pnames.map(p => `<tr><td>${esc(p)}</td>${agents.map(a => R.E1[a].probes[p] ? `<td class="c pass">✓ pass</td>` : `<td class="c fail">✕ fail</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`);
+
+  // ---- E8 transport
+  if (R.E8) {
+    c = card("Transport security and agent authentication", "ECMA-434 Profile 1: mutual TLS on every hop, and every client checks which agent answered.", true);
+    const svc = Object.keys(R.E8.live), pr = Object.keys(R.E8.live[svc[0]]);
+    c.insertAdjacentHTML("beforeend", `<div class="tablewrap"><table><thead><tr><th>Probe</th>${svc.map(a => `<th class="c">${esc(a)}</th>`).join("")}</tr></thead><tbody>` +
+      pr.map(p => `<tr><td>${esc(p)}</td>${svc.map(a => R.E8.live[a][p] ? `<td class="c pass">✓ pass</td>` : `<td class="c fail">✕ fail</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`);
+    const cls = v => v.startsWith("refused") ? "pass" : v === "accepted" ? "" : "";
+    c.insertAdjacentHTML("beforeend", `<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Who answers at the DMV's address</th><th>TLS + hostname check only</th><th>With agent-id check (this system)</th></tr></thead><tbody>` +
+      R.E8.impostors.map(r => `<tr><td>${esc(r.case)}</td><td class="${r.tls_and_hostname_only === "accepted" && !r.case.includes("control") ? "fail" : ""}">${esc(r.tls_and_hostname_only)}</td><td class="${cls(r.with_agent_id_check)}">${esc(r.with_agent_id_check)}</td></tr>`).join("") + `</tbody></table></div>`);
+    c.insertAdjacentHTML("beforeend", `<p class="note">A hostname identifies a server, not an agent. Here every certificate also names <code>localhost</code>, as agents sharing one domain, host or gateway would, so a valid certificate for the right name does not prove which agent answered. The agent id in the certificate (<code>urn:nlip-agent:&lt;id&gt;</code>) does. With a unique DNS name per agent, hostname checks alone would have caught this case. Demo keys are public: this shows the mechanism, not a secure deployment.</p>`);
+  }
 
   // ---- E6 integration
   c = card("Integration effort", "What it takes to connect the same four organisations.", true);

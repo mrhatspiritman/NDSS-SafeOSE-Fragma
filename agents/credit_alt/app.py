@@ -10,7 +10,7 @@ It scores files its own way (different thresholds from Keystone), as an
 independent vendor would, but answers in the same bgcheck.result/v1 format, so
 the orchestrator can switch to it with one registry entry and no new code.
 
-Run: uvicorn agents.credit_alt.app:app --port 8104
+Run: AGENT=credit_alt PORT=8104 TLS_IDENTITY=credit-summit python -m bgcommon.serve
 """
 
 from __future__ import annotations
