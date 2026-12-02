@@ -120,7 +120,7 @@ Worth reporting upstream.
 
 - The gate's injection patterns were written while looking at the 8 injected
   records, so E3's 8/8 detection is optimistic; E7 gives the held-out rate.
-- Mapping the gate's rules (O1-O4, I1-I3) to ECMA-434 security control
-  objectives still has to be done against the published standard.
+- Against ECMA-434 the system does not meet mandatory Profile 1 (no TLS, no
+  agent authentication); see `docs/ecma-434.md`.
 - All agents run on one machine; latency excludes real network distance.
 - The data set is synthetic (60 applicants) and the decision rules are simple.

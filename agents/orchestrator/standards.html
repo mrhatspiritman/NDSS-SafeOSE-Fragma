@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standards Findings</title>
+<style>
+:root { --bg:#f6f6f3; --surface:#fff; --surface-2:#f1f0ec; --ink:#1d1d1b; --ink-2:#55544e; --muted:#8a8981; --line:#e3e2dc; --line-2:#d3d2ca;
+  --accent:#2a78d6; --ok:#0b7a32; --ok-bg:#e5f4ea; --part:#8a5a00; --part-bg:#fbf0d9; --bad:#c0352b; --bad-bg:#fbe7e4; --gate:#6d47c9;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.04); color-scheme:light }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121211; --surface:#1b1b19; --surface-2:#232320; --ink:#efeee9; --ink-2:#bdbcb3;
+  --muted:#8c8b83; --line:#2e2d2a; --line-2:#3b3a36; --accent:#4b90e6; --ok:#4cc26f; --ok-bg:#16301f; --part:#e6b34d; --part-bg:#33280f; --bad:#f07468; --bad-bg:#3a1b18;
+  --gate:#a98bf0; --shadow:none; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#121211; --surface:#1b1b19; --surface-2:#232320; --ink:#efeee9; --ink-2:#bdbcb3; --muted:#8c8b83; --line:#2e2d2a;
+  --line-2:#3b3a36; --accent:#4b90e6; --ok:#4cc26f; --ok-bg:#16301f; --part:#e6b34d; --part-bg:#33280f; --bad:#f07468; --bad-bg:#3a1b18; --gate:#a98bf0; --shadow:none; color-scheme:dark }
+* { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif }
+a { color:var(--accent); text-decoration:none } a:hover { text-decoration:underline } code { font:12.5px ui-monospace, "Cascadia Code", Consolas, monospace; background:var(--surface-2); padding:1px 5px; border-radius:5px }
+header { display:flex; align-items:center; gap:16px; padding:14px 24px; border-bottom:1px solid var(--line); background:var(--surface); position:sticky; top:0; z-index:5; flex-wrap:wrap }
+.brand { display:flex; align-items:center; gap:10px; font-weight:650; font-size:15px } .brand small { display:block; font-weight:400; color:var(--muted); font-size:12px }
+nav { display:flex; gap:4px; margin-left:12px; flex-wrap:wrap } nav a { padding:6px 10px; border-radius:7px; color:var(--ink-2) } nav a:hover { text-decoration:none; background:var(--surface-2) } nav a.on { background:var(--surface-2); color:var(--ink); font-weight:600 }
+.spacer { flex:1 } .iconbtn { background:none; border:1px solid var(--line-2); border-radius:8px; width:32px; height:32px; color:var(--ink-2); cursor:pointer }
+main { max-width:1180px; margin:0 auto; padding:22px 24px 60px } @media (max-width:640px) { main { padding:16px } nav { margin-left:0 } }
+h1 { font-size:22px; margin:0 0 4px } .lede { color:var(--ink-2); margin:0 0 20px; max-width:780px }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow); margin-bottom:16px; min-width:0 }
+.card h2 { margin:0 0 2px; font-size:16px } .card .q { color:var(--muted); font-size:12.5px; margin:0 0 14px }
+.gaps { display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:12px }
+.gap { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--surface); display:flex; flex-direction:column; gap:6px }
+.gap h3 { margin:0; font-size:14px; display:flex; gap:8px; align-items:baseline } .gap h3 .n { color:var(--gate); font-variant-numeric:tabular-nums; font-weight:700 }
+.gap p { margin:0; color:var(--ink-2); font-size:13px } .gap .lbl { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.05em; font-weight:650 }
+.gap .see { margin-top:auto; padding-top:4px; font-size:12.5px }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:14px }
+.tile { border:1px solid var(--line); border-radius:10px; padding:12px 14px } .tile .k { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-weight:650 }
+.tile .v { font-size:18px; font-weight:700; margin:4px 0 2px } .tile .d { color:var(--ink-2); font-size:12.5px }
+.tablewrap { overflow-x:auto } table { width:100%; border-collapse:collapse; font-size:13px; min-width:760px }
+th, td { padding:8px 9px; border-top:1px solid var(--line); text-align:left; vertical-align:top } th { color:var(--muted); font-weight:600; border-top:0; font-size:12px }
+td.cl { font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink-2) } tr.p { background:var(--surface-2) } tr.p td { font-weight:650; font-size:12px; color:var(--ink-2); text-transform:uppercase; letter-spacing:.04em }
+.pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:650; white-space:nowrap }
+.pill.met { color:var(--ok); background:var(--ok-bg) } .pill.part { color:var(--part); background:var(--part-bg) } .pill.not { color:var(--bad); background:var(--bad-bg) }
+ol.obs { margin:0; padding-left:20px; color:var(--ink-2) } ol.obs li { margin:0 0 8px } ol.obs b { color:var(--ink) }
+.note { color:var(--muted); font-size:12px; margin-top:10px }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="var(--accent)"/><path d="M8 9h5M8 14h12M8 19h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="9" r="2.2" fill="#fff"/></svg>
+    <div>NLIP Background Check<small>Independent agents, one protocol, privacy by default</small></div>
+  </div>
+  <nav><a href="/ui">Live demo</a><a href="/results">Evaluation</a><a href="/standards" class="on">Standards</a><a href="https://github.com/mrhatspiritman/NDSS-SafeOSE-NLIPbgcheck" target="_blank" rel="noopener">Code</a></nav>
+  <div class="spacer"></div>
+  <button class="iconbtn" id="theme" title="Toggle light/dark" aria-label="Toggle light or dark theme">◐</button>
+</header>
+<main>
+  <h1>What the standards cover, and what they leave open</h1>
+  <p class="lede">Building this system on NLIP (ECMA-430) meant inventing several things the protocol does not define. Below are those gaps, each with the workaround we built and where to see it, followed by how the system measures up against the NLIP security profiles (ECMA-434).</p>
+
+  <section class="card">
+    <h2>What remains hard to standardise</h2>
+    <p class="q">Seven things every multi-organisation NLIP deployment will have to agree on outside the protocol.</p>
+    <div class="gaps" id="gaps"></div>
+  </section>
+
+  <section class="card">
+    <h2>ECMA-434 security profiles</h2>
+    <p class="q">ECMA-434 (1st edition, December 2025) lists security countermeasures and objectives (SCOs) in three profiles. Descriptions are our paraphrases; clause numbers are the standard's. Full mapping: <a href="https://github.com/mrhatspiritman/NDSS-SafeOSE-NLIPbgcheck/blob/main/docs/ecma-434.md" target="_blank" rel="noopener">docs/ecma-434.md</a>.</p>
+    <div class="tiles" id="profiles"></div>
+    <div class="tablewrap"><table><thead><tr><th>Clause</th><th>Objective</th><th>Status</th><th>How this system does it</th><th>Evidence</th></tr></thead><tbody id="scos"></tbody></table></div>
+    <p class="note">Proofs of concept are exempt from the profiles (ECMA-434 clause 6). We map the system anyway to show what is already there and what a production version would still need.</p>
+  </section>
+
+  <section class="card">
+    <h2>What we learned about ECMA-434</h2>
+    <p class="q">Observations from applying the profiles to a real multi-agent flow.</p>
+    <ol class="obs">
+      <li><b>Objectives without tests.</b> 7.3.1 asks for countermeasures that detect or filter injected content but sets no bar. Our gate meets the wording and still misses 41 of 45 unseen attacks (<a href="/results">E7</a>).</li>
+      <li><b>No place for intermediaries.</b> The SCOs describe an agent and its client. A gateway that rewrites messages between organisations is neither, so it is unclear which party 7.1.2 should authenticate: the gate, the agent behind it, or both.</li>
+      <li><b>Consent is not client authentication.</b> In delegated work the authority comes from a third party (the applicant), not from the client. ECMA-430 reserves <code>token/authorization</code>, but neither standard defines what it carries.</li>
+      <li><b>Untrusted content needs a label, not only a filter.</b> 7.3.1 names other agents as a source of untrusted content, but there is no way to mark a submessage as untrusted. Every receiver has to detect it on its own.</li>
+      <li><b>Minimisation is left to regulation.</b> 7.2.6 points to regulations such as GDPR. A field-level purpose or recipient annotation would let any gateway enforce minimisation without application-specific policy files.</li>
+    </ol>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+$("#theme").onclick = () => { const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = (document.documentElement.dataset.theme || (dark ? "dark" : "light")) === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next; try { localStorage.setItem("theme", next); } catch {} };
+
+// [title, the gap, what we built, link text, href]
+const GAPS = [
+  ["Discovery and capability description", "NLIP does not say how a client finds an agent or learns what it can do.",
+   "A hand-written registry (config/agents.json): id, check type, organisation, URL, priority. Fallback works only because the registry says two agents perform the same check.",
+   "Take Keystone down in the live demo", "/ui"],
+  ["Error codes and retry semantics", "NLIP has an error format but no error vocabulary.",
+   "bgcheck.error/v1 with a retryable flag. All recovery depends on it: two organisations that disagree on whether TIMEOUT is retryable break each other's recovery silently.",
+   "Recovery results (E2)", "/results"],
+  ["Meaning of payloads", "format + subformat is enough to route a message, not to understand it.",
+   "Six JSON Schemas agreed out of band. There is no schema registry, no negotiation and no rule for what a v1 agent does with a v2 task.",
+   "Raw messages in the demo's log", "/ui?q=CAND-0001&run"],
+  ["Consent, purpose and delegation", "token/authorization is reserved, but its contents are not defined.",
+   "An Ed25519-signed consent token (subject, purpose, scopes, expiry, issuer), verified by every agent, including the TypeScript one. Who holds the signing key is outside the protocol.",
+   "Consent excludes driving (CAND-0006)", "/ui?q=CAND-0006&run"],
+  ["Addressing through intermediaries", "A message has no destination field.",
+   "The gate reads the target from its URL path (/to/<agent>/nlip/). Every proxy or gateway must invent its own scheme, and nothing says who added a submessage on the way.",
+   "Gate audit in any run", "/ui?q=CAND-0001&run"],
+  ["Untrusted content", "There is no way to mark a field as untrusted.",
+   "The gate quarantines text that matches instruction-like patterns. That stops the 8 known payloads but only 4 of 45 unseen ones (E7). A standard untrusted label would make detection unnecessary.",
+   "Injected DMV record (CAND-0011)", "/ui?q=CAND-0011&run"],
+  ["Long-running and partial work", "Every exchange is one request and one response.",
+   "Record checks in reality can take days. There is no standard for \"accepted, result later\", progress or cancellation, so this system only handles checks that answer within the timeout.",
+   "Registry timeouts", "https://github.com/mrhatspiritman/NDSS-SafeOSE-NLIPbgcheck/blob/main/config/agents.json"],
+];
+$("#gaps").innerHTML = GAPS.map(([h, gap, built, see, href], i) => `<div class="gap"><h3><span class="n">${i + 1}</span>${h}</h3>
+  <p>${esc(gap)}</p><div class="lbl">What we built instead</div><p>${esc(built).replace(/(config\/agents\.json|bgcheck\.error\/v1|token\/authorization|\/to\/&lt;agent&gt;\/nlip\/)/g, "<code>$1</code>")}</p>
+  <div class="see"><a href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${see} →</a></div></div>`).join("");
+
+const S = {met: ["met", "Met"], part: ["part", "Partly"], not: ["not", "Not met"]};
+// [profile, clause, objective, status, how, evidence]
+const SCOS = [
+  [1, "7.1.1", "TLS with integrity on every hop", "not", "Plain HTTP inside one Docker network", ""],
+  [1, "7.1.2", "Clients authenticate the agents they call", "not", "Agents are trusted because the registry lists their URL", ""],
+  [1, "7.1.3", "Ethical-by-design, public ethics statement", "met", "ETHICS.md", ""],
+  [2, "7.2.1", "Agents authenticate their clients", "part", "Agents verify the signed consent token: proves the applicant consented, not who sent the request", "E1 consent probes"],
+  [2, "7.2.2", "Authorise before privacy-sensitive access", "met", "Consent scope, purpose and expiry checked by the gate (O2) and again by every agent before any record is read", "E1; CAND-0005, CAND-0006"],
+  [2, "7.2.3", "No confused-deputy misuse of privileges", "part", "Tasks bound to one check and one scope; gate rejects tasks sent to the wrong kind of agent (O1)", "E1 wrong-check probe"],
+  [2, "7.2.4", "Traceable, auditable, cost-aware behaviour", "part", "One conversation token end to end, per-agent traces, gate audit on every reply. No cost accounting", "E3 is computed from the traces"],
+  [2, "7.2.5", "Throttling against flooding and DoS", "not", "No rate limits", ""],
+  [2, "7.2.6", "Lawful handling of personal data", "part", "Per-check field allow-list enforced twice (orchestrator, gate O3); free-text masking (O4, I3); purpose-bound consent. No legal review", "E3: 900 → 0 over-shared fields"],
+  [2, "7.2.7", "Secure-by-design disclosure", "met", "SECURITY.md (Annex A template)", ""],
+  [3, "7.3.1", "Detect or filter injected content before it reaches a model", "part", "Gate quarantine (I2) + prompt that marks remarks as untrusted", "E4: 3/16 → 0/16 known payloads; E7: 4/45 unseen"],
+  [3, "7.3.2", "Limit, monitor and validate behaviour at run time", "met", "Schema validation of every task and reply (O1, I1), bounded retries and timeouts, gate modes", "E1, E2"],
+  [3, "7.3.3", "No leakage of secrets or internals in outputs", "part", "SSN, email and phone masked (I3); the reference server leaks exception text in HTTP 400s", "E4: no identifiers leaked"],
+];
+const names = {1: "Profile 1 (mandatory)", 2: "Profile 2 (enterprise)", 3: "Profile 3 (service providers)"};
+let rows = "", last = 0;
+for (const [p, cl, obj, st, how, ev] of SCOS) {
+  if (p !== last) { rows += `<tr class="p"><td colspan="5">${names[p]}</td></tr>`; last = p; }
+  rows += `<tr><td class="cl">${cl}</td><td>${obj}</td><td><span class="pill ${S[st][0]}">${S[st][1]}</span></td><td>${how}</td><td>${ev || "-"}</td></tr>`;
+}
+$("#scos").innerHTML = rows;
+const count = p => { const r = SCOS.filter(s => s[0] === p); return {n: r.length, met: r.filter(s => s[3] === "met").length, part: r.filter(s => s[3] === "part").length}; };
+const c1 = count(1), c2 = count(2), c3 = count(3);
+$("#profiles").innerHTML = [
+  ["Profile 1", `${c1.met} of ${c1.n} met`, "Not conformant: TLS and agent authentication are missing. Both are deployment work, not protocol work."],
+  ["Profile 2", `${c2.met} met, ${c2.part} partly, of ${c2.n}`, "Would count once Profile 1 is met: it requires all of Profile 1 plus at least one Profile 2 objective."],
+  ["Profile 3", `${c3.met} met, ${c3.part} partly, of ${c3.n}`, "Run-time validation is complete; the injection defence works only against known attacks."],
+].map(([k, v, d]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+</script>
+</body>
+</html>

@@ -342,6 +342,11 @@ def results_page() -> HTMLResponse:
     return HTMLResponse((HERE / "results.html").read_text(encoding="utf-8"))
 
 
+@app.get("/standards", response_class=HTMLResponse)
+def standards_page() -> HTMLResponse:
+    return HTMLResponse((HERE / "standards.html").read_text(encoding="utf-8"))
+
+
 @app.get("/demo/results")
 def demo_results() -> dict:
     return json.loads(RESULTS_FILE.read_text(encoding="utf-8")) if RESULTS_FILE.exists() else {}

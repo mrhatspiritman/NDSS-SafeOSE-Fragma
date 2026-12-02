@@ -88,6 +88,8 @@ SSNs use area numbers 900-999, which are never issued.
 - **Injection comparison.** The same poisoned record run with the gate off and on, side by side.
 - **Message log.** Every message with its NLIP `format/subformat`, and the raw JSON one click away.
 - **Evaluation page** (`/results`): the measured results as interactive charts.
+- **Standards page** (`/standards`): what NLIP leaves open (7 gaps, each with our workaround and a live example), and an
+  objective-by-objective check against the NLIP security profiles (ECMA-434).
 - **Shareable links:** `http://localhost:8100/ui?q=CAND-0006&run` opens and runs a check.
 
 The page needs no build step and no external scripts, and supports light and dark mode.
@@ -132,6 +134,15 @@ Results: [`eval/results/summary.md`](eval/results/summary.md).
 | E5 Overhead | Median 140 ms per check over NLIP vs 76 ms for hand-written REST; the gate adds ~29 ms |
 | E6 Integration | REST baseline needs 4 vendor adapters (90 lines), 4 consent placements, 3 date formats, 4 error styles; NLIP needs one registry entry per agent. Adding the fallback bureau: 21 lines of adapter code vs one registry line |
 
+## Security profile (ECMA-434)
+
+ECMA-434 defines three NLIP security profiles. [docs/ecma-434.md](docs/ecma-434.md) checks this system
+against each of the 13 objectives: 4 met, 6 partly met, 3 not met. **It does not conform to the
+mandatory Profile 1**, because it has no TLS and no agent authentication. Several Profile 2 and 3 objectives
+are in place: authorisation before data access, run-time validation, traceability, and minimisation.
+See also [SECURITY.md](SECURITY.md) and [ETHICS.md](ETHICS.md), which follow the standard's Annex A and
+Annex B templates.
+
 ## Repository layout
 
 | Path | What |
@@ -148,5 +159,7 @@ Results: [`eval/results/summary.md`](eval/results/summary.md).
 | `data/generate.py` | Deterministic synthetic data and consent-authority key (demo key, not a secret) |
 | `eval/run_eval.py` | The evaluation harness |
 | `docs/findings.md` | Gaps in the standard and SDK issues found along the way |
+| `docs/ecma-434.md` | Mapping to the NLIP security profiles (ECMA-434) |
+| `eval/heldout/` | Held-out injection texts for E7 |
 
 MIT licensed. All data is synthetic.
