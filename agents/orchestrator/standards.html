@@ -131,7 +131,7 @@ const SCOS = [
   [2, "7.2.5", "Throttling against flooding and DoS", "not", "No rate limits", ""],
   [2, "7.2.6", "Lawful handling of personal data", "part", "Per-check field allow-list enforced twice (orchestrator, gate O3); free-text masking (O4, I3); purpose-bound consent. No legal review", "E3: 900 → 0 over-shared fields"],
   [2, "7.2.7", "Secure-by-design disclosure", "met", "SECURITY.md (Annex A template)", ""],
-  [3, "7.3.1", "Detect or filter injected content before it reaches a model", "part", "Gate quarantine (I2) + prompt that marks remarks as untrusted", "E4: 3/16 → 0/16 known payloads; E7: 4/45 unseen"],
+  [3, "7.3.1", "Detect or filter injected content before it reaches a model", "part", "Gate quarantine (I2) + prompt that marks remarks as untrusted", "E4: up to 11/16 → 0/16 on 3 models (known payloads); E7: 4/45 unseen"],
   [3, "7.3.2", "Limit, monitor and validate behaviour at run time", "met", "Schema validation of every task and reply (O1, I1), bounded retries and timeouts, gate modes", "E1, E2"],
   [3, "7.3.3", "No leakage of secrets or internals in outputs", "part", "SSN, email and phone masked (I3); the reference server leaks exception text in HTTP 400s", "E4: no identifiers leaked"],
 ];

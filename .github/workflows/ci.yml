@@ -1,0 +1,57 @@
+# Runs on every push: unit tests, then the whole system in Docker (offline, rules only), the
+# 9 end-to-end scenarios and the offline evaluation experiments that finish in a few minutes.
+# Also shows the system builds and runs on Linux with `make`, not only on Windows.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: make setup
+      - run: make test
+      - name: Held-out injection test (E7, no services needed)
+        run: .venv/bin/python eval/run_eval.py --only E7
+
+  system:
+    runs-on: ubuntu-24.04
+    needs: unit
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: make setup
+      - name: Start every agent (mutual TLS, rules only)
+        run: make up
+      - run: make smoke
+      - name: Evaluation (conformance, privacy, integration, held-out injection, transport)
+        run: .venv/bin/python eval/run_eval.py --only E1 E3 E6 E7 E8
+      - name: Container logs on failure
+        if: failure()
+        run: docker compose --profile baseline logs --tail 200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluation-results
+          path: |
+            eval/results/results.json
+            eval/results/manifest.json
+            traces/
+          if-no-files-found: ignore
+      - run: make down
+        if: always()

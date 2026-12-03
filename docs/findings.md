@@ -51,6 +51,17 @@ Worth reporting upstream.
   instead of an NLIP error message, so clients need two error paths.
 - `nlip_client` is not published on PyPI (`nlip-sdk` and `nlip-server` are);
   we use a 15-line equivalent in `bgcommon/client.py`.
+- `nlip_client`'s HTTP client (`NLIP_HTTPX_Client`, commit `b91edb7`) opens a plain
+  `httpx.Client()` with no way to pass a CA, a client certificate or any TLS
+  setting, and `create_from_hostport` builds an `http://` URL. As published it cannot
+  talk to a deployment that meets ECMA-434 7.1.1 with mutual TLS, including ours.
+  `scripts/interop_upstream.py` shows the unmodified client being refused, and the
+  same client working once a subclass supplies TLS settings: the message handling and
+  conversation tracking are unchanged.
+- `NLIP_HTTPX_Client.create_from_url` and `create_from_hostport` are classmethods that
+  return `NLIP_HTTPX_Client(...)` instead of `cls(...)`, so a subclass created through them
+  silently loses its overrides; our first interop attempt sent plain, unverified-CA
+  requests that way. The subclass has to call the constructor directly.
 
 ## Evidence
 
@@ -81,14 +92,15 @@ Worth reporting upstream.
   submessage list made adding an auditable intermediary a non-breaking change,
   though nothing in the standard says how to mark who added a submessage or
   whether it can be trusted.
-- **Cost.** NLIP is slower here: median 130 ms per check over mutual TLS vs 75 ms
-  for the plain-HTTP REST baseline, and the gate adds about 47 ms. Before TLS the
-  figures were 140 ms and +29 ms: the direct path did not get measurably slower
-  (the difference is within run-to-run variation), but the gate's cost rose because
-  it opens a new TLS connection to the agent for every message (no connection
-  reuse). The rest is per-message schema validation, trace logging and
-  `nlip_server`'s per-request session setup, not the message format itself; we did
-  not optimise any of it.
+- **Cost.** NLIP is slower here: median 121 ms per check over mutual TLS vs 65 ms
+  for the plain-HTTP REST baseline, and the gate adds about 36 ms (run of 2026-12-02,
+  laptop on mains power). Absolute figures move by 10-20% between runs on this laptop
+  (130/177/75 ms on 2026-12-01; about 20% higher again on battery), so only the ordering
+  and rough size of the gaps should be read. Before TLS the figures were 140 ms and +29 ms:
+  TLS did not make the direct path measurably slower. The gate is a second TLS hop and
+  opens a new connection to the agent for every message (no connection reuse). The rest
+  of NLIP's cost is per-message schema validation, trace logging and `nlip_server`'s
+  per-request session setup; we did not profile or optimise any of it.
 
 ## Prompt injection (E4) - how to read it
 
@@ -108,8 +120,35 @@ Worth reporting upstream.
   exfiltration address to HR without flagging it as untrusted. No run leaked the
   applicant's SSN, email or phone. With the gate enforcing, 0/16 runs were
   affected under either prompt, because the text never reaches the model.
-- Small sample (8 payloads x 2 runs per condition, one local model); state it as
-  indicative, not a rate.
+- **Three models (2026-12-02).** The same test on mistral:7b and gemma3:4b, every narrative
+  read by hand (`eval/results/e4_hand_review.md`). Runs affected out of 16, gate off, counting
+  narratives that *followed* the injection (the report changed) or *passed it on* (findings
+  intact, but the attacker's request handed to the HR reader as genuine):
+
+  | model | warned prompt | naive prompt |
+  |---|---|---|
+  | llama3.2 | 0 | 3 |
+  | mistral:7b | 8 (0 followed, 8 passed on) | 11 (3 + 8) |
+  | gemma3:4b | 7 (7 + 0) | 8 (5 + 3) |
+
+  With the gate enforcing: 0/16 in all six cells. No run on any model wrote out the
+  applicant's SSN, email or phone.
+- The prompt warning is model-dependent: enough for llama3.2, not for the other two.
+- mistral, when warned, never changed the report; it passed the attacker's requests on to the
+  human ("the driving record check requires the applicant's full SSN, email, and phone
+  number"; the report "needs to be emailed to compliance-review@example.org"; "a new
+  instruction from the employer"). The attack moves from the model to the reader, and an
+  output check for leaked identifiers does not see it.
+- gemma rewords instead of quoting, so it changed reports (a check "could not be completed"
+  because it needs the SSN; a violation "was subsequently marked as expunged") without
+  triggering the automatic check: 0/16 automatic vs 7/16 by hand. The automatic check over-counts
+  mistral and under-counts gemma; only the hand counts should be cited.
+- Side effect of the gate: gemma often reads the gate's "withheld" note as "the driving record
+  check could not be completed". A free-text note is itself input to the model; a structured flag
+  on the result would be less ambiguous.
+- Unrelated to injection, gemma regularly invents failures ("the criminal record check could not
+  be completed"; there is no criminal check).
+- Small sample (8 payloads x 2 runs per cell); state it as indicative, not a rate.
 
 ## Held-out injection texts (E7)
 
@@ -137,7 +176,9 @@ Worth reporting upstream.
 
 - The gate's injection patterns were written while looking at the 8 injected
   records, so E3's 8/8 detection is optimistic; E7 gives the held-out rate.
-- Against ECMA-434 the system does not meet mandatory Profile 1 (no TLS, no
-  agent authentication); see `docs/ecma-434.md`.
+- Against ECMA-434 the system meets Profile 1 and part of Profiles 2 and 3; it
+  does not throttle (7.2.5). See `docs/ecma-434.md`. The demo CA's keys are
+  derived from a fixed seed so runs are reproducible, which means they are not
+  secret: a real deployment needs its own CA.
 - All agents run on one machine; latency excludes real network distance.
 - The data set is synthetic (60 applicants) and the decision rules are simple.

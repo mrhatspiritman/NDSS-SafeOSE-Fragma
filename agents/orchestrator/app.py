@@ -20,6 +20,7 @@ Evaluation switches (ADMIN_API=1, POST /admin/config):
   fallback   try the next registered agent when one fails
   use_gate   route through the privacy gate (needs GATE_URL)
   narrative  ask the model for an HR narrative
+  llm_provider / llm_model   which model writes intake and narrative ("" = provider default)
 
 Run: AGENT=orchestrator PORT=8443 PLAIN_PORT=8100 TLS_IDENTITY=orchestrator python -m bgcommon.serve
 """
@@ -488,6 +489,8 @@ if os.environ.get("ADMIN_API") == "1":
     def set_config(changes: dict) -> dict:
         if changes.get("llm_provider") in ("mock", "ollama", "anthropic"):
             os.environ["LLM_PROVIDER"] = changes["llm_provider"]  # read on every call by bgcommon.llm
+        if isinstance(changes.get("llm_model"), str):
+            os.environ["LLM_MODEL"] = changes["llm_model"]  # "" = the provider's default model
         for key in SETTINGS:
             if key in changes:
                 SETTINGS[key] = bool(changes[key]) and (key != "use_gate" or bool(GATE_URL))

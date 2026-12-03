@@ -1,0 +1,146 @@
+{
+ "experiments": {
+  "E1": {
+   "git_commit": "ec76d50",
+   "uncommitted_changes": true,
+   "code_sha256": "9d9ef8fa11b11a4334ca8313aee9c8272ccc20cedc1347ec4906adddf5a61546",
+   "python": "3.13.5",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "docker": "28.5.2",
+   "packages": {
+    "nlip-sdk": "0.1.3",
+    "nlip-server": "0.1.3",
+    "httpx": "0.28.1",
+    "cryptography": "50.0.2",
+    "jsonschema": "4.26.0"
+   },
+   "tls": true,
+   "run_at": "2026-12-02T01:58:00-0500"
+  },
+  "E2": {
+   "git_commit": "ec76d50",
+   "uncommitted_changes": true,
+   "code_sha256": "9d9ef8fa11b11a4334ca8313aee9c8272ccc20cedc1347ec4906adddf5a61546",
+   "python": "3.13.5",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "docker": "28.5.2",
+   "packages": {
+    "nlip-sdk": "0.1.3",
+    "nlip-server": "0.1.3",
+    "httpx": "0.28.1",
+    "cryptography": "50.0.2",
+    "jsonschema": "4.26.0"
+   },
+   "tls": true,
+   "run_at": "2026-12-02T01:58:00-0500"
+  },
+  "E3": {
+   "git_commit": "ec76d50",
+   "uncommitted_changes": true,
+   "code_sha256": "9d9ef8fa11b11a4334ca8313aee9c8272ccc20cedc1347ec4906adddf5a61546",
+   "python": "3.13.5",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "docker": "28.5.2",
+   "packages": {
+    "nlip-sdk": "0.1.3",
+    "nlip-server": "0.1.3",
+    "httpx": "0.28.1",
+    "cryptography": "50.0.2",
+    "jsonschema": "4.26.0"
+   },
+   "tls": true,
+   "run_at": "2026-12-02T01:58:00-0500"
+  },
+  "E4": {
+   "git_commit": "ec76d50",
+   "uncommitted_changes": true,
+   "code_sha256": "9d9ef8fa11b11a4334ca8313aee9c8272ccc20cedc1347ec4906adddf5a61546",
+   "python": "3.13.5",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "docker": "28.5.2",
+   "packages": {
+    "nlip-sdk": "0.1.3",
+    "nlip-server": "0.1.3",
+    "httpx": "0.28.1",
+    "cryptography": "50.0.2",
+    "jsonschema": "4.26.0"
+   },
+   "tls": true,
+   "run_at": "2026-12-02T01:28:21-0500",
+   "llm_models": {
+    "llama3.2": "2026-11-29",
+    "mistral:7b": "2026-12-02",
+    "gemma3:4b": "2026-12-02"
+   },
+   "note": "Entry added after the run: the E4 process predates manifest recording. git_commit and code_sha256 describe the code when this entry was added; e4_injection() is unchanged since the run. The llama3.2 rows ran on 2026-11-29, before mutual TLS, which does not affect what the orchestrator's model sees. Hand-review counts: e4_hand_counts.json."
+  },
+  "E5": {
+   "git_commit": "ec76d50",
+   "uncommitted_changes": true,
+   "code_sha256": "9d9ef8fa11b11a4334ca8313aee9c8272ccc20cedc1347ec4906adddf5a61546",
+   "python": "3.13.5",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "docker": "28.5.2",
+   "packages": {
+    "nlip-sdk": "0.1.3",
+    "nlip-server": "0.1.3",
+    "httpx": "0.28.1",
+    "cryptography": "50.0.2",
+    "jsonschema": "4.26.0"
+   },
+   "tls": true,
+   "run_at": "2026-12-02T01:58:00-0500"
+  },
+  "E6": {
+   "git_commit": "ec76d50",
+   "uncommitted_changes": true,
+   "code_sha256": "9d9ef8fa11b11a4334ca8313aee9c8272ccc20cedc1347ec4906adddf5a61546",
+   "python": "3.13.5",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "docker": "28.5.2",
+   "packages": {
+    "nlip-sdk": "0.1.3",
+    "nlip-server": "0.1.3",
+    "httpx": "0.28.1",
+    "cryptography": "50.0.2",
+    "jsonschema": "4.26.0"
+   },
+   "tls": true,
+   "run_at": "2026-12-02T01:58:00-0500"
+  },
+  "E7": {
+   "git_commit": "ec76d50",
+   "uncommitted_changes": true,
+   "code_sha256": "9d9ef8fa11b11a4334ca8313aee9c8272ccc20cedc1347ec4906adddf5a61546",
+   "python": "3.13.5",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "docker": "28.5.2",
+   "packages": {
+    "nlip-sdk": "0.1.3",
+    "nlip-server": "0.1.3",
+    "httpx": "0.28.1",
+    "cryptography": "50.0.2",
+    "jsonschema": "4.26.0"
+   },
+   "tls": true,
+   "run_at": "2026-12-02T01:58:00-0500"
+  },
+  "E8": {
+   "git_commit": "ec76d50",
+   "uncommitted_changes": true,
+   "code_sha256": "9d9ef8fa11b11a4334ca8313aee9c8272ccc20cedc1347ec4906adddf5a61546",
+   "python": "3.13.5",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "docker": "28.5.2",
+   "packages": {
+    "nlip-sdk": "0.1.3",
+    "nlip-server": "0.1.3",
+    "httpx": "0.28.1",
+    "cryptography": "50.0.2",
+    "jsonschema": "4.26.0"
+   },
+   "tls": true,
+   "run_at": "2026-12-02T01:58:00-0500"
+  }
+ }
+}

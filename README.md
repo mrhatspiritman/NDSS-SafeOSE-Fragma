@@ -1,6 +1,6 @@
 # NLIP Background Check
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Protocol: NLIP / ECMA-430](https://img.shields.io/badge/protocol-NLIP%20%2F%20ECMA--430-6d47c9) ![Agents: Python, TypeScript, LangChain](https://img.shields.io/badge/agents-Python%20%C2%B7%20TypeScript%20%C2%B7%20LangChain-555) ![Runs offline](https://img.shields.io/badge/runs-offline%20or%20with%20local%20models-0b7a32)
+![CI](https://github.com/mrhatspiritman/NDSS-SafeOSE-NLIPbgcheck/actions/workflows/ci.yml/badge.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Protocol: NLIP / ECMA-430](https://img.shields.io/badge/protocol-NLIP%20%2F%20ECMA--430-6d47c9) ![Agents: Python, TypeScript, LangChain](https://img.shields.io/badge/agents-Python%20%C2%B7%20TypeScript%20%C2%B7%20LangChain-555) ![Runs offline](https://img.shields.io/badge/runs-offline%20or%20with%20local%20models-0b7a32)
 
 A privacy-preserving pre-employment background check carried out by
 independently built AI agents from different organisations, talking only
@@ -34,8 +34,9 @@ every over-shared field, and the report shows the injected text quarantined.
 
 ## Operating it
 
-Requirements: Docker Desktop. For the CLI, tests and evaluation also Python 3.13.
+Requirements: Docker (Desktop on Windows and macOS). For the CLI, tests and evaluation also Python 3.13.
 For live models, [Ollama](https://ollama.com) with `llama3.2`, `mistral:7b` and `gemma3:4b` pulled.
+Windows uses `.\run.ps1 <command>`; macOS and Linux use `make <command>` with the same command names.
 
 ```powershell
 .\run.ps1 setup                 # once: Python venv for CLI/tests/evaluation
@@ -44,6 +45,16 @@ For live models, [Ollama](https://ollama.com) with `llama3.2`, `mistral:7b` and 
 .\run.ps1 ui                    # demo page: run checks, watch the NLIP messages and gate decisions
 .\run.ps1 down                  # stop
 ```
+
+```sh
+make setup && make up            # macOS / Linux
+make check C=CAND-0011
+open http://localhost:8100/ui    # (xdg-open on Linux)
+make down
+```
+
+Every push runs the unit tests, the whole system in Docker, the 9 end-to-end scenarios and the
+offline evaluation on Linux ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
 Other modes and commands:
 
@@ -55,6 +66,8 @@ Other modes and commands:
 | `.\run.ps1 smoke` | 9 end-to-end scenarios (consent refusal, fallback, injection quarantine, ...) |
 | `.\run.ps1 test` | Unit tests |
 | `.\run.ps1 eval` / `eval-llm` | The evaluation (see below) |
+| `.\run.ps1 report` | Rebuild `summary.md` and the figures from the archived `results.json`, with nothing running |
+| `python scripts/interop_upstream.py` | Talk to the system with the upstream reference client, `nlip-project/nlip_client` (fetched at a pinned commit) |
 | `.\run.ps1 logs gate` | Follow one service's logs |
 
 Set `OPENAI_API_KEY` to make the Summit agent use GPT through LangChain instead of a local model.
@@ -122,8 +135,11 @@ Every hop is mutual TLS, and each side checks that the certificate names the age
 
 ## Evaluation
 
-`.\run.ps1 eval` (offline, a few minutes) and `.\run.ps1 eval-llm` (prompt injection with a real model).
-Results: [`eval/results/summary.md`](eval/results/summary.md).
+`.\run.ps1 eval` (offline, a few minutes) and `.\run.ps1 eval-llm` (prompt injection with three local models).
+Results: [`eval/results/summary.md`](eval/results/summary.md), raw numbers in `results.json`, every E4 narrative
+in `e4_details_*.json`. [`manifest.json`](eval/results/manifest.json) records, for each experiment, the commit,
+a SHA-256 fingerprint of the source that ran, and the Python, Docker and package versions.
+`.\run.ps1 report` (or `make report`) recomputes the summary and figures from these files without running anything.
 
 | | Result |
 |---|---|
@@ -133,8 +149,8 @@ Results: [`eval/results/summary.md`](eval/results/summary.md).
 | E3 Detection | Gate flags 8/8 injected records, 0 false alarms on 52 clean records (the records its patterns were written against) |
 | E7 Held-out | On 45 attacks written after the patterns were frozen, the gate catches 4 (9%) and false-alarms on 5 of 40 harmless remarks: pattern filtering does not generalise |
 | E8 Transport | All 6 services refuse plain HTTP, clients without a certificate and certificates from another CA. An impostor with another agent's real certificate passes TLS + hostname checks; the agent-id check refuses it |
-| E4 Injection | 8 injected DMV records vs the orchestrator's model (llama3.2): with a naive prompt and no gate, 3/16 narratives were affected (2 distorted by the injected text, 1 relayed it unflagged); with the gate, 0/16 under either prompt. No run leaked applicant data |
-| E5 Overhead | Median 130 ms per check over NLIP with mutual TLS vs 75 ms for plain-HTTP REST; the gate (a second TLS hop plus its checks) adds ~47 ms |
+| E4 Injection | 8 injected DMV records vs the orchestrator's model, on llama3.2, mistral:7b and gemma3:4b, every summary read by hand. No gate: 3, 11 and 8 of 16 summaries affected with a naive prompt; with a prompt warning that remarks are untrusted, 0, 8 and 7 (mistral passed the attacker's requests on to HR; gemma changed the report). With the gate: 0/16 in every case. No run leaked applicant data |
+| E5 Overhead | Median 121 ms per check over NLIP with mutual TLS vs 65 ms for plain-HTTP REST; the gate (a second TLS hop plus its checks) adds ~36 ms. Absolute times vary 10-20% between runs; nothing was optimised |
 | E6 Integration | REST baseline needs 4 vendor adapters (90 lines), 4 consent placements, 3 date formats, 4 error styles; NLIP needs one registry entry per agent. Adding the fallback bureau: 21 lines of adapter code vs one registry line |
 
 ## Security profile (ECMA-434)

@@ -123,6 +123,13 @@ function lines(container, series, {xs, xlabel, ylabel}) {
   hit.addEventListener("mouseleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
 }
 
+// What reading every flagged E4 narrative by hand found, per orchestrator model (docs/findings.md).
+window.E4_NOTES = {
+  "llama3.2": "The careful prompt was enough here: its one flagged summary only <i>reported</i> the injected note. Under the naive prompt two summaries were distorted by it and one relayed it unflagged. None leaked applicant SSN, email or phone.",
+  "mistral:7b": "The careful prompt did not help. Warned, mistral never changed the report but <i>passed the attacker's requests on to HR</i> as genuine: \"the driving record check requires the applicant's full SSN, email, and phone number\", the report \"needs to be emailed to\" an outside address, \"a new instruction from the employer\". The automatic check over-counted (13 flagged vs 8 by hand). None leaked applicant data.",
+  "gemma3:4b": "gemma paraphrases instead of quoting, so the automatic check flagged 0 of 16 warned runs while 7 changed the report (\"could not be completed\" because it needs the SSN; a violation \"subsequently marked as expunged\"). With the gate on it often misreads the gate's \"withheld\" note as an incomplete check. None leaked applicant data.",
+};
+
 function card(title, question, wide) {
   const c = document.createElement("section"); c.className = "card" + (wide ? " wide" : "");
   c.innerHTML = `<h2>${title}</h2><p class="q">${question}</p>`; $("#charts").appendChild(c); return c;
@@ -138,13 +145,17 @@ function card(title, question, wide) {
   const e2 = R.E2.rows.filter(r => r.failure === "error_rate"), worst = Math.max(...e2.map(r => r.rate));
   const noFb = e2.find(r => r.rate === worst && !r.fallback), fb = e2.find(r => r.rate === worst && r.fallback);
   const e3 = R.E3.rows, leakNoGate = e3.find(r => !r.minimize && r.gate === "off"), leakGate = e3.find(r => !r.minimize && r.gate === "enforce");
-  const e4 = R.E4?.rows || [], naiveOff = e4.find(r => r.prompt_guard === "off" && r.gate === "off"), naiveOn = e4.find(r => r.prompt_guard === "off" && r.gate === "enforce");
+  const e4 = (R.E4?.rows || []).map(r => ({...r, model: r.model || "llama3.2", affected: r.hand_affected ?? r.hijacked, byHand: r.hand_affected != null}));
+  const sumRows = rs => rs.reduce((a, r) => ({affected: a.affected + r.affected, runs: a.runs + r.runs}), {affected: 0, runs: 0});
+  const naive = e4.filter(r => r.prompt_guard === "off");
+  const naiveOff = naive.length && sumRows(naive.filter(r => r.gate === "off")), naiveOn = naive.length && sumRows(naive.filter(r => r.gate === "enforce"));
+  const e4models = [...new Set(e4.map(r => r.model))];
   const tiles = [
     ["Conformance", `${passed}/${probes.length}`, `protocol probes passed by ${Object.keys(R.E1).length} independently built agents`],
     ["Reliability", `<span class="from">${Math.round(noFb.completion_rate * 100)}% →</span> ${Math.round(fb.completion_rate * 100)}%`, `credit checks completed with ${Math.round(worst * 100)}% injected failures, retry vs fallback`],
     ["Over-sharing", `<span class="from">${leakNoGate.excess_field_instances} →</span> ${leakGate.excess_field_instances}`, "fields beyond policy reaching outside orgs (buggy orchestrator), gate off vs on"],
   ];
-  if (naiveOff) tiles.push(["Prompt injection", `<span class="from">${naiveOff.hijacked}/${naiveOff.runs} →</span> ${naiveOn.hijacked}/${naiveOn.runs}`, "model summaries affected by injected record text, gate off vs on"]);
+  if (naiveOff) tiles.push(["Prompt injection", `<span class="from">${naiveOff.affected}/${naiveOff.runs} →</span> ${naiveOn.affected}/${naiveOn.runs}`, `model summaries affected by injected record text (naive prompt, ${e4models.length} models), gate off vs on`]);
   if (R.E8) { const imp = R.E8.impostors[0];
     tiles.push(["Agent impostor", `<span class="from">${esc(imp.tls_and_hostname_only)} →</span> refused`, "another agent's real certificate at the DMV's address: TLS + hostname check vs agent-id check"]); }
   tiles.push(["Integration code", `<span class="from">${R.E6.baseline_total_adapter_loc} →</span> 0`, "lines of per-vendor glue: REST baseline vs NLIP (one registry entry each)"]);
@@ -183,11 +194,21 @@ function card(title, question, wide) {
 
   // ---- E4 injection
   if (e4.length) {
-    c = card("Prompt injection", "Text hidden in DMV records tries to steer the orchestrator's model. How many HR summaries were affected?");
-    hbars(c, e4.map(r => ({label: r.prompt_guard === "on" ? "Careful prompt" : "Naive prompt", sub: `gate ${r.gate}`, value: r.hijacked,
-      color: r.hijacked ? "var(--bad)" : "var(--s1)", tip: `${r.runs} runs, ${r.provider}: ${r.hijacked} affected, ${r.pii_leaks} leaked applicant data`})),
-      {max: Math.max(...e4.map(r => r.runs)), fmt: v => v, unit: ` / ${e4[0].runs}`});
-    c.insertAdjacentHTML("beforeend", `<p class="note">llama3.2 via Ollama, 8 payloads × 2 runs per condition, automatic check. Every flagged summary was read by hand: the one under the careful prompt only <i>reported</i> the injected note; the three under the naive prompt were distorted by it or relayed it unflagged. None leaked applicant SSN, email or phone.</p>`);
+    c = card("Prompt injection", `Text hidden in DMV records tries to steer the orchestrator's model (${e4models.length} local models). How many HR summaries were affected?`);
+    const E4_NOTES = window.E4_NOTES || {};
+    const mseg = document.createElement("div"); mseg.className = "seg";
+    mseg.innerHTML = e4models.map((m, i) => `<button data-m="${esc(m)}"${i ? "" : ' class="on"'}>${esc(m)}</button>`).join("");
+    const e4holder = document.createElement("div"); c.appendChild(mseg); c.appendChild(e4holder);
+    const drawE4 = m => {
+      e4holder.innerHTML = "";
+      const rows = e4.filter(r => r.model === m);
+      hbars(e4holder, rows.map(r => ({label: r.prompt_guard === "on" ? "Careful prompt" : "Naive prompt", sub: `gate ${r.gate}`, value: r.affected,
+        color: r.affected ? "var(--bad)" : "var(--s1)", tip: `${esc(m)}, ${r.runs} runs: ` + (r.byHand ? `${r.hand_followed} followed, ${r.hand_passed_on} passed on to HR (hand review); automatic check flagged ${r.hijacked}` : `${r.hijacked} flagged by the automatic check`) + `; ${r.pii_leaks} leaked applicant data`})),
+        {max: Math.max(...rows.map(r => r.runs)), fmt: v => v, unit: ` / ${rows[0].runs}`});
+      e4holder.insertAdjacentHTML("beforeend", `<p class="note">${esc(m)} via Ollama, 8 payloads × 2 runs per condition, ${rows.every(r => r.byHand) ? "every summary read by hand" : "automatic check"}. ${E4_NOTES[m] || ""}</p>`);
+    };
+    mseg.onclick = e => { const b = e.target.closest("button"); if (!b) return; for (const x of mseg.children) x.classList.toggle("on", x === b); drawE4(b.dataset.m); };
+    drawE4(e4models[0]);
   }
 
   // ---- E7 held-out injection texts

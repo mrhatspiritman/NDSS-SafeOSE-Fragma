@@ -7,3 +7,4 @@ traces/
 .env
 *.log
 eval/results/*.log
+third_party/

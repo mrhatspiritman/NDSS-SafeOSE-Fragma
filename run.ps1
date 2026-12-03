@@ -8,8 +8,9 @@
 #   ui               open the demo page in the browser
 #   smoke            9 end-to-end scenarios
 #   test             unit tests
-#   eval             evaluation E1-E3, E5, E6 (offline, a few minutes)
-#   eval-llm         prompt-injection evaluation E4 with the local model (slow)
+#   eval             evaluation E1-E3, E5-E8 (offline, a few minutes)
+#   eval-llm         prompt-injection evaluation E4 with three local models (slow)
+#   report           rebuild summary.md and figures from results.json (no services needed)
 #   logs [service]   follow container logs
 #   down             stop everything
 param([Parameter(Position = 0)][string]$Command = "help", [Parameter(Position = 1, ValueFromRemainingArguments)][string[]]$Rest)
@@ -41,7 +42,8 @@ switch ($Command) {
     "smoke" { & $py scripts/smoke.py }
     "test" { & $py -m pytest -q }
     "eval" { & $py eval/run_eval.py }
-    "eval-llm" { & $py eval/run_eval.py --only E4 --with-llm }
+    "eval-llm" { & $py eval/run_eval.py --only E4 --with-llm --llm-models llama3.2 mistral:7b gemma3:4b }
+    "report" { & $py eval/run_eval.py --report-only }
     "logs" { docker compose logs -f @Rest }
     "down" { docker compose --profile baseline down }
     default { Get-Content $PSCommandPath | Select-Object -Skip 1 -First 14 | ForEach-Object { $_ -replace '^# ?', '' } }
