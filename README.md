@@ -8,6 +8,7 @@ through **NLIP** (ECMA-430). Built for the SafeOSE '27 Open-Source AI Security
 Hackathon, Area 5 (representative multi-agent use cases).
 
 **Paper:** [paper/main.pdf](paper/main.pdf) (ACM format, 5 pages + references and appendix)
+**Video (4:57):** [youtu.be/Kz13CMFEITs](https://youtu.be/Kz13CMFEITs): the problem, the design, five live scenarios and the results
 
 An employer must check a job applicant with three outside organisations. Each
 should receive **only the fields its check needs**, and only while the
