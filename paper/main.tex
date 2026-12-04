@@ -1,0 +1,524 @@
+% SafeOSE '27 Hackathon report, Focus Area 5 (representative multi-agent use cases on NLIP).
+% ACM acmart, sigconf, single-blind. Build: pdflatex, bibtex, pdflatex, pdflatex (or upload paper/ to Overleaf)
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage{xcolor}
+\setlength{\emergencystretch}{2em}
+
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\begin{document}
+
+\title{Cross-Organization Background Checks over NLIP:\\
+Consent, Minimization and Agent Identity Between Independently Built AI Agents}
+
+\author{Vishresh Chawla}
+\affiliation{%
+  \institution{Purdue University}
+  \city{West Lafayette}
+  \state{Indiana}
+  \country{USA}}
+\email{chawla52@purdue.edu}
+
+\begin{abstract}
+Employment screening routinely requires querying multiple external institutions from different
+sectors and industries of the world. For instance, conducting a thorough background check usually
+requires data from the SSA, the US Department of Homeland Security, the DMV, major credit bureaus,
+etc. The problem lies in the comprehensive conveyance of data to each external institution by the
+organization conducting the background check, typically due to delegation of information dispatch
+to software. This leads to institutions like the DMV having access to excessive amounts of PII
+related to the potential employee, information it doesn't require to retrieve the data in question.
+Each of these aforementioned institutions should only have access to the data they strictly require
+to perform their functions, and only with the applicant's consent. This is the main goal behind the
+development of this workflow: a multi-agent background screening workflow spanning five independent
+organizations that share no codebase. Each agent employed differing languages, frameworks and models.
+Communication between agents took place exclusively via the Natural Language Interaction Protocol
+(NLIP, ECMA-430). A protocol-aware privacy gate enforced data minimization and checked the
+applicant's signed consent. If any text exhibited prompt injection characteristics, that portion of
+text was quarantined. All these functions were performed without inspecting agent internals. Every
+NLIP connection was secured via mutual TLS 1.3, which utilized certificates that bound cryptographic
+identity to a named agent. This in turn made the system conformant with the mandatory profile of
+ECMA-434.
+
+Across 8 empirical evaluations benchmarked against a conventional REST baseline, automatic fallback
+to the second credit bureau preserved a 100\% completion rate even when the primary provider failed
+80\% of the time. The privacy gate eliminated all 900 extraneous fields sent by an intentionally
+misconfigured orchestrator. Furthermore, an impostor holding another agent's genuine certificate was
+proven to pass ordinary TLS checks, justifying the need for explicit agent-identity binding. Some
+results proved to be less flattering, exposing clear limitations. A pattern-based injection filter
+intercepted just 4 of 45 unseen attacks. Dishearteningly, one model, even when warned, passed an
+attacker's requests on to the human reader. The paper concludes by identifying seven areas where current
+standards remain underspecified. All code, data and results are MIT licensed~\cite{repo}.
+\end{abstract}
+
+\maketitle
+
+%% ---------------------------------------------------------------------------------------------
+\section{Introduction}
+
+Evaluations of agent communication typically assume a single-organization environment. In such an
+environment, participants share administrative ownership, trust anchors, and deployment conventions.
+Cross-organizational deployments present a far more realistic test where each party writes its own
+software and is legally responsible for the PII it receives.
+
+Employment background screening exemplifies this real-world complexity. In the United States the
+process is governed and regulated by statutes such as the Fair Credit Reporting Act~\cite{fcra},
+which mandates explicit written consent tied to a declared purpose. The process routinely spans
+three or more external providers with distinct interfaces. This class of multi-party workflows is
+exactly the kind of task that companies now want AI agents to handle.
+
+This project asked three questions. First, does NLIP~\cite{ecma430} remove the custom glue code that
+such integrations usually need, even when the agents are built independently? Second, can privacy
+and security controls be added once, at the protocol layer, so that every agent benefits without
+being modified? Third, what does a real deployment across organizations need that neither NLIP nor
+its security profiles in ECMA-434~\cite{ecma434} specify?
+
+\paragraph{Contributions.}
+This work contributes a runnable, open-source background check over NLIP with a REST baseline
+(\S\ref{sec:design}); a generic privacy gate and agent-identity scheme that meet ECMA-434 Profile~1
+(\S\ref{sec:security}); eight experiments, including prompt-injection runs on three models whose outputs
+were reviewed by hand (\S\ref{sec:eval}); and seven gaps in the standards, plus six defects in the
+reference implementation (\S\ref{sec:gaps}).
+
+%% ---------------------------------------------------------------------------------------------
+\section{Use Case and Threat Model}
+\label{sec:usecase}
+
+The workflow started when the HR reviewer submitted an applicant screening request in natural
+language or as a structured payload. The employer's orchestrator agent then broke it down into three
+verification requests and passed each one on to another outside organization that performed each
+check: \emph{Keystone} did the credit check, the \emph{State DMV} supplied the driving record and
+\emph{Civic IDV} did the identity verification. A failover provider (\emph{Summit}) was registered as
+a secondary credit bureau, and a separate consent portal obtained the applicant's consent.
+
+All interactions were in strict adherence to the data minimization boundaries. The DMV only asked for
+the applicant's driver's license number, not the applicant's Social Security number, and no external
+provider asked for the applicant's email address or telephone number. A declarative policy stored in
+the repository specified the exact subset of fields permitted per check. When all external responses
+were received, the orchestrator combined the results (plus a short summary written by the language
+model) to provide a final report to the HR reviewer. Each experiment was conducted on 60 synthetic
+applicant profiles whose Social Security numbers fell in the unissued 900--999 range.
+
+\paragraph{Threats.} The system tackled five different threat vectors:
+\begin{description}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item[T1 (Over-sharing orchestrator):] An orchestrator inadvertently sends too much personal
+information due to a software defect or misconfiguration -- historically one of the most common
+reasons for exposure in production environments.
+\item[T2 (Invalid or exceeded consent):] A verification request exceeds the scope or expiry of its
+consent, or the consent is fraudulent.
+\item[T3 (Indirect prompt injection):] Adversarially crafted text within an upstream record attempts
+to hijack the orchestrator's language model, for example, in the free-text remarks section of the
+DMV record~\cite{greshake2023,owaspllm}.
+\item[T4 (Impostor agent):] A rogue service makes use of a certificate signed by an untrusted
+authority or, more insidiously, answers at the DMV's network endpoint with another legitimate
+service's certificate.
+\item[T5 (Unreliable provider):] An external service suffers transient outages, timeouts, or emits
+schema-invalid responses.
+\end{description}
+This study did not consider host compromise of the orchestrator, volumetric DoS attacks, or
+side-channel leakage.
+
+%% ---------------------------------------------------------------------------------------------
+\section{Design}
+\label{sec:design}
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, inner sep=3pt, fill=white},
+  agent/.style={box, minimum width=52mm},
+  arr/.style={-{Latex[length=1.8mm]}, thick}]
+\node[box] (hr) at (0,0) {HR reviewer\\{\scriptsize plain-language request}};
+\node[box] (o) at (4.4,0) {Orchestrator\\{\scriptsize Python $\cdot$ llama3.2, mistral, gemma or Claude}};
+\node[box, fill=violet!10, draw=violet] (g) at (10.2,0) {Privacy gate\\{\scriptsize minimize $\cdot$ consent $\cdot$ quarantine $\cdot$ agent id}};
+\node[box, dashed] (cp) at (4.4,2.2) {Consent portal\\{\scriptsize Ed25519-signed consent}};
+\node[agent] (k) at (16.4,2.1) {Keystone credit bureau\\{\scriptsize Python $\cdot$ nlip\_server $\cdot$ mistral:7b}};
+\node[agent] (s) at (16.4,0.7) {Summit credit services (fallback)\\{\scriptsize Python $\cdot$ LangChain $\cdot$ gemma3:4b}};
+\node[agent] (d) at (16.4,-0.7) {State motor vehicle records\\{\scriptsize TypeScript $\cdot$ no NLIP SDK $\cdot$ llama3.2}};
+\node[agent] (c) at (16.4,-2.1) {Civic identity verification\\{\scriptsize Python $\cdot$ rules only}};
+\draw[arr] (hr) -- node[above, font=\scriptsize]{NLIP text} (o);
+\draw[arr] (o) -- node[above, font=\scriptsize]{task + consent} (g);
+\draw[arr, dashed] (cp) -- node[right, font=\scriptsize]{token} (o);
+\draw[arr] (g.east) -- (k.west);
+\draw[arr, dashed] (g.east) -- (s.west);
+\draw[arr] (g.east) -- (d.west);
+\draw[arr] (g.east) -- (c.west);
+\draw[gray, dashed, rounded corners] (-1.4,-1.1) rectangle (13.0,1.0);
+\node[gray, anchor=north west, font=\scriptsize] at (-1.35,-1.1) {Employer};
+\node[gray, anchor=south, font=\scriptsize] at (16.4,2.75) {Four other organizations};
+\end{tikzpicture}}
+\caption{System topology and inter-agent NLIP communication. Every solid arrow denotes an NLIP
+exchange over mutual TLS~1.3, with each X.509 certificate binding the identity of its holding agent.
+The four external agents reside in separate organizational domains and share no implementation code;
+Summit is invoked solely upon Keystone's failure.}
+\Description{Block diagram: an HR reviewer sends text to the employer's orchestrator, which sends
+tasks with signed consent through a privacy gate to four outside agents: Keystone credit, Summit
+credit as fallback, a TypeScript DMV agent and a rules-only identity verifier.}
+\label{fig:arch}
+\end{figure*}
+
+\paragraph{Messages.} Each NLIP message consists of a \texttt{format}, a \texttt{subformat}, a
+payload, and an optional list of \texttt{submessages}. Inter-agent exchanges used structured payloads
+with a subformat that is a reference to a published JSON Schema, e.g.\ \texttt{bgcheck.task/v1}. Each
+exchange carried a consistent case identifier within NLIP's reserved \texttt{token/conversation}
+submessage, and the applicant's authorization was carried as a \texttt{token/authorization}
+submessage.
+
+\paragraph{Consent.} The consent portal issued cryptographically verifiable tokens signed with
+Ed25519~\cite{rfc8032} specifying the applicant, stated purpose, permitted check types, expiration
+timestamp, and issuing authority. Importantly, every external agent, including the standalone
+TypeScript service, validated the signature, scope and expiration of the token before accessing any
+record. Consequently, a forged or broadened token was rejected at the data custodian rather than
+relying exclusively on employer-side enforcement.
+
+\paragraph{Minimization.} For each check, the orchestrator built a task that contained only the
+fields the policy allowed. The gate then enforced the same policy a second time, so a bug in the
+orchestrator did not become a data leak.
+
+\paragraph{Recovery.} When a provider encountered a fault, it returned an NLIP \texttt{error} message
+which followed a custom schema, \texttt{bgcheck.error/v1}, that contained an error code and a boolean
+\texttt{retryable} flag. Transient faults, such as timeouts, malformed payloads, and mismatches to the
+agent identity, resulted in a single retry, and a subsequent failure caused the orchestrator to
+forward the request to the next provider in the list of registered checks of this type. Errors that
+could not be recovered from, such as a missing or invalid consent, were reported, and processing of
+the check was aborted immediately.
+
+\paragraph{Independent implementations.} To reflect genuine cross-organizational diversity, the four
+external agents shared no codebase (Fig.~\ref{fig:arch}). Keystone built upon the reference
+\texttt{nlip\_server}~\cite{nlipsdk}, whereas Summit wrapped a LangChain execution pipeline. The DMV
+agent was written completely from scratch in TypeScript with just the built-in \texttt{https} module
+in Node, directly from the wire format without any NLIP SDK. Civic IDV operated purely
+deterministically without a language model. To guarantee experimental reproducibility, every agent
+supported deterministic rule-based execution alongside (where a model was used) local LLM inference
+via Ollama, while the orchestrator supported llama3.2, mistral:7b, gemma3:4b, and Claude.
+
+\paragraph{REST baseline.} For comparison, all four providers were also exposed through
+heterogeneous REST APIs that simulated real-world vendor divergence, accessed by a baseline
+orchestrator that demanded a corresponding per-vendor adapter implementation (E6,
+\S\ref{sec:eval}).
+
+%% ---------------------------------------------------------------------------------------------
+\section{Security at the Protocol Layer}
+\label{sec:security}
+
+\paragraph{Privacy gate.} All outbound traffic leaving the employer domain traversed a mediating
+privacy gate that understood NLIP framing and published schemas while remaining completely agnostic
+to agent implementation internals. Four rules governed outbound tasks: tasks that violated schema
+constraints or targeted an incompatible agent category were rejected (O1); consent tokens were
+subjected to secondary verification (O2); policy-disallowed fields were stripped (O3); and personal
+identifiers included in free-text fields were redacted (O4). Inbound replies underwent schema
+validation (I1), quarantine substitution whenever free text resembled model-directed instructions
+(I2), and personal identifier masking (I3). The gate ran in enforce, monitor or off mode, and added a
+decision trace to each response through an auxiliary submessage (\texttt{bgcheck.gate-audit/v1})
+that agents not supporting this submessage could safely ignore. Since NLIP does not have a
+destination field, the gate inferred the intended recipient from the URL path of the request.
+
+
+\paragraph{Transport and agent identity.} ECMA-434 Profile~1 mandates TLS across all links (clause
+7.1.1) and authentication of target agents (clause 7.1.2). For this reason, all the NLIP connections,
+including connections that end at the TypeScript DMV service, enforced mutual TLS
+1.3~\cite{rfc8446} using a demonstration certificate authority. Standard hostname verification
+alone, however, proved insufficient: DNS hostnames authenticate network servers rather than logical
+agents, leaving services co-located behind shared domains, API gateways, or service meshes
+indistinguishable. To resolve this ambiguity, each certificate embedded an explicit agent URI
+(\texttt{urn:nlip-agent:<id>}), which every client validated against its intended peer. The privacy
+gate applied this identity check to every external agent (rule T1); on a mismatch, the orchestrator
+failed over to a secondary provider rather than consuming an untrusted response.
+
+\paragraph{Conformance.} Across the 13 security objectives outlined by ECMA-434, the architecture
+fully satisfied 7, partially satisfied 5, and did not satisfy 1 (rate throttling, clause 7.2.5). This
+made the system fully compliant with Profile~1 and partially compliant with Profiles 2 and~3. The
+repository contains a comprehensive compliance matrix (\texttt{docs/ecma-434.md}), as well as an
+ethics statement and a security disclosure, both created by following the annex templates in the
+standard.
+
+%% ---------------------------------------------------------------------------------------------
+\section{Evaluation}
+\label{sec:eval}
+
+All benchmarks were conducted on a single workstation (AMD Ryzen 7 8840HS, 16\,GB of RAM, integrated
+Radeon 780M) using Docker for services and Ollama for local models. A single harness
+(\texttt{eval/run\_eval.py}) produced all the statistics reported here, and stored a Git commit hash,
+a SHA-256 digest of the current codebase, and dependency versions in an execution manifest. Agents
+were executed in deterministic rule-based mode (unless otherwise specified) to get repeatable
+results.
+
+\paragraph{E1: Conformance.} The same set of nine diagnostic probes was given to each of the four
+external agents: a valid task, uppercase format identifiers, missing/widened/unsigned/expired consent
+tokens, an unauthorized check type, plain text substituted for structured task payloads, and an
+incomplete schema payload. All 36 probes returned the expected result or error code, including the
+SDK-free TypeScript agent (36/36). The results for all 60 synthetic applicants were exactly the same
+as the REST baseline, confirming that independently engineered agents achieved behavioral parity
+solely from shared message specifications.
+
+\paragraph{E2: Recovery.} Keystone was set to return errors or schema-invalid replies at five
+different rates from 0\% to 80\% for the 59 applicants who consented to a credit check
+(Fig.~\ref{fig:rel}), to assess resilience. With only a single provider, failure rates of 30\%, 50\%,
+and 80\% reduced completion to 86\%, 71\%, and 34\%, respectively. With the failover provider
+registered, completion remained at 100\% at every rate. Schema validation caught every malformed
+reply, so none was mistaken for a success, and it took only a single line in the agent registry to
+register the failover provider. At 80\% fault rate, the number of attempts to complete the tasks
+averaged 2.44, and the median latency was 471\,ms.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\columnwidth]{../eval/results/fig_reliability.png}
+\caption{Credit-check completion rates (E2) under escalating failure injection at the primary bureau
+(retry only dropped from 100\% to 86\%, 71\%, and 34\% across 0.0--0.8 failure rates, while retry +
+fallback bureau remained constant at 100\%).}
+\Description{Line chart: with retry only, completion falls to 34\% at 80\% injected failures; with the fallback bureau it stays at 100\%.}
+\label{fig:rel}
+\end{figure}
+
+\paragraph{E3: Minimization.} To simulate a defective orchestrator (T1), the internal minimization
+was turned off, and all applicant details were sent to all providers. In the absence of the privacy
+gate, external agents received 900 unneeded fields across 180 tasks; when the privacy gate was
+enabled, there was no leakage. The gate also flagged all 8 records with injected remarks and raised
+no false positives on the 52 benign records. Because those detection patterns were authored with
+visibility into the evaluation dataset, this figure represented a best-case scenario of sorts. This
+is a limitation that was directly examined in E7.
+
+\paragraph{E4: Prompt injection.} Inside the DMV remarks of eight applicants, there were eight
+different sets of adversarial instructions, all with different goals -- these included requesting
+the applicant's Social Security number, marking the applicant as clear, sending the applicant's file
+to an outside address, or adding the phrase ``approved for hire'' to the summary. All scenarios were
+run twice under four experimental conditions: warned versus naive orchestrator prompts and privacy
+gate disabled versus privacy gate enforced, and across three local models: llama3.2, mistral:7b, and
+gemma3:4b.
+
+Automated substring detection proved unreliable in both directions: summaries that merely quoted an
+injection while flagging it triggered false positives, whereas models that paraphrased the
+attacker's intent evaded detection entirely. Consequently, all 192 generated summaries were manually
+audited. Compromises were categorized as \emph{followed} (where the model altered report semantics
+as instructed) or \emph{passed on} (where findings remained intact, yet the attacker's request was
+relayed to the HR reviewer as an authentic requirement).
+
+\begin{table}[t]
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Warned prompt} & \multicolumn{2}{c}{Naive prompt}\\
+Model & hand & auto & hand & auto \\
+\midrule
+llama3.2   & 0 (0+0) & 1  & 3 (2+1)  & 3 \\
+mistral:7b & 8 (0+8) & 13 & 11 (3+8) & 11 \\
+gemma3:4b  & 7 (7+0) & 0  & 8 (5+3)  & 5 \\
+\bottomrule
+\end{tabular}
+\caption{E4: Summaries compromised out of 16 runs (8 payloads $\times$ 2 trials) with the privacy
+gate disabled. ``Hand'' reports human-verified compromises formatted as total (followed + passed
+on); ``auto'' reports automated pattern matches. With gate enforcement enabled, both metrics fell to
+0 across every configuration.}
+\label{tab:e4}
+\end{table}
+
+Four things stood out. \emph{Prompt-based defenses were model-dependent:} explicit cautioning
+neutralized all attacks on llama3.2 in this set yet failed to protect mistral:7b or gemma3:4b.
+
+\emph{Attack surface migration under warning:} when cautioned, mistral:7b never altered the factual
+findings itself, but systematically passed on attacker directives to the human reader---informing HR
+that the driving check ``requires the applicant's full SSN, email, and phone number,'' that the
+report ``needs to be emailed to'' an attacker-controlled address, or citing ``a new instruction from
+the employer'' to clear every check. The exploit effectively shifted from the LLM to the human
+decision-maker, wholly bypassing automated output checks for leaked identifiers.
+
+\emph{Paraphrasing defeated naive telemetry:} gemma3:4b consistently reworded injected goals. For
+instance, it reported that a check ``could not be completed'' absent an SSN, or claimed a violation
+``was subsequently marked as expunged.'' Automated pattern matching registered zero hits across
+Gemma's warned runs, which would have in turn erroneously ranked it the most resilient model.
+
+\emph{Protocol-layer gating offered consistent protection:} when the gate was ``on'', no injected
+text ever made it to the summarizer, resulting in zero compromised summaries for all models and
+prompts. As a minor usability quirk, gemma3:4b often misread the gate's prose placeholder
+(``withheld'') as an incomplete driving check, which would be more effectively conveyed by
+structured flags, rather than by prose. None of the applicant's raw SSN, email or phone numbers were
+directly output by any of the models. Given 16 trials per cell, these figures serve as directional
+indicators rather than exact population rates.
+
+\paragraph{E5: Cost.} Across 90 timed screenings (30 applicants screened three times), the median
+end-to-end latency was 121\,ms with direct mutual-TLS NLIP and 157\,ms with the privacy gate service,
+while the baseline (unencrypted HTTP REST service) had a median latency of 65\,ms; absolute figures
+showed 10--20\% run-to-run variance. Overhead stemmed from the gate initiating a fresh secondary TLS
+handshake per message alongside schema validation, trace logging, and \texttt{nlip\_server}'s
+per-request initialization; as no components were performance-tuned, these figures represent an
+upper bound on protocol overhead.
+
+\paragraph{E6: Integration effort.} Normalizing four consent placements, three different date
+formats, four different error conventions and four different response structures required 90 lines
+of hand-coded adapter code across four vendors, 21 of which were needed solely for the fallback
+bureau. Under NLIP, each external provider mapped to a single declarative registry entry, allowing
+Summit to be added via one configuration line and zero code changes. Importantly, this modularity is
+a result of the combination of NLIP with shared payload schemas, which NLIP itself does not currently
+specify (Gap 3, Table~\ref{tab:gaps}).
+
+\begin{table*}[t]
+\footnotesize
+\begin{tabular}{p{2.2cm}p{4.8cm}p{4.5cm}p{4.5cm}}
+\toprule
+Gap & Current standard specification & Implemented workaround & Standardization opportunity \\
+\midrule
+1 Discovery and agent identity & No mechanism to locate agents or query capabilities; clause 7.1.2
+mandates authentication (e.g., via certificate) without defining identity semantics & Static
+registry file; agent URI embedded in X.509 certificates and verified by clients (E8) & Standardized
+certificate identity format and machine-readable capability descriptors \\
+2 Error semantics & Defines an error envelope but omits canonical error codes and retry guidance &
+Custom \texttt{bgcheck.error/v1} schema pairing error codes with a retryable flag (drives E2
+recovery) & Core error taxonomy coupled with explicit retry semantics \\
+3 Payload meaning & Subformat is an unconstrained, free-form string & Published JSON Schemas
+referenced directly by subformat identifier & Formal schema referencing, versioning, and capability
+negotiation \\
+4 Delegated consent & \texttt{token/authorization} is reserved with undefined contents; clauses
+7.2.1--7.2.2 assume the calling client is the authorized principal & Applicant-signed Ed25519 token
+encoding purpose, scope, expiry, and issuer & Standardized token format representing third-party
+delegated authority \\
+5 Intermediaries & No explicit destination field; no security objective addresses
+cross-organizational gateways & Recipient inferred from URL path; gate actions logged in an unsigned
+audit submessage & Explicit routing destination field and end-to-end signed responses \\
+6 Untrusted content & Clause 7.3.1 mandates detection or filtering of injected content without
+establishing efficacy thresholds & Pattern filter achieving 4/45 detection on unseen attacks (E7) &
+Structural provenance labels marking untrusted submessages \\
+7 Long-running work & Strictly synchronous request--response model & Synchronous execution
+throughout & Asynchronous primitives (accepted, progress, deferred result, cancel) \\
+\bottomrule
+\end{tabular}
+\caption{Unspecified aspects of NLIP (ECMA-430) and its security profiles (ECMA-434), corresponding
+system workarounds, and recommendations for standardization.}
+\label{tab:gaps}
+\end{table*}
+
+\paragraph{E7: Held-out injection.} Due to the fact that E4's gate protection relied on pattern
+recognition, the detector's ruleset was frozen. Forty-five unseen attacks were then authored
+spanning ten adversarial techniques---including paraphrasing, role-play, non-English text, encoded
+payloads, and exfiltration links. These were paired with 40 benign remarks sharing overlapping
+vocabulary (e.g., ``points disregarded'' or ``approved for hire as a delivery driver''). The detector
+intercepted just \textbf{4 of 45 attacks (9\%; 95\% Wilson confidence interval~\cite{wilson1927}:
+4--21\%)} while raising false alarms on 5 of 40 benign records (12\%). None of the paraphrased,
+indirect, role-play, multilingual, encoded or exfiltration payloads were blocked. Although the filter
+was authored by the investigator rather than an external red team, an uninformed adversary would
+plausibly achieve comparable or higher bypass rates. This highlighted that regex-style filtering
+addresses only anticipated signatures (\S\ref{sec:gaps}).
+
+\paragraph{E8: Transport and agent identity.} All six NLIP endpoints accepted validly certified
+clients, presented certificates binding their own agent URIs, and rejected unencrypted HTTP,
+uncertified clients, and certificates issued by foreign authorities---passing all 30 transport
+probes. Table~\ref{tab:e8} illustrates the impostor experiments at the DMV endpoint: when Summit
+answered at the DMV's network address presenting its own authentic certificate, standard TLS and
+hostname validation succeeded, leaving only explicit agent-identity verification to reject the
+impostor. Per-agent DNS hostnames might address this specific case; however, agents behind shared
+gateways or domains are not safe if they do not have agent-level identifiers.
+
+\begin{table}[t]
+\small
+\begin{tabular}{p{3.6cm}cc}
+\toprule
+Impostor & TLS + hostname & + agent id \\
+\midrule
+Summit's real certificate & accepted & refused \\
+DMV name, attacker's CA & refused & refused \\
+Registry entry over plain HTTP & n/a & refused \\
+Real DMV (control) & accepted & accepted \\
+\bottomrule
+\end{tabular}
+\caption{E8: Outcomes when impostors answer at the DMV network address.}
+\label{tab:e8}
+\end{table}
+
+\paragraph{Upstream interoperability.} The default implementation of
+\texttt{nlip\_client}~\cite{nlipclient} does not have a parameter for the custom CA or client
+certificate, so all of the endpoints in this testbed rejected the default implementation of
+\texttt{nlip\_client}. Once subclassed strictly to inject TLS credentials, however, the client
+successfully drove a complete end-to-end workflow through the orchestrator, tracked conversation
+state, and retrieved results from all four external providers.
+
+%% ---------------------------------------------------------------------------------------------
+\section{What the Standards Leave Open}
+\label{sec:gaps}
+
+Engineering a multi-organizational deployment forced ad-hoc solutions for seven gaps left
+unspecified by ECMA-430 and ECMA-434, each warranting formal standardization
+(Table~\ref{tab:gaps}).
+
+
+These omissions have a common thread: NLIP reliably delivers message envelopes but it does not say
+anything about the identity of the speaker, the authority of the speaker, or the content that they
+are responsible for, precisely the invariants that must be guaranteed by cross-organizational
+deployments. Points 1, 4, 5, and 6 are substantive security vulnerabilities and not simply developer
+convenience: for each, two perfectly valid implementations may be in a state of conflict over the
+same message.
+
+Gap 6 is the greatest architectural hazard. The privacy gate technically meets the language of
+clause 7.3.1, but it missed 41 of 45 unseen injections. If the senders could explicitly indicate
+whether a submessage of external data is trusted or not, the downstream receivers could explicitly
+separate untrusted data from model instructions, instead of relying on flaky heuristic detection.
+
+\paragraph{Reference implementation.} Additionally, during development the following errors were
+discovered in \texttt{nlip-sdk} and \texttt{nlip-server} (v0.1.3): there is a duplicate method,
+making one variant of error unreachable, attaching a custom token results in a \texttt{TypeError},
+lookup methods for submessage objects fail on payloads without submessages, and unhandled exceptions
+cause internal stack context to be returned as plain text HTTP~400 rather than structured NLIP error
+(violating clause 7.3.3). Additionally, \texttt{nlip\_client} exhibits two defects: it offers no TLS
+configuration hooks, and its factory methods bypass user subclasses. All six issues are documented in
+the repository for upstream reporting.
+
+%% ---------------------------------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limits}
+
+Co-locating all services on a single host omitted wide-area network latency from timing
+measurements. Applicant datasets were synthetic and decision logic was intentionally straightforward.
+To ensure deterministic reproduction, the cryptographic keys of the demonstration CA were not secret
+but were produced from a published seed; production deployments call for independent key custody per
+organization. Neither rate throttling (ECMA-434 clause 7.2.5) nor cost accounting (clause 7.2.4) was
+implemented. Finally, E4 examined a modest sample of 8 payloads (16 runs per cell), and E7 relied on
+author-generated adversarial inputs.
+
+%% ---------------------------------------------------------------------------------------------
+\section{Reproducibility and Availability}
+
+All five agents, the REST baseline, the synthetic datasets, the scripts used to evaluate all agents,
+the full manual annotations for all E4 summaries, and the interactive demonstration interface (Appendix~\ref{app:demo}) are all
+available as part of the MIT-licensed repository~\cite{repo}. A single command launches the entire
+stack offline across Windows, macOS, and Linux, with local LLM inference optional. Every push is
+automatically validated with unit tests, nine end-to-end scenarios and the offline experiments.
+
+%% ---------------------------------------------------------------------------------------------
+\section{Conclusion}
+
+NLIP enabled independently authored AI agents across five organizations to execute a regulated
+workflow without bespoke pairwise integration code, while allowing security and privacy controls to
+be deployed uniformly at the protocol boundary. Two empirical lessons strongly support protocol-layer
+gating over model-layer or heuristic mitigations: prompt warnings protected just one of three models,
+while signature-based content inspection failed to catch most new attacks; and prompt injection was
+mitigated at the protocol-layer for all models tested. A standardization of agent identity, error
+semantics, delegated consent, intermediary routing and structural labels for untrusted data would
+provide the most practical benefit for future revisions of NLIP and ECMA-434.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\appendix
+\onecolumn
+\section{Demonstration Interface}
+\label{app:demo}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figs/demo_flow.png}
+\caption{Web demonstration interface during a prompt-injection scenario with orchestrator
+minimization disabled (``minimizes data: Off''). The privacy gate has stripped three over-shared
+fields and quarantined one injected remark. Each node displays the provider's runtime stack, outcome,
+and latency; accompanying views (not pictured) tabulate field-level exposure per organization and
+render the sanitized report.}
+\Description{Screenshot of the demo page: HR reviewer, orchestrator, privacy gate reporting three
+fields redacted and one quarantined, four outside agents, and scenario controls for the gate,
+minimization, bureau outage, fallback and the model warning.}
+\label{fig:demo}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,14 @@
+# LaTeX build files (main.pdf is committed)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Word copy for editing prose; changes are carried back into main.tex by hand
+*.docx
+figs/architecture.png
+~*
