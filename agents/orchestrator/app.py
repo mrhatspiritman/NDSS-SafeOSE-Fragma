@@ -345,20 +345,23 @@ SCENARIOS = load("scenarios")
 DEMO = {"keystone_down": False, "impostor_dmv": False}
 
 
+NO_CACHE = {"Cache-Control": "no-store"}  # the demo pages change; never serve a stale copy
+
+
 @app.get("/", include_in_schema=False)
 @app.get("/ui", response_class=HTMLResponse)
 def ui() -> HTMLResponse:
-    return HTMLResponse((HERE / "ui.html").read_text(encoding="utf-8"))
+    return HTMLResponse((HERE / "ui.html").read_text(encoding="utf-8"), headers=NO_CACHE)
 
 
 @app.get("/results", response_class=HTMLResponse)
 def results_page() -> HTMLResponse:
-    return HTMLResponse((HERE / "results.html").read_text(encoding="utf-8"))
+    return HTMLResponse((HERE / "results.html").read_text(encoding="utf-8"), headers=NO_CACHE)
 
 
 @app.get("/standards", response_class=HTMLResponse)
 def standards_page() -> HTMLResponse:
-    return HTMLResponse((HERE / "standards.html").read_text(encoding="utf-8"))
+    return HTMLResponse((HERE / "standards.html").read_text(encoding="utf-8"), headers=NO_CACHE)
 
 
 @app.get("/demo/results")
@@ -415,6 +418,18 @@ async def demo_run(q: str) -> StreamingResponse:
 
     return StreamingResponse(stream(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+@app.get("/demo/case")
+async def demo_case(q: str) -> dict:
+    """Run one case and return the final report (the page's gate-off/on comparison).
+    NLIP itself is TLS-only, so the page cannot post to /nlip/ on the plain port."""
+    msg = NLIP_Message(format=AllowedFormats.text, subformat="english", content=q)
+    trace.record(agent=AGENT_ID, direction="in", peer="hr-user", message=msg.to_dict())
+    try:
+        return (await run_case(msg)).content
+    except ProtocolError as err:
+        return {"error": err.to_content()}
 
 
 def _admin_base(agent_id: str) -> str:

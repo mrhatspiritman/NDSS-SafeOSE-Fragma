@@ -7,7 +7,7 @@ control is met, partly met or missing, see [docs/ecma-434.md](docs/ecma-434.md).
 ## Descriptive claims
 
 - **Claimant:** the maintainers of this repository
-- **Scope:** NLIP Background Check (orchestrator, privacy gate, four agents, REST baseline). Research prototype built for the SafeOSE '27 hackathon.
+- **Scope:** Fragma (orchestrator, privacy gate, four agents, REST baseline). Research prototype built for the SafeOSE '27 hackathon.
 - **Claim date:** 2026-11
 - **Security update status:** best effort until the end of the hackathon; not supported for production
 - **Update method:** commits to this repository

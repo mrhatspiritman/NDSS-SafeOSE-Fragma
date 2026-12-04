@@ -8,3 +8,6 @@ traces/
 *.log
 eval/results/*.log
 third_party/
+
+# video script and recordings (local only)
+video/

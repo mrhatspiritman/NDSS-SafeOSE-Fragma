@@ -7,7 +7,8 @@
 Writes eval/results/results.json, summary.md, figures, and manifest.json (code version and
 environment behind each experiment). --report-only rebuilds summary.md and figures from results.json.
 
-E1 conformance   the same 8 protocol probes against every agent, incl. the TypeScript one
+E1 conformance   the same 9 protocol probes against every agent, incl. the TypeScript one; then
+                 every applicant through NLIP and through the REST baseline, outcomes compared
 E2 reliability   injected failures at the primary credit bureau, fallback on/off
 E3 privacy       which personal fields reached each organisation, minimisation x gate
 E4 injection     prompt injection in DMV records vs the orchestrator's model, gate on/off
@@ -197,6 +198,35 @@ def e1_conformance() -> dict:
         passed = sum(rows[agent]["probes"].values())
         print(f"  E1 {agent:18s} {passed}/{len(probes)}")
     return rows
+
+
+GATE_NOTES = {"UNTRUSTED_CONTENT"}  # findings the privacy gate adds; the REST baseline has no gate
+
+
+def _outcome(report: dict) -> tuple:
+    """Case status plus, per check, its status and the agent's finding codes (summaries are worded differently)."""
+    checks = {r["check_type"]: (r["status"], sorted(f["code"] for f in r.get("findings", []) if f["code"] not in GATE_NOTES))
+              for r in report.get("results", [])}
+    for e in report.get("errors", []):
+        err = e.get("error")
+        checks[e["check_type"]] = ("not done", err.get("code") if isinstance(err, dict) else err)
+    return report.get("status"), checks
+
+
+def e1_parity() -> dict:
+    """Same applicants through NLIP (with the gate) and through the REST baseline: do the outcomes agree?"""
+    same, gate_notes, diffs = 0, 0, []
+    for cid in IDS:
+        nlip = ask(cid)
+        rest = http.post(f"{BASE}/check", json={"candidate_id": cid}).json()
+        gate_notes += any(f["code"] in GATE_NOTES for r in nlip.get("results", []) for f in r.get("findings", []))
+        if _outcome(nlip) == _outcome(rest):
+            same += 1
+        else:
+            diffs.append({"candidate": cid, "nlip": _outcome(nlip), "rest": _outcome(rest)})
+    print(f"  E1 NLIP vs REST baseline: {same}/{len(IDS)} applicants with the same outcome")
+    return {"applicants": len(IDS), "same_outcome": same, "compared": "case status, each check's status and finding codes",
+            "gate_notes_excluded": gate_notes, "differences": diffs}
 
 
 # --------------------------------------------------------------------------- E2
@@ -619,6 +649,11 @@ def summary_md(results: dict) -> str:
     for p in probes:
         L.append(f"| {p} | " + " | ".join("pass" if results["E1"][a]["probes"][p] else "**FAIL**" for a in results["E1"]) + " |")
     L.append("| *implementation* | " + " | ".join(v["implementation"] for v in results["E1"].values()) + " |")
+    if "E1_parity" in results:
+        p = results["E1_parity"]
+        L += ["", f"Same applicants through NLIP and through the REST baseline: **{p['same_outcome']}/{p['applicants']}** "
+                  f"with the same outcome ({p['compared']}; the gate's untrusted-content note on "
+                  f"{p['gate_notes_excluded']} records is not counted, since the baseline has no gate)."]
     L += ["", "## E2 Reliability under injected failures (credit bureau)", "",
           "| Failure | Rate | Fallback | Completed | Mean attempts | p50 ms | p95 ms |", "|---|---|---|---|---|---|---|"]
     for r in results["E2"]["rows"]:
@@ -789,7 +824,7 @@ def main() -> None:
     if not offline_only:
         reset()
     if want("E1"):
-        print("E1 conformance"); results["E1"] = e1_conformance()
+        print("E1 conformance"); results["E1"] = e1_conformance(); results["E1_parity"] = e1_parity()
     if want("E2"):
         print("E2 reliability"); results["E2"] = e2_reliability()
     if want("E3"):

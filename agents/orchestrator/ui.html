@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NLIP Background Check</title>
+<title>Fragma</title>
 <style>
 :root {
   --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f1f0ec; --ink:#1d1d1b; --ink-2:#55544e; --muted:#8a8981;
@@ -146,7 +146,7 @@ dialog::backdrop { background:rgba(0,0,0,.45) }
 <header>
   <div class="brand">
     <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="var(--accent)"/><path d="M8 9h5M8 14h12M8 19h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="9" r="2.2" fill="#fff"/></svg>
-    <div>NLIP Background Check<small>Independent agents, one protocol, privacy by default</small></div>
+    <div>Fragma<small>Independent agents, one protocol, privacy by default</small></div>
   </div>
   <nav><a href="/ui" class="on">Live demo</a><a href="/results">Evaluation</a><a href="/standards">Standards</a><a href="https://github.com/mrhatspiritman/NDSS-SafeOSE-NLIPbgcheck" target="_blank" rel="noopener">Code</a></nav>
   <div class="spacer"></div>
@@ -470,11 +470,13 @@ $("#reset").onclick = () => setControls({gate_mode:"enforce", minimize:true, key
 
 /* ---------------- compare ---------------- */
 async function runOnce(q) {
-  const reply = await (await fetch("/nlip/", {method:"POST", headers:{"content-type":"application/json"},
-    body: JSON.stringify({format:"text", subformat:"english", content:q})})).json();
-  return reply.content;
+  const res = await fetch("/demo/case?q=" + encodeURIComponent(q));
+  const r = await res.json();
+  if (!res.ok || r.error || !r.results) throw new Error(r.error?.message || r.detail || `HTTP ${res.status}`);
+  return r;
 }
-function cmpCol(title, cls, r) {
+function cmpCol(title, cls, r, err) {
+  if (err) return `<h4>${title}</h4><div class="empty">Could not run: ${esc(err)}</div>`;
   if (!r) return `<h4>${title}</h4><div class="empty"><span class="spin"></span> running...</div>`;
   const d = r.results.find(x => x.check_type === "driving");
   const remark = d?.remarks || "(none)";
@@ -497,6 +499,9 @@ $("#cmpbtn").onclick = async () => {
   try {
     await setControls({gate_mode:"off"}); const a = await runOnce(q); $("#cmpA").innerHTML = cmpCol("Gate off", "s-failed", a);
     await setControls({gate_mode:"enforce"}); const b = await runOnce(q); $("#cmpB").innerHTML = cmpCol("Gate enforcing", "s-clear", b);
+  } catch (e) {
+    for (const [id, t] of [["#cmpA", "Gate off"], ["#cmpB", "Gate enforcing"]])
+      if ($(id).querySelector(".spin")) $(id).innerHTML = cmpCol(t, "", null, e.message);
   } finally { await setControls({gate_mode: before}); }
 };
 $("#cmpclose").onclick = () => $("#cmp").close();

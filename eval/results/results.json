@@ -741,5 +741,12 @@
     "with_agent_id_check": "accepted"
    }
   ]
+ },
+ "E1_parity": {
+  "applicants": 60,
+  "same_outcome": 60,
+  "compared": "case status, each check's status and finding codes",
+  "gate_notes_excluded": 8,
+  "differences": []
  }
 }

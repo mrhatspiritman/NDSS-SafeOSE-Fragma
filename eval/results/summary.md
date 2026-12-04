@@ -1,6 +1,6 @@
 # Evaluation results
 
-Generated 2026-12-02 01:58 by `eval/run_eval.py`.
+Generated 2026-12-04 06:12 by `eval/run_eval.py`.
 
 ## E1 Conformance (same probes, every agent)
 
@@ -16,6 +16,8 @@ Generated 2026-12-02 01:58 by `eval/run_eval.py`.
 | plain text, not a task -> BAD_REQUEST | pass | pass | pass | pass |
 | task missing a field -> SCHEMA_INVALID | pass | pass | pass | pass |
 | *implementation* | Python / nlip_server | Python / nlip_server + LangChain | TypeScript / no SDK | Python / rules only |
+
+Same applicants through NLIP and through the REST baseline: **60/60** with the same outcome (case status, each check's status and finding codes; the gate's untrusted-content note on 8 records is not counted, since the baseline has no gate).
 
 ## E2 Reliability under injected failures (credit bureau)
 

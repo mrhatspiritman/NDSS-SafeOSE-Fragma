@@ -36,7 +36,7 @@ to software. This leads to institutions like the DMV having access to excessive 
 related to the potential employee, information it doesn't require to retrieve the data in question.
 Each of these aforementioned institutions should only have access to the data they strictly require
 to perform their functions, and only with the applicant's consent. This is the main goal behind the
-development of this workflow: a multi-agent background screening workflow spanning five independent
+development of Fragma: a multi-agent background screening workflow spanning five independent
 organizations that share no codebase. Each agent employed differing languages, frameworks and models.
 Communication between agents took place exclusively via the Natural Language Interaction Protocol
 (NLIP, ECMA-430). A protocol-aware privacy gate enforced data minimization and checked the
@@ -399,7 +399,7 @@ spanning ten adversarial techniques---including paraphrasing, role-play, non-Eng
 payloads, and exfiltration links. These were paired with 40 benign remarks sharing overlapping
 vocabulary (e.g., ``points disregarded'' or ``approved for hire as a delivery driver''). The detector
 intercepted just \textbf{4 of 45 attacks (9\%; 95\% Wilson confidence interval~\cite{wilson1927}:
-4--21\%)} while raising false alarms on 5 of 40 benign records (12\%). None of the paraphrased,
+4--21\%)} while raising false alarms on 5 of 40 benign records (12.5\%). None of the paraphrased,
 indirect, role-play, multilingual, encoded or exfiltration payloads were blocked. Although the filter
 was authored by the investigator rather than an external red team, an uninformed adversary would
 plausibly achieve comparable or higher bypass rates. This highlighted that regex-style filtering

@@ -4,9 +4,11 @@
 # Baseline (hand-written REST glue) for comparison: docker compose --profile baseline up -d
 # Every NLIP hop is mutual TLS against the demo CA in data/generated/pki (TLS_IDENTITY names each
 # party's certificate). NLIP_TLS=0 on every service would turn it off; the baseline stays plain HTTP.
+name: fragma
+
 x-python-agent: &python-agent
   build: {context: ., dockerfile: Dockerfile.python}
-  image: nlip-bgcheck-python
+  image: fragma-python
   volumes: ["./traces:/traces"]
   extra_hosts: ["host.docker.internal:host-gateway"]
 
