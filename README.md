@@ -1,6 +1,6 @@
 # Fragma
 
-![CI](https://github.com/mrhatspiritman/NDSS-SafeOSE-NLIPbgcheck/actions/workflows/ci.yml/badge.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Protocol: NLIP / ECMA-430](https://img.shields.io/badge/protocol-NLIP%20%2F%20ECMA--430-6d47c9) ![Agents: Python, TypeScript, LangChain](https://img.shields.io/badge/agents-Python%20%C2%B7%20TypeScript%20%C2%B7%20LangChain-555) ![Runs offline](https://img.shields.io/badge/runs-offline%20or%20with%20local%20models-0b7a32)
+![CI](https://github.com/mrhatspiritman/NDSS-SafeOSE-Fragma/actions/workflows/ci.yml/badge.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Protocol: NLIP / ECMA-430](https://img.shields.io/badge/protocol-NLIP%20%2F%20ECMA--430-6d47c9) ![Agents: Python, TypeScript, LangChain](https://img.shields.io/badge/agents-Python%20%C2%B7%20TypeScript%20%C2%B7%20LangChain-555) ![Runs offline](https://img.shields.io/badge/runs-offline%20or%20with%20local%20models-0b7a32)
 
 **Fragma** (Greek φράγμα, "barrier") is a privacy-preserving pre-employment background check carried out by
 independently built AI agents from different organisations, talking only

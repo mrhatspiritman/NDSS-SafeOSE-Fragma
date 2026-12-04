@@ -46,7 +46,7 @@ ol.obs { margin:0; padding-left:20px; color:var(--ink-2) } ol.obs li { margin:0 
     <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="var(--accent)"/><path d="M8 9h5M8 14h12M8 19h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="9" r="2.2" fill="#fff"/></svg>
     <div>Fragma<small>Independent agents, one protocol, privacy by default</small></div>
   </div>
-  <nav><a href="/ui">Live demo</a><a href="/results">Evaluation</a><a href="/standards" class="on">Standards</a><a href="https://github.com/mrhatspiritman/NDSS-SafeOSE-NLIPbgcheck" target="_blank" rel="noopener">Code</a></nav>
+  <nav><a href="/ui">Live demo</a><a href="/results">Evaluation</a><a href="/standards" class="on">Standards</a><a href="https://github.com/mrhatspiritman/NDSS-SafeOSE-Fragma" target="_blank" rel="noopener">Code</a></nav>
   <div class="spacer"></div>
   <button class="iconbtn" id="theme" title="Toggle light/dark" aria-label="Toggle light or dark theme">◐</button>
 </header>
@@ -62,7 +62,7 @@ ol.obs { margin:0; padding-left:20px; color:var(--ink-2) } ol.obs li { margin:0 
 
   <section class="card">
     <h2>ECMA-434 security profiles</h2>
-    <p class="q">ECMA-434 (1st edition, December 2025) lists security countermeasures and objectives (SCOs) in three profiles. Descriptions are our paraphrases; clause numbers are the standard's. Full mapping: <a href="https://github.com/mrhatspiritman/NDSS-SafeOSE-NLIPbgcheck/blob/main/docs/ecma-434.md" target="_blank" rel="noopener">docs/ecma-434.md</a>.</p>
+    <p class="q">ECMA-434 (1st edition, December 2025) lists security countermeasures and objectives (SCOs) in three profiles. Descriptions are our paraphrases; clause numbers are the standard's. Full mapping: <a href="https://github.com/mrhatspiritman/NDSS-SafeOSE-Fragma/blob/main/docs/ecma-434.md" target="_blank" rel="noopener">docs/ecma-434.md</a>.</p>
     <div class="tiles" id="profiles"></div>
     <div class="tablewrap"><table><thead><tr><th>Clause</th><th>Objective</th><th>Status</th><th>How this system does it</th><th>Evidence</th></tr></thead><tbody id="scos"></tbody></table></div>
     <p class="note">Proofs of concept are exempt from the profiles (ECMA-434 clause 6); we map the system anyway. Demo caveat: the CA and all private keys are published in the repository, so anyone can mint a certificate. A real deployment keeps each organisation's key with that organisation.</p>
@@ -112,7 +112,7 @@ const GAPS = [
    "Injected DMV record (CAND-0011)", "/ui?q=CAND-0011&run"],
   ["Long-running and partial work", "Every exchange is one request and one response.",
    "Record checks in reality can take days. There is no standard for \"accepted, result later\", progress or cancellation, so this system only handles checks that answer within the timeout.",
-   "Registry timeouts", "https://github.com/mrhatspiritman/NDSS-SafeOSE-NLIPbgcheck/blob/main/config/agents.json"],
+   "Registry timeouts", "https://github.com/mrhatspiritman/NDSS-SafeOSE-Fragma/blob/main/config/agents.json"],
 ];
 $("#gaps").innerHTML = GAPS.map(([h, gap, built, see, href], i) => `<div class="gap"><h3><span class="n">${i + 1}</span>${h}</h3>
   <p>${esc(gap)}</p><div class="lbl">What we built instead</div><p>${esc(built).replace(/(config\/agents\.json|bgcheck\.error\/v1|token\/authorization|\/to\/&lt;agent&gt;\/nlip\/)/g, "<code>$1</code>")}</p>
